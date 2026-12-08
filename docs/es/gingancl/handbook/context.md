@@ -9,12 +9,12 @@ Explore el ejemplo de `<context>` a continuación:
 <div class="ginga-playground-container">
 
 <nav class="ginga-playground-tabs" role="tablist" aria-label="Ejemplos de Ginga Playground">
-  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="https://ginga.org.br/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/context.ncl'}">context.ncl</button>
+  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/context.ncl'}">context.ncl</button>
 </nav>
 
 <iframe
   class="ginga-playground"
-  src="https://ginga.org.br/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/context.ncl'}"
+  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/context.ncl'}"
   loading="lazy"
   allow="autoplay; fullscreen">
 </iframe>

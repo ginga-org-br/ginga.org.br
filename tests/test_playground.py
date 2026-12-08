@@ -112,12 +112,12 @@ def make_embed_playground_url(app_url, extra_query=""):
             if values:
                 cfg[key] = values[0] if len(values) == 1 else values
     cfg["app"] = app_url
-    return f"https://ginga.org.br/gingaf/playground/?config={format_json5_value(cfg)}"
+    return f"/gingaf/playground/?config={format_json5_value(cfg)}"
 
 
 EXPECTED_MEDIA_APP_URLS = tuple(f"{EXAMPLES_BASE_URL}/{f}" for f in EXPECTED_MEDIA_FILES)
 EXPECTED_MEDIA_OPEN_PLAYGROUND_URLS = tuple(
-    f"https://ginga.org.br/gingaf/playground/?app={u}" for u in EXPECTED_MEDIA_APP_URLS
+    f"/gingaf/playground/?app={u}" for u in EXPECTED_MEDIA_APP_URLS
 )
 EXPECTED_MEDIA_PLAYGROUND_URLS = tuple(
     make_embed_playground_url(u) for u in EXPECTED_MEDIA_APP_URLS
@@ -178,8 +178,8 @@ class PlaygroundHTMLParser(HTMLParser):
 
 def assert_valid_playground_url(raw_url, expected_app_url=None):
     parsed = urlsplit(raw_url)
-    assert parsed.scheme == "https"
-    assert parsed.netloc == "ginga.org.br"
+    assert parsed.scheme == ""
+    assert parsed.netloc == ""
     assert parsed.path == "/gingaf/playground/"
 
     params = parse_qs(parsed.query)
@@ -559,14 +559,15 @@ def test_browser_loads_playground_iframe_and_switches_between_image_and_video(
     requested_playground_urls = []
 
     def handle_playground_route(route):
-        requested_playground_urls.append(unquote(route.request.url))
+        parsed_req = urlsplit(unquote(route.request.url))
+        requested_playground_urls.append(f"{parsed_req.path}?{parsed_req.query}")
         route.fulfill(
             status=200,
             content_type="text/html; charset=utf-8",
             body="<!DOCTYPE html><html><head><title>gingaf</title></head><body><div id='playground-stub'>ready</div></body></html>",
         )
 
-    context.route("https://ginga.org.br/gingaf/playground/**", handle_playground_route)
+    context.route("**/gingaf/playground/**", handle_playground_route)
     page = context.new_page()
     page_errors = []
     page.on("pageerror", lambda err: page_errors.append(str(err)))
@@ -627,7 +628,7 @@ def test_browser_loads_playground_iframe_and_switches_between_image_and_video(
         )
 
         page.wait_for_function(
-            "expected => Array.from(document.querySelectorAll('iframe.ginga-playground')).some(f => decodeURIComponent(f.src) === expected)",
+            "expected => Array.from(document.querySelectorAll('iframe.ginga-playground')).some(f => decodeURIComponent(f.getAttribute('src') || '') === expected)",
             arg=EXPECTED_MEDIA_PLAYGROUND_URLS[1],
             timeout=5000,
         )

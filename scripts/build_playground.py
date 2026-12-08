@@ -16,7 +16,7 @@ DEFAULT_LOCAL_CATALOG = ROOT_DIR.parent / "gingaf" / "examples" / "catalog.json"
 EXAMPLES_BASE_URL = (
     "https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples"
 )
-PLAYGROUND_BASE_URL = "https://ginga.org.br/gingaf/playground/"
+PLAYGROUND_BASE_URL = "/gingaf/playground/"
 EMBED_CONTROLS_MODE = "playOnly"
 NON_ELEMENT_FILES = {"about.md", "footer.md"}
 

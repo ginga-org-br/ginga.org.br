@@ -131,7 +131,7 @@ def parse_playground_config(raw):
 
 def unwrap_playground_app_url(url):
     parsed = urllib.parse.urlsplit(url)
-    if parsed.netloc == "ginga.org.br" and parsed.path.rstrip("/") == "/gingaf/playground":
+    if parsed.netloc in ("", "ginga.org.br") and parsed.path.rstrip("/") == "/gingaf/playground":
         params = urllib.parse.parse_qs(parsed.query)
         app_values = params.get("app")
         if app_values:
