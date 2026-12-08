@@ -179,7 +179,7 @@ def test_no_broken_internal_links_or_images(built_site):
                 if parsed.scheme in ("http", "https"):
                     continue
                 path = unquote(parsed.path)
-                if not path or path == "/gingaf" or path.startswith("/gingaf/"):
+                if not path:
                     continue
                 if path.startswith("/"):
                     resolved = posixpath.normpath(path.lstrip("/"))
@@ -430,7 +430,8 @@ def test_deploy_folder_script_validates_mount_and_invokes_rsync(monkeypatch, tmp
     assert rc == 0
     assert len(recorded_cmds) == 1
     assert recorded_cmds[0][:3] == ["rsync", "-rlptcO", "--delete-after"]
-    assert "/gingaf" in recorded_cmds[0]
+    assert "--exclude" not in recorded_cmds[0]
+    assert "/gingaf" not in recorded_cmds[0]
     assert recorded_cmds[0][-1] == "/mnt/ftpes/public_html"
 
 

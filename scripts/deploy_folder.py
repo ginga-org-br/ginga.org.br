@@ -61,8 +61,6 @@ def deploy_folder(deploy_target, site_dir=DEFAULT_SITE_DIR):
             "-rlptcO",
             "--delete-after",
             "--inplace",
-            "--exclude",
-            "/gingaf",
             "--out-format=%o %n",
             site_path,
             target,
