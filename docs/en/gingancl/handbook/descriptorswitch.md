@@ -39,12 +39,12 @@ and the NCL player behaves as if the element does not exist.
 
 ### Syntax { data-search-exclude }
 
-| Element | Attributes | Content | Parent |  |
-| --- | --- | --- | --- | --- |
-| [&lt;descriptorSwitch&gt;](descriptorswitch.md) | <u>*id*</u> | ([&lt;defaultDescriptor&gt;](defaultdescriptor.md)?, ([&lt;bindRule&gt;](bindrule.md) | [&lt;descriptor&gt;](descriptor.md))*) | [&lt;descriptorBase&gt;](descriptorbase.md) |
+| Element | Attributes | Content | Parent |
+| --- | --- | --- | --- |
+| [&lt;descriptorSwitch&gt;](descriptorswitch.md) | <u>*id*</u> | ([&lt;defaultDescriptor&gt;](defaultdescriptor.md)?, ([&lt;bindRule&gt;](bindrule.md) &#124; [&lt;descriptor&gt;](descriptor.md))*) | [&lt;descriptorBase&gt;](descriptorbase.md) |
 
 ### Attributes { data-search-exclude }
 
 | Name | Value | Description |
 | --- | --- | --- |
-| *id* | It may receive any string value that begins with a letter or an underscore and that only contains letters, digits, <".">, and <"_">. | The *id* attribute uniquely identifies the element within a document. |
+| *id* | It may receive any string value that begins with a letter or an underscore and that only contains letters, digits, `"."`, and `"_"`. | The *id* attribute uniquely identifies the element within a document. |

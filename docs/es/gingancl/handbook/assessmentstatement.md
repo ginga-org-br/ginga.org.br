@@ -32,9 +32,9 @@ que compara los valores inferidos de sus elementos secundarios
 
 ### Sintaxis { data-search-exclude }
 
-| Elemento | Atributos | Contenido | Padre |  |
-| --- | --- | --- | --- | --- |
-| [&lt;assessmentStatement&gt;](assessmentstatement.md) | <u>*comparador*</u> | ([&lt;attributeAssessment&gt;](attributeassessment.md), ([&lt;attributeAssessment&gt;](attributeassessment.md) | [&lt;valueAssessment&gt;](valueassessment.md))) | [&lt;compoundCondition&gt;](compoundcondition.md) o [&lt;compoundStatement&gt;](compoundstatement.md) |
+| Elemento | Atributos | Contenido | Padre |
+| --- | --- | --- | --- |
+| [&lt;assessmentStatement&gt;](assessmentstatement.md) | <u>*comparador*</u> | ([&lt;attributeAssessment&gt;](attributeassessment.md), ([&lt;attributeAssessment&gt;](attributeassessment.md) &#124; [&lt;valueAssessment&gt;](valueassessment.md))) | [&lt;compoundCondition&gt;](compoundcondition.md) o [&lt;compoundStatement&gt;](compoundstatement.md) |
 
 ### Atributos { data-search-exclude }
 

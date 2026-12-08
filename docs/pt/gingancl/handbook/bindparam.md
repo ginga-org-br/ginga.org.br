@@ -40,5 +40,5 @@ a ser atribuído ao respectivo parâmetro.
 
 | Nome | Valor | Descrição |
 | --- | --- | --- |
-| *nome* | Pode receber qualquer valor de string que comece com uma letra ou sublinhado e que contenha apenas letras, dígitos, <"."> e <"_">. | O atributo *name* identifica exclusivamente o parâmetro dentro do referido elemento [&lt;causalConnector&gt;](causalconnector.md). |
+| *nome* | Pode receber qualquer valor de string que comece com uma letra ou sublinhado e que contenha apenas letras, dígitos, `"."` e `"_"`. | O atributo *name* identifica exclusivamente o parâmetro dentro do referido elemento [&lt;causalConnector&gt;](causalconnector.md). |
 | *valor* | Depende do parâmetro definido pelo elemento [&lt;connectorParam&gt;](connectorparam.md). | O atributo *value* identifica exclusivamente o parâmetro dentro do elemento [&lt;causalConnector&gt;](causalconnector.md) referido. |

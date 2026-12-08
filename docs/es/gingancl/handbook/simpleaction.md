@@ -38,14 +38,14 @@ Los atributos *actionType* son obligatorios.
 
 Valores de rol de acción reservada asociados a máquinas de estado de eventos:
 
-| Valor del rol | Tipo de acción | Tipo de evento |
+| Valor del rol (*role*) | Tipo de acción | Tipo de evento |
 | --- | --- | --- |
-| inicio | inicio | presentación |
-| detener | detener | presentación |
-| abortar | abortar | presentación |
-| pausa | pausa | presentación |
-| currículum | currículum | presentación |
-| conjunto | inicio | atribución |
+| `start` | start | presentación |
+| `stop` | stop | presentación |
+| `abort` | abort | presentación |
+| `pause` | pause | presentación |
+| `resume` | resume | presentación |
+| `set` | start | atribución |
 
 Si un valor *eventType* es "atribución", el [&lt;simpleAction&gt;](simpleaction.md) debe
 también definir el valor a asignar, a través de su *valor*

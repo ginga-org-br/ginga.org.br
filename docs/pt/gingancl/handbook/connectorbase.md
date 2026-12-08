@@ -32,12 +32,12 @@ criando links.
 
 ### Sintaxe { data-search-exclude }
 
-| Elemento | Atributos | Conteúdo | Pai |  |
-| --- | --- | --- | --- | --- |
-| [&lt;connectorBase&gt;](connectorbase.md) | *id* | ([&lt;importBase&gt;](importbase.md) | [&lt;causalConnector&gt;](causalconnector.md))* | [&lt;head&gt;](head.md) |
+| Elemento | Atributos | Conteúdo | Pai |
+| --- | --- | --- | --- |
+| [&lt;connectorBase&gt;](connectorbase.md) | *id* | ([&lt;importBase&gt;](importbase.md) &#124; [&lt;causalConnector&gt;](causalconnector.md))* | [&lt;head&gt;](head.md) |
 
 ### Atributos { data-search-exclude }
 
 | Nome | Valor | Descrição |
 | --- | --- | --- |
-| *id* | Pode receber qualquer valor de string que comece com uma letra ou sublinhado e que contenha apenas letras, dígitos, <"."> e <"_">. | O atributo *id* identifica exclusivamente o elemento dentro de um documento. |
+| *id* | Pode receber qualquer valor de string que comece com uma letra ou sublinhado e que contenha apenas letras, dígitos, `"."` e `"_"`. | O atributo *id* identifica exclusivamente o elemento dentro de um documento. |

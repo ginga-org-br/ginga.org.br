@@ -1,5 +1,6 @@
 ---
 title: "Herramientas de Desarrollo"
+description: Herramientas, emuladores, playgrounds en línea y extensiones de editor para desarrollar y probar aplicaciones Ginga en NCL y HTML5.
 ---
 
 # Herramientas de Desarrollo

@@ -55,5 +55,5 @@ baseC inside baseBis not considered by baseA.
 
 | Name | Value | Description |
 | --- | --- | --- |
-| *alias* | It may receive any string value that begins with a letter or an underscore and that only contains letters, digits, <".">, and <"_">. | The *alias* attribute specifies a name to be used as prefix when referring to elements of the imported base.  The *alias* value must be unique in a document ands its scope is constrained to the document that has defined the alias attribute. |
+| *alias* | It may receive any string value that begins with a letter or an underscore and that only contains letters, digits, `"."`, and `"_"`. | The *alias* attribute specifies a name to be used as prefix when referring to elements of the imported base.  The *alias* value must be unique in a document ands its scope is constrained to the document that has defined the alias attribute. |
 | *documentURI* | URI. | The *documentURI* attribute is the locator for the NCL document from where the base or document will be imported. |

@@ -48,5 +48,5 @@ definido e o valor `"$actionDelay"` é usado no atributo
 
 | Nome | Valor | Descrição |
 | --- | --- | --- |
-| *nome* | Pode receber qualquer valor de string que comece com uma letra ou sublinhado e que contenha apenas letras, dígitos, <"."> e <"_">. | O atributo *name* identifica exclusivamente o parâmetro dentro de um elemento [&lt;causalConnector&gt;](causalconnector.md). |
+| *nome* | Pode receber qualquer valor de string que comece com uma letra ou sublinhado e que contenha apenas letras, dígitos, `"."` e `"_"`. | O atributo *name* identifica exclusivamente o parâmetro dentro de um elemento [&lt;causalConnector&gt;](causalconnector.md). |
 | *tipo* | Corda. | O *type* define um tipo para o parâmetro. |

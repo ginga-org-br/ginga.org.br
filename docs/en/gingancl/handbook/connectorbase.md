@@ -32,12 +32,12 @@ creating links.
 
 ### Syntax { data-search-exclude }
 
-| Element | Attributes | Content | Parent |  |
-| --- | --- | --- | --- | --- |
-| [&lt;connectorBase&gt;](connectorbase.md) | *id* | ([&lt;importBase&gt;](importbase.md) | [&lt;causalConnector&gt;](causalconnector.md))* | [&lt;head&gt;](head.md) |
+| Element | Attributes | Content | Parent |
+| --- | --- | --- | --- |
+| [&lt;connectorBase&gt;](connectorbase.md) | *id* | ([&lt;importBase&gt;](importbase.md) &#124; [&lt;causalConnector&gt;](causalconnector.md))* | [&lt;head&gt;](head.md) |
 
 ### Attributes { data-search-exclude }
 
 | Name | Value | Description |
 | --- | --- | --- |
-| *id* | It may receive any string value that begins with a letter or an underscore and that only contains letters, digits, <".">, and <"_">. | The *id* attribute uniquely identifies the element within a document. |
+| *id* | It may receive any string value that begins with a letter or an underscore and that only contains letters, digits, `"."`, and `"_"`. | The *id* attribute uniquely identifies the element within a document. |

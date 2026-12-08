@@ -1,5 +1,6 @@
 ---
 title: About Ginga-NCL
+description: Overview of Ginga-NCL, the declarative Nested Context Language (NCL) presentation environment for ISDB-Tb and TV 3.0 digital television, including versions 3.0 to 4.0 and PUC-Rio reports.
 ---
 
 # Ginga-NCL
@@ -71,14 +72,20 @@ The following processing instructions must be written in an NCL document. They i
 
 ```xml
 <?xml version="1.0" encoding="ISO-8859-1"?>
-<ncl id="any string" xmlns="http://www.ncl.org.br/NCL3.0/profileName">
+<ncl id="any string" xmlns="http://www.ncl.org.br/NCL3.0/EDTVProfile">
 ```
 
-A specific version is specified in the URI path, where the version number "x.y" is written immediately after the "/NCL".
+A specific version is specified in the URI path, where the version number `x.y` is written immediately after `/NCL`.
 
-The version number of an NCL document specification consists of a major number and a minor number, separated by a dot.  The numbers are represented as decimal character strings with leading zeros suppressed.  The initial standard version number is 3.0.
+The version number of an NCL document specification consists of a major number and a minor number, separated by a dot. The numbers are represented as decimal character strings with leading zeros suppressed. The initial standard version number is `3.0`.
 
-New NCL versions shall be released in accordance to the following versioning policy.  If NCL players that conform to older versions can still receive a document based on the revised specification, due to error corrections, operational reasons, or the addition of a new concise syntax notation ("syntax sugar") that can be translated at compile time to the old one, the new version of NCL shall be released with the minor number updated.  If NCL players that conform to older versions cannot receive a document based on the revised specifications, the major number must be updated.
+New NCL versions shall be released in accordance with the following versioning policy. If NCL players that conform to older versions can still receive a document based on the revised specification (due to error corrections, operational reasons, or the addition of a new concise syntax notation ("syntax sugar") that can be translated at compile time to the old one), the new version of NCL shall be released with the minor number updated. If NCL players that conform to older versions cannot receive a document based on the revised specifications, the major number must be updated.
+
+| Version | Normative Reference | Standard Namespace URI | Key Highlights |
+| :--- | :--- | :--- | :--- |
+| **NCL 3.0** | ABNT NBR 15606-2 (2007 / 2011), ITU-T H.761 | `http://www.ncl.org.br/NCL3.0/EDTVProfile` | Baseline declarative DTV language for ISDB-Tb (EDTV/BDTV profiles), spatio-temporal synchronization, causal connectors, adaptive rules, live editing commands, and NCLua scripting. |
+| **NCL 3.1** | ABNT NBR 15606-2 (2018 / 2020) | `http://www.ncl.org.br/NCL3.1/EDTVProfile` | Backward-compatible extensions for Ginga Profile D / TV 2.5, enhanced media properties, HTML5 media object embedding, and tighter integration with Ginga-CC-WebServices. |
+| **NCL 4.0** | ABNT NBR 15606-2:2023 | `http://www.ncl.org.br/NCL4.0/EDTVProfile` | Modernized NCL specification aligning declarative multimedia synchronization with TV 2.5 and TV 3.0 receivers, updated media and device profiles, multi-device presentation refinements, and extended NCLua/WebServices interoperability. |
 
 ## NCL Handbook Reference
 
@@ -119,6 +126,22 @@ These are seminal texts written by Luiz Fernando about the NCL and NCM.
 - Luiz Fernando Gomes Soares, Rogério Ferreira Rodrigues.  
     **[Nested Context Model 3.0. Part 1 – NCM Core](/assets/pdf/Part1%20-%20NCM%203.0.pdf)** (PDF).  
     Monografias em Ciência da Computação, Departamento de Informática, PUC-Rio, 2005.
+
+- M.T. Medina, C.C. Ribeiro, Luiz Fernando Gomes Soares.  
+    **[Automatic Scheduling of Hypermedia Documents with Elastic Times](https://bib-di.inf.puc-rio.br/techreports/)** (PDF).  
+    Monografias em Ciência da Computação, Departamento de Informática, PUC-Rio, 2001.
+
+- Rogério Ferreira Rodrigues, Bruno Bachelet, Philippe Mahey, Luiz Fernando Gomes Soares.  
+    **[Elastic Time Computations for Hypermedia Documents](https://bib-di.inf.puc-rio.br/techreports/)** (PDF).  
+    Monografias em Ciência da Computação, Departamento de Informática, PUC-Rio, 2001.
+
+- Débora Christina Muchaluat Saade, Sérgio Colcher, Luiz Fernando Gomes Soares.  
+    **[Relações de Sincronização Espaço-Temporal Hipermídia Também Merecem Status de Primeira Classe](https://bib-di.inf.puc-rio.br/techreports/)** (PDF).  
+    Monografias em Ciência da Computação, Departamento de Informática, PUC-Rio, 2001.
+
+- M.F. Felix, Edward Hermann Haeusler, Luiz Fernando Gomes Soares.  
+    **[Validating Hypermedia Documents: a Timed Automata Approach](https://bib-di.inf.puc-rio.br/techreports/)** (PDF).  
+    Monografias em Ciência da Computação, Departamento de Informática, PUC-Rio, 2001.
 
 [^1]: Associação Brasileira de Normas Técnicas.  NBR 15606-2.  Digital terrestrial television -- Data coding and transmission specification for digital broadcasting -- Part 2: Ginga-NCL for fixed and mobile receivers -- XML application language for application coding. 2<sup>nd</sup> Edition. May, 2011. Available at https://forumsbtvd.org.br/legislacao-e-normas-tecnicas/normas-tecnicas-da-tv-digital/english/
 [^2]: Associação Brasileira de Normas Técnicas. NBR 15606-5.  Digital terrestrial television -- Data coding and transmission specification for digital broadcasting -- Part 5: Ginga-NCL for portable receivers -- XML application language for application coding. 2<sup>nd</sup> Edition. May, 2011. Available at https://forumsbtvd.org.br/legislacao-e-normas-tecnicas/normas-tecnicas-da-tv-digital/english/

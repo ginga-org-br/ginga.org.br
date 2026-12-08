@@ -36,5 +36,5 @@ the *value* attribute.
 
 | Name | Value | Description |
 | --- | --- | --- |
-| *name* | It may receive any string value that begins with a letter or an underscore and that only contains letters, digits, <".">, and <"_">. | The *name* attribute identifies the property of the [&lt;media&gt;](media.md) element that refers to the [&lt;descriptor&gt;](descriptor.md) element parent of the [&lt;descriptorParam&gt;](descriptorparam.md) element. |
+| *name* | It may receive any string value that begins with a letter or an underscore and that only contains letters, digits, `"."`, and `"_"`. | The *name* attribute identifies the property of the [&lt;media&gt;](media.md) element that refers to the [&lt;descriptor&gt;](descriptor.md) element parent of the [&lt;descriptorParam&gt;](descriptorparam.md) element. |
 | *value* | Depends on the *name* value. | The *value* attribute defines an initial value for the property identified in the *name* attribute. |

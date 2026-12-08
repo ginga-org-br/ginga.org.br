@@ -55,5 +55,5 @@ baseC dentro de baseBis não é considerada pela baseA.
 
 | Nome | Valor | Descrição |
 | --- | --- | --- |
-| *alias* | Pode receber qualquer valor de string que comece com uma letra ou sublinhado e que contenha apenas letras, dígitos, <"."> e <"_">. | O atributo *alias* especifica um nome a ser utilizado como prefixo quando se referir a elementos da base importada.  O valor *alias* deve ser exclusivo em um documento e seu escopo é restrito ao documento que definiu o atributo alias. |
+| *alias* | Pode receber qualquer valor de string que comece com uma letra ou sublinhado e que contenha apenas letras, dígitos, `"."` e `"_"`. | O atributo *alias* especifica um nome a ser utilizado como prefixo quando se referir a elementos da base importada.  O valor *alias* deve ser exclusivo em um documento e seu escopo é restrito ao documento que definiu o atributo alias. |
 | *documentURI* | URI. | O atributo *documentURI* é o localizador do documento NCL de onde a base ou documento será importado. |

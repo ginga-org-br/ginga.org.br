@@ -35,7 +35,7 @@ switch’s child components.  When a link is bound to a [&lt;switchPort&gt;](swi
 element,the rules bound to mapped components are evaluated in the order they
 are defined.  The first rule evaluated as true determines the chosen object.
 Ifall rules bound to mapped components are evaluated as false, a default
-component, defined by the [&lt;defaultComponent&gt;](defaultcomponent.md)child element,is chosen; if
+component, defined by the [&lt;defaultComponent&gt;](defaultcomponent.md) child element,is chosen; if
 the [&lt;defaultComponent&gt;](defaultcomponent.md) element is not defined, no component is selected
 for presentation and the NCL player behaves as if the selected component
 does not exist.
@@ -63,5 +63,5 @@ this case, it has the same specification of the referred element.
 
 | Name | Value | Description |
 | --- | --- | --- |
-| *id* | It may receive any string value that begins with a letter or an underscore and that only contains letters, digits, <".">, and <"_">. | The *id* attribute uniquely identifies the element within a document. |
+| *id* | It may receive any string value that begins with a letter or an underscore and that only contains letters, digits, `"."`, and `"_"`. | The *id* attribute uniquely identifies the element within a document. |
 | *refer* | IDREF or the string "alias#id" where "id" is an IDREF value. | <p>The *refer* attribute refers to an element *id* that will be reused.  An element that refers to another element cannot be reused; that is, its *id* cannot be reused; that is, its *id* cannot be the value of any *refer* attribute.  The referred element shall be a [&lt;switch&gt;](switch.md) element.</p><p>The referred element and the element that refers to it shall be considered the same only regarding their data specification.</p><p>If the referred node is defined within an imported document D, the *refer* attribute value shall have the format "alias#id", where "alias" is the value of the *alias* attribute associated with the imported component D.</p> |

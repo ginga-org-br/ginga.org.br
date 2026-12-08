@@ -48,5 +48,5 @@ defined and the value `"$actionDelay"` is used in the attribute
 
 | Name | Value | Description |
 | --- | --- | --- |
-| *name* | It may receive any string value that begins with a letter or an underscore and that only contains letters, digits, <".">, and <"_">. | The *name* attribute uniquely identifies the parameter within a [&lt;causalConnector&gt;](causalconnector.md) element. |
+| *name* | It may receive any string value that begins with a letter or an underscore and that only contains letters, digits, `"."`, and `"_"`. | The *name* attribute uniquely identifies the parameter within a [&lt;causalConnector&gt;](causalconnector.md) element. |
 | *type* | String. | The *type* defines a type for the parameter. |

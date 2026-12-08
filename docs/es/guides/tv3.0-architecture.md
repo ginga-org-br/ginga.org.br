@@ -1,5 +1,7 @@
 ---
 title: "Arquitectura de la TV 3.0"
+author: "Carlos Eduardo Coelho Batista"
+description: Guía interactiva y hoja de referencia de la arquitectura de TV 3.0 brasileña (ABNT NBR 25601-25609:2025 / DTV+) sobre capa física RF, transporte IP ROUTE/DASH, señalización LLS/SLS y plataforma de aplicaciones.
 ---
 
 <style>

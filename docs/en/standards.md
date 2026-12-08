@@ -1,5 +1,6 @@
 ---
 title: "Standards"
+description: Complete catalog of ABNT NBR (15606 and 25601-25609 series) standards and ITU-T recommendations for Ginga middleware, TV 2.5, and TV 3.0 (DTV+).
 ---
 
 # Standards

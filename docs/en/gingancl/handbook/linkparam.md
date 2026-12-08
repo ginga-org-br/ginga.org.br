@@ -40,5 +40,5 @@ to assigned to this parameter.
 
 | Name | Value | Description |
 | --- | --- | --- |
-| *name* | It may receive any string value that begins with a letter or an underscore and that only contains letters, digit, <".">, and <"_">. | The *name* attribute uniquely identifies the parameter within the referred [&lt;causalConnector&gt;](causalconnector.md) element. |
+| *name* | It may receive any string value that begins with a letter or an underscore and that only contains letters, digit, `"."`, and `"_"`. | The *name* attribute uniquely identifies the parameter within the referred [&lt;causalConnector&gt;](causalconnector.md) element. |
 | *value* | Depends on the parameter defined by the [&lt;connectorParam&gt;](connectorparam.md) element. | The *value* attribute defines a value for the parameter.  The value is thus valid for the whole [&lt;link&gt;](link.md) definition. |

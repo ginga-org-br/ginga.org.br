@@ -31,9 +31,9 @@ Se evalúa la operación.
 
 ### Sintaxis { data-search-exclude }
 
-| Elemento | Atributos | Contenido | Padre |  |
-| --- | --- | --- | --- | --- |
-| [&lt;compoundStatement&gt;](compoundstatement.md) | <u>*operador*</u>, *estáNegado* | ([&lt;assessmentStatement&gt;](assessmentstatement.md) | [&lt;compoundStatement&gt;](compoundstatement.md))+ | [&lt;compoundCondition&gt;](compoundcondition.md) o [&lt;compoundStatement&gt;](compoundstatement.md) |
+| Elemento | Atributos | Contenido | Padre |
+| --- | --- | --- | --- |
+| [&lt;compoundStatement&gt;](compoundstatement.md) | <u>*operador*</u>, *estáNegado* | ([&lt;assessmentStatement&gt;](assessmentstatement.md) &#124; [&lt;compoundStatement&gt;](compoundstatement.md))+ | [&lt;compoundCondition&gt;](compoundcondition.md) o [&lt;compoundStatement&gt;](compoundstatement.md) |
 
 ### Atributos { data-search-exclude }
 

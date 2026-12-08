@@ -28,7 +28,7 @@ elementos definidos em um documento externo) para outro já definido
 básico. ItsdocumentURIattribute refere-se a um URI correspondente ao NCL
 documento contendo a base a ser importada. O atributo alias especifica um
 nome a ser usado como prefixo quando se referir a elementos deste importado
-básico. A referência deve ter o formato: <nowiki>alias#element_id</nowiki>.
+básico. A referência deve ter o formato: `alias#element_id`.
 
 A operação de importação é transitiva, ou seja, se a baseA importa a baseB que
 importa baseC, então baseA importa baseC. No entanto, o alias definido para
@@ -79,7 +79,7 @@ As seguintes restrições devem ser satisfeitas:
 
 | Nome | Valor | Descrição |
 | --- | --- | --- |
-| *alias* | Pode receber qualquer valor de string que comece com uma letra ou sublinhado e que contenha apenas letras, dígitos, <"."> e <"_">. | O atributo *alias* especifica um nome a ser utilizado como prefixo quando se referir a elementos da base importada.  O valor *alias* deve ser exclusivo em um documento e seu escopo é restrito ao documento que definiu o atributo alias. |
+| *alias* | Pode receber qualquer valor de string que comece com uma letra ou sublinhado e que contenha apenas letras, dígitos, `"."` e `"_"`. | O atributo *alias* especifica um nome a ser utilizado como prefixo quando se referir a elementos da base importada.  O valor *alias* deve ser exclusivo em um documento e seu escopo é restrito ao documento que definiu o atributo alias. |
 | *documentURI* | URI. | O atributo *documentURI* é o localizador do documento NCL de onde a base ou documento será importado. |
 | *região* | IDREF. | O atributo *region* pode ser usado ao importar um [&lt;regionBase&gt;](regionbase.md).  Ele identifica um elemento [&lt;region&gt;](region.md) do documento de importação que aninhará (será a região pai) todos os elementos [&lt;region&gt;](region.md) importados. |
 | *baseId* | IDREF. | O atributo *baseId* pode ser usado ao importar um [&lt;regionBase&gt;](regionbase.md).  Define o elemento [&lt;regionBase&gt;](regionbase.md) a ser importado através do seu valor *id*. |

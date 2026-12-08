@@ -36,9 +36,9 @@ se cumplen las condiciones de activación.
 
 ### Sintaxis { data-search-exclude }
 
-| Elemento | Atributos | Contenido | Padre |  |  |
-| --- | --- | --- | --- | --- | --- |
-| [&lt;compoundCondition&gt;](compoundcondition.md) | <u>*operador*</u>, *retraso* | (([&lt;simpleCondition&gt;](simplecondition.md) | [&lt;compoundCondition&gt;](compoundcondition.md))+,([&lt;assessmentStatement&gt;](assessmentstatement.md) | [&lt;compoundStatement&gt;](compoundstatement.md))*) | [&lt;causalConnector&gt;](causalconnector.md) o [&lt;compoundCondition&gt;](compoundcondition.md) |
+| Elemento | Atributos | Contenido | Padre |
+| --- | --- | --- | --- |
+| [&lt;compoundCondition&gt;](compoundcondition.md) | <u>*operador*</u>, *retraso* | (([&lt;simpleCondition&gt;](simplecondition.md) &#124; [&lt;compoundCondition&gt;](compoundcondition.md))+,([&lt;assessmentStatement&gt;](assessmentstatement.md) &#124; [&lt;compoundStatement&gt;](compoundstatement.md))*) | [&lt;causalConnector&gt;](causalconnector.md) o [&lt;compoundCondition&gt;](compoundcondition.md) |
 
 ### Atributos { data-search-exclude }
 

@@ -36,5 +36,5 @@ o atributo *valor*.
 
 | Nome | Valor | Descrição |
 | --- | --- | --- |
-| *nome* | Pode receber qualquer valor de string que comece com uma letra ou sublinhado e que contenha apenas letras, dígitos, <"."> e <"_">. | O atributo *name* identifica a propriedade do elemento [&lt;media&gt;](media.md) que se refere ao elemento [&lt;descriptor&gt;](descriptor.md) pai do elemento [&lt;descriptorParam&gt;](descriptorparam.md). |
+| *nome* | Pode receber qualquer valor de string que comece com uma letra ou sublinhado e que contenha apenas letras, dígitos, `"."` e `"_"`. | O atributo *name* identifica a propriedade do elemento [&lt;media&gt;](media.md) que se refere ao elemento [&lt;descriptor&gt;](descriptor.md) pai do elemento [&lt;descriptorParam&gt;](descriptorparam.md). |
 | *valor* | Depende do valor *nome*. | O atributo *value* define um valor inicial para a propriedade identificada no atributo *name*. |

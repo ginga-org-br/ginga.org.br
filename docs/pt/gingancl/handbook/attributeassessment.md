@@ -47,7 +47,7 @@ atributo e seu atributo *attributeType*:
     valores: "nodeProperty" (especificando uma propriedade do nó), "ocorrências",
     "repetição" ou "estado".
 
-  - Se o valor eventType for "selection", o [&lt;attributeAssessment&gt;](attributeassessment.md)pode
+  - Se o valor eventType for "selection", o [&lt;attributeAssessment&gt;](attributeassessment.md) pode
     definir também para qual aparelho de seleção (por exemplo, teclas do teclado ou
     teclas de controle remoto) a que se refere, através de seu atributo *key*.  O
     *attributeType* attribute may have the values:  "occurrences"

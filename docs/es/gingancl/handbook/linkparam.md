@@ -40,5 +40,5 @@ asignado a este parámetro.
 
 | Nombre | Valor | Descripción |
 | --- | --- | --- |
-| *nombre* | Puede recibir cualquier valor de cadena que comience con una letra o un guión bajo y que solo contenga letras, dígitos, <"."> y <"_">. | El atributo *name* identifica de forma única el parámetro dentro del elemento [&lt;causalConnector&gt;](causalconnector.md) al que se hace referencia. |
+| *nombre* | Puede recibir cualquier valor de cadena que comience con una letra o un guión bajo y que solo contenga letras, dígitos, `"."` y `"_"`. | El atributo *name* identifica de forma única el parámetro dentro del elemento [&lt;causalConnector&gt;](causalconnector.md) al que se hace referencia. |
 | *valor* | Depende del parámetro definido por el elemento [&lt;connectorParam&gt;](connectorparam.md). | El atributo *valor* define un valor para el parámetro.  Por tanto, el valor es válido para toda la definición [&lt;link&gt;](link.md). |

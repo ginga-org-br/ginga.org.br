@@ -45,5 +45,5 @@ the referred element.
 
 | Name | Value | Description |
 | --- | --- | --- |
-| *id* | It may receive any string value that begins with a letter or an underscore and that only contains letters, digits, <".">, and <"_">. | The *id* attribute uniquely identifies the element within a document. |
+| *id* | It may receive any string value that begins with a letter or an underscore and that only contains letters, digits, `"."`, and `"_"`. | The *id* attribute uniquely identifies the element within a document. |
 | *refer* | IDREF or the string "alias#id" where "id" is an IDREF value. | <p>The *refer* attribute refers to an element *id* that will be reused.  An element that refers to another element cannot be reused; that is, its *id* value cannot be the value of any *refer* attribute.  The referred element must be a [&lt;context&gt;](context.md) or an imported [&lt;body&gt;](body.md) element.</p><p>The referred element and the element that refers to it must be considered the same regarding their data specification.</p> <p>If the referred node ([&lt;context&gt;](context.md) or [&lt;body&gt;](body.md) element) is defined within an imported document D, the *refer* attribute value must have the format "alias#id", where "alias" is the value of the *alias* attribute associated with the imported D document.</p> |

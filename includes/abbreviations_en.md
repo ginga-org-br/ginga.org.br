@@ -19,4 +19,6 @@
 *[Lua]: Lightweight scripting language for procedural NCL code execution
 *[SMIL]: Synchronized Multimedia Integration Language
 *[DOM]: Document Object Model
-
+*[NBR]: Brazilian Technical Standard
+*[NCLua]: Lua scripting environment integrated with NCL
+*[LGPD]: Brazilian General Data Protection Law

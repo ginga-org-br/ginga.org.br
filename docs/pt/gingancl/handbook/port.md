@@ -43,6 +43,6 @@ O atributo *interface* não é especificado, //todo o conteúdo
 
 | Nome | Valor | Descrição |
 | --- | --- | --- |
-| *id* | Pode receber qualquer valor de string que comece com uma letra ou sublinhado e que contenha apenas letras, dígitos, <"."> e <"_">. | O atributo *id* identifica exclusivamente o elemento dentro de um documento. |
+| *id* | Pode receber qualquer valor de string que comece com uma letra ou sublinhado e que contenha apenas letras, dígitos, `"."` e `"_"`. | O atributo *id* identifica exclusivamente o elemento dentro de um documento. |
 | *componente* | IDREF. | O atributo *component* identifica um elemento filho da composição, que pode ser um objeto de mídia ou outro objeto composto, através de seu valor *id*. |
 | *interface* | <p>String.</p><p>O valor padrão é a âncora de todo o conteúdo.</p> | O atributo *interface* identifica exclusivamente uma interface ([&lt;area&gt;](area.md), [&lt;property&gt;](property.md), [&lt;port&gt;](port.md) ou [&lt;switchPort&gt;](switchport.md)) de um elemento filho da composição, por meio de seu valor *id* ou *name*.  O padrão é toda a âncora de conteúdo do componente referido. |

@@ -1,5 +1,7 @@
 ---
 title: "Arquitetura da TV 3.0"
+author: "Carlos Eduardo Coelho Batista"
+description: Guia interativo e cheat sheet da arquitetura da TV 3.0 brasileira (ABNT NBR 25601-25609:2025 / DTV+) cobrindo camada física RF, transporte IP ROUTE/DASH, sinalização LLS/SLS e plataforma de aplicações.
 ---
 
 <style>

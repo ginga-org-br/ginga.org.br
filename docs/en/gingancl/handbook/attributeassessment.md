@@ -30,7 +30,7 @@ can be a (presentation, selection or attribution) event attribute:
 occurrences, repetition or state (which has the following values:
 "occurring", "paused", or "sleeping").
 
-The [&lt;attributeAssessment&gt;](attributeassessment.md)element has a *role* attribute, which
+The [&lt;attributeAssessment&gt;](attributeassessment.md) element has a *role* attribute, which
 has to be unique in the connector role set.  This attribute is the connector
 interface point, which is associated to node interfaces ([&lt;port&gt;](port.md),
 [&lt;area&gt;](area.md), [&lt;property&gt;](property.md) or [&lt;switchPort&gt;](switchport.md) elements) by a [&lt;link&gt;](link.md)
@@ -47,7 +47,7 @@ attribute and its *attributeType* attribute:
     values:  "nodeProperty" (specifying a node property), "occurrences",
     "repetition" or "state".
 
-  - If the eventType value is "selection", the [&lt;attributeAssessment&gt;](attributeassessment.md)can
+  - If the eventType value is "selection", the [&lt;attributeAssessment&gt;](attributeassessment.md) can
     also define to which selection apparatus (for example, keyboard keys or
     remote control keys) it refers, through its *key* attribute.  The
     *attributeType* attribute may have the values:  "occurrences"

@@ -41,7 +41,7 @@ the [&lt;media&gt;](media.md) element of "application/x-ncl-settings" type.
 
 | Name | Value | Description |
 | --- | --- | --- |
-| *id* | It may receive any string value that begins with a letter or an underscore and that only contains letters, digits, <".">, and <"_">. | The *id* attribute uniquely identifies the element within a document. |
-| *var* | It may receive any string value that begins with a letter or an underscore and that only contains letters, digits, <".">, and <"_">. | The *var* attribute uniquely identifies a property name of the settings node ([&lt;media&gt;](media.md) element of "application/x-ncl-settings" type). |
+| *id* | It may receive any string value that begins with a letter or an underscore and that only contains letters, digits, `"."`, and `"_"`. | The *id* attribute uniquely identifies the element within a document. |
+| *var* | It may receive any string value that begins with a letter or an underscore and that only contains letters, digits, `"."`, and `"_"`. | The *var* attribute uniquely identifies a property name of the settings node ([&lt;media&gt;](media.md) element of "application/x-ncl-settings" type). |
 | *comparator* | "eq", "ne", "gt", "lt", "gte", or "lte". | The *comparator* attribute compares the value of the property specified by the *var* attribute with the absolute value specified in the *value* attribute. |
 | *value* | String. | The *value* attribute defines a value to be compared with the property value referred by the *var* attribute. |

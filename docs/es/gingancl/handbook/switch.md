@@ -63,5 +63,5 @@ en este caso tiene la misma especificación del elemento referido.
 
 | Nombre | Valor | Descripción |
 | --- | --- | --- |
-| *identificación* | Puede recibir cualquier valor de cadena que comience con una letra o un guión bajo y que solo contenga letras, dígitos, <"."> y <"_">. | El atributo *id* identifica de forma única el elemento dentro de un documento. |
+| *identificación* | Puede recibir cualquier valor de cadena que comience con una letra o un guión bajo y que solo contenga letras, dígitos, `"."` y `"_"`. | El atributo *id* identifica de forma única el elemento dentro de un documento. |
 | *referir* | IDREF o la cadena "alias#id" donde "id" es un valor IDREF. | <p>El atributo *refer* hace referencia a un elemento *id* que será reutilizado.  Un elemento que hace referencia a otro elemento no se puede reutilizar; es decir, su *id* no se puede reutilizar; es decir, su *id* no puede ser el valor de ningún atributo *refer*.  El elemento referido será un elemento [&lt;switch&gt;](switch.md).</p><p>El elemento referido y el elemento que hace referencia a él se considerarán iguales solo con respecto a su especificación de datos.</p><p>Si el nodo referido se define dentro de un documento importado D, el valor del atributo *refer* tendrá el formato "alias#id", donde "alias" es el valor del atributo *alias* asociado con el componente importado D.</p> |

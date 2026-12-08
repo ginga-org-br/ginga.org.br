@@ -32,9 +32,9 @@ that compares the values inferred from its child elements
 
 ### Syntax { data-search-exclude }
 
-| Element | Attributes | Content | Parent |  |
-| --- | --- | --- | --- | --- |
-| [&lt;assessmentStatement&gt;](assessmentstatement.md) | <u>*comparator*</u> | ([&lt;attributeAssessment&gt;](attributeassessment.md), ([&lt;attributeAssessment&gt;](attributeassessment.md) | [&lt;valueAssessment&gt;](valueassessment.md))) | [&lt;compoundCondition&gt;](compoundcondition.md) or [&lt;compoundStatement&gt;](compoundstatement.md) |
+| Element | Attributes | Content | Parent |
+| --- | --- | --- | --- |
+| [&lt;assessmentStatement&gt;](assessmentstatement.md) | <u>*comparator*</u> | ([&lt;attributeAssessment&gt;](attributeassessment.md), ([&lt;attributeAssessment&gt;](attributeassessment.md) &#124; [&lt;valueAssessment&gt;](valueassessment.md))) | [&lt;compoundCondition&gt;](compoundcondition.md) or [&lt;compoundStatement&gt;](compoundstatement.md) |
 
 ### Attributes { data-search-exclude }
 

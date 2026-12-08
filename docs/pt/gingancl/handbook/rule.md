@@ -41,7 +41,7 @@ o elemento [&lt;media&gt;](media.md) do tipo "application/x-ncl-settings".
 
 | Nome | Valor | Descrição |
 | --- | --- | --- |
-| *id* | Pode receber qualquer valor de string que comece com uma letra ou sublinhado e que contenha apenas letras, dígitos, <"."> e <"_">. | O atributo *id* identifica exclusivamente o elemento dentro de um documento. |
-| *var* | Pode receber qualquer valor de string que comece com uma letra ou sublinhado e que contenha apenas letras, dígitos, <"."> e <"_">. | O atributo *var* identifica exclusivamente um nome de propriedade do nó de configurações (elemento [&lt;media&gt;](media.md) do tipo "application/x-ncl-settings"). |
+| *id* | Pode receber qualquer valor de string que comece com uma letra ou sublinhado e que contenha apenas letras, dígitos, `"."` e `"_"`. | O atributo *id* identifica exclusivamente o elemento dentro de um documento. |
+| *var* | Pode receber qualquer valor de string que comece com uma letra ou sublinhado e que contenha apenas letras, dígitos, `"."` e `"_"`. | O atributo *var* identifica exclusivamente um nome de propriedade do nó de configurações (elemento [&lt;media&gt;](media.md) do tipo "application/x-ncl-settings"). |
 | *comparador* | "eq", "ne", "gt", "lt", "gte" ou "lte". | O atributo *comparator* compara o valor da propriedade especificada pelo atributo *var* com o valor absoluto especificado no atributo *value*. |
 | *valor* | Corda. | O atributo *value* define um valor a ser comparado com o valor da propriedade referido pelo atributo *var*. |

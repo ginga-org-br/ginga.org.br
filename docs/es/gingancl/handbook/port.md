@@ -43,6 +43,6 @@ anclaje// se supone.
 
 | Nombre | Valor | Descripción |
 | --- | --- | --- |
-| *identificación* | Puede recibir cualquier valor de cadena que comience con una letra o un guión bajo y que solo contenga letras, dígitos, <"."> y <"_">. | El atributo *id* identifica de forma única el elemento dentro de un documento. |
+| *identificación* | Puede recibir cualquier valor de cadena que comience con una letra o un guión bajo y que solo contenga letras, dígitos, `"."` y `"_"`. | El atributo *id* identifica de forma única el elemento dentro de un documento. |
 | *componente* | IDREF. | El atributo *componente* identifica un elemento hijo de la composición, que puede ser un objeto multimedia u otro objeto compuesto, a través de su valor *id*. |
 | *interfaz* | <p>String.</p><p>El valor predeterminado es el ancla de contenido completo.</p> | El atributo *interface* identifica de forma única una interfaz ([&lt;area&gt;](area.md), [&lt;property&gt;](property.md), [&lt;port&gt;](port.md) o [&lt;switchPort&gt;](switchport.md)) de un elemento secundario de la composición, a través de su valor *id* o *name*.  El valor predeterminado es todo el ancla de contenido del componente al que se hace referencia. |

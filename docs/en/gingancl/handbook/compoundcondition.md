@@ -36,9 +36,9 @@ trigger conditions are satisfied.
 
 ### Syntax { data-search-exclude }
 
-| Element | Attributes | Content | Parent |  |  |
-| --- | --- | --- | --- | --- | --- |
-| [&lt;compoundCondition&gt;](compoundcondition.md) | <u>*operator*</u>, *delay* | (([&lt;simpleCondition&gt;](simplecondition.md) | [&lt;compoundCondition&gt;](compoundcondition.md))+,([&lt;assessmentStatement&gt;](assessmentstatement.md) | [&lt;compoundStatement&gt;](compoundstatement.md))*) | [&lt;causalConnector&gt;](causalconnector.md) or [&lt;compoundCondition&gt;](compoundcondition.md) |
+| Element | Attributes | Content | Parent |
+| --- | --- | --- | --- |
+| [&lt;compoundCondition&gt;](compoundcondition.md) | <u>*operator*</u>, *delay* | (([&lt;simpleCondition&gt;](simplecondition.md) &#124; [&lt;compoundCondition&gt;](compoundcondition.md))+,([&lt;assessmentStatement&gt;](assessmentstatement.md) &#124; [&lt;compoundStatement&gt;](compoundstatement.md))*) | [&lt;causalConnector&gt;](causalconnector.md) or [&lt;compoundCondition&gt;](compoundcondition.md) |
 
 ### Attributes { data-search-exclude }
 

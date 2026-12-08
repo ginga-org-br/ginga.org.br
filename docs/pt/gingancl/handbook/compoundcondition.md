@@ -36,9 +36,9 @@ as condições de disparo são satisfeitas.
 
 ### Sintaxe { data-search-exclude }
 
-| Elemento | Atributos | Conteúdo | Pai |  |  |
-| --- | --- | --- | --- | --- | --- |
-| [&lt;compoundCondition&gt;](compoundcondition.md) | <u>*operador*</u>, *atraso* | (([&lt;simpleCondition&gt;](simplecondition.md) | [&lt;compoundCondition&gt;](compoundcondition.md))+,([&lt;assessmentStatement&gt;](assessmentstatement.md) | [&lt;compoundStatement&gt;](compoundstatement.md))*) | [&lt;causalConnector&gt;](causalconnector.md) ou [&lt;compoundCondition&gt;](compoundcondition.md) |
+| Elemento | Atributos | Conteúdo | Pai |
+| --- | --- | --- | --- |
+| [&lt;compoundCondition&gt;](compoundcondition.md) | <u>*operador*</u>, *atraso* | (([&lt;simpleCondition&gt;](simplecondition.md) &#124; [&lt;compoundCondition&gt;](compoundcondition.md))+,([&lt;assessmentStatement&gt;](assessmentstatement.md) &#124; [&lt;compoundStatement&gt;](compoundstatement.md))*) | [&lt;causalConnector&gt;](causalconnector.md) ou [&lt;compoundCondition&gt;](compoundcondition.md) |
 
 ### Atributos { data-search-exclude }
 

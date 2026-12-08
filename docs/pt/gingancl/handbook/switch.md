@@ -63,5 +63,5 @@ neste caso, possui a mesma especificação do referido elemento.
 
 | Nome | Valor | Descrição |
 | --- | --- | --- |
-| *id* | Pode receber qualquer valor de string que comece com uma letra ou sublinhado e que contenha apenas letras, dígitos, <"."> e <"_">. | O atributo *id* identifica exclusivamente o elemento dentro de um documento. |
+| *id* | Pode receber qualquer valor de string que comece com uma letra ou sublinhado e que contenha apenas letras, dígitos, `"."` e `"_"`. | O atributo *id* identifica exclusivamente o elemento dentro de um documento. |
 | *consulte* | IDREF ou a string "alias#id" onde "id" é um valor IDREF. | <p>O atributo *refer* refere-se a um elemento *id* que será reutilizado.  Um elemento que se refere a outro elemento não pode ser reutilizado; isto é, seu *id* não pode ser reutilizado; isto é, seu *id* não pode ser o valor de nenhum atributo *refer*.  O elemento referido deve ser um elemento [&lt;switch&gt;](switch.md).</p><p>O elemento referido e o elemento que se refere a ele devem ser considerados iguais apenas em relação à especificação de seus dados.</p><p>Se o nó referido for definido em um documento D importado, o valor do atributo *refer* deverá ter o formato "alias#id", onde "alias" é o valor do atributo *alias* associado ao componente importado D.</p> |

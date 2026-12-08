@@ -1,5 +1,6 @@
 ---
 title: "Normas"
+description: Catálogo completo das normas ABNT NBR (séries 15606 e 25601-25609) e recomendações ITU-T para o middleware Ginga, TV 2.5 e TV 3.0 (DTV+).
 ---
 
 # Normas

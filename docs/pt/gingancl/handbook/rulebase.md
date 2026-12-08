@@ -28,12 +28,12 @@ componentes alternativos ou descritores alternativos.
 
 ### Sintaxe { data-search-exclude }
 
-| Elemento | Atributos | Conteúdo | Pai |  |  |
-| --- | --- | --- | --- | --- | --- |
-| [&lt;ruleBase&gt;](rulebase.md) | *id* | ([&lt;importBase&gt;](importbase.md) | [&lt;compositeRule&gt;](compositerule.md) | [&lt;rule&gt;](rule.md))+ | [&lt;head&gt;](head.md) |
+| Elemento | Atributos | Conteúdo | Pai |
+| --- | --- | --- | --- |
+| [&lt;ruleBase&gt;](rulebase.md) | *id* | ([&lt;importBase&gt;](importbase.md) &#124; [&lt;compositeRule&gt;](compositerule.md) &#124; [&lt;rule&gt;](rule.md))+ | [&lt;head&gt;](head.md) |
 
 ### Atributos { data-search-exclude }
 
 | Nome | Valor | Descrição |
 | --- | --- | --- |
-| *id* | Pode receber qualquer valor de string que comece com uma letra ou sublinhado e que contenha apenas letras, dígitos, <"."> e <"_">. | O atributo *id* identifica exclusivamente o elemento dentro de um documento. |
+| *id* | Pode receber qualquer valor de string que comece com uma letra ou sublinhado e que contenha apenas letras, dígitos, `"."` e `"_"`. | O atributo *id* identifica exclusivamente o elemento dentro de um documento. |

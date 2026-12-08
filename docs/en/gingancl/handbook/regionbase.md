@@ -60,14 +60,14 @@ type) is initialized with the *region* attribute value.
 
 ### Syntax { data-search-exclude }
 
-| Element | Attributes | Content | Parent |  |
-| --- | --- | --- | --- | --- |
-| [&lt;regionBase&gt;](regionbase.md) | *id*, *device*, *region* | ([&lt;importBase&gt;](importbase.md) | [&lt;region&gt;](region.md))+ | [&lt;head&gt;](head.md) |
+| Element | Attributes | Content | Parent |
+| --- | --- | --- | --- |
+| [&lt;regionBase&gt;](regionbase.md) | *id*, *device*, *region* | ([&lt;importBase&gt;](importbase.md) &#124; [&lt;region&gt;](region.md))+ | [&lt;head&gt;](head.md) |
 
 ### Attributes { data-search-exclude }
 
 | Name | Value | Description |
 | --- | --- | --- |
-| *id* | It may receive any string value that begins with a letter or an underscore and that only contains letters, digits, <".">, and <"_">. | The *id* attribute uniquely identifies the element within a document. |
+| *id* | It may receive any string value that begins with a letter or an underscore and that only contains letters, digits, `"."`, and `"_"`. | The *id* attribute uniquely identifies the element within a document. |
 | *device* | "systemScreen(i)" or "systemAudio(i)".  Where the attribute is not specified, the presentation shall take place in the same device class that runs the NCL player. | The *device* attribute identifies the class of devices where presentation will take place. |
 | *region* | IDREF. | The *region* attribute identify a [&lt;region&gt;](region.md) element in another [&lt;regionBase&gt;](regionbase.md) associated with the parent device that creates the bit map sent to the passive class; in the specified region the bitmap must also be exhibited. |

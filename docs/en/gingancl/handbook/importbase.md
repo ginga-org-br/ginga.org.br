@@ -28,7 +28,7 @@ elementsdefined in an external document) to another already-defined
 base. ItsdocumentURIattribute refers to a URI corresponding to the NCL
 document containing the base to be imported. The alias attribute specifies a
 name to be used as prefix when referring to elements of this imported
-base. The reference must have the format: <nowiki>alias#element_id</nowiki>.
+base. The reference must have the format: `alias#element_id`.
 
 The import operation is transitive, that is, if baseA imports baseB that
 imports baseC, then baseA imports baseC. However, the alias defined for
@@ -79,7 +79,7 @@ The following constraints must be satisfied:
 
 | Name | Value | Description |
 | --- | --- | --- |
-| *alias* | It may receive any string value that begins with a letter or an underscore and that only contains letters, digits, <".">, and <"_">. | The *alias* attribute specifies a name to be used as prefix when referring to elements of the imported base.  The *alias* value must be unique in a document ands its scope is constrained to the document that has defined the alias attribute. |
+| *alias* | It may receive any string value that begins with a letter or an underscore and that only contains letters, digits, `"."`, and `"_"`. | The *alias* attribute specifies a name to be used as prefix when referring to elements of the imported base.  The *alias* value must be unique in a document ands its scope is constrained to the document that has defined the alias attribute. |
 | *documentURI* | URI. | The *documentURI* attribute is the locator for the NCL document from where the base or document will be imported. |
 | *region* | IDREF. | The *region* attribute may be used when importing a [&lt;regionBase&gt;](regionbase.md).  It identifies a [&lt;region&gt;](region.md) element of the importing document that will nest (will be the parent region) all imported [&lt;region&gt;](region.md) elements. |
 | *baseId* | IDREF. | The *baseId* attribute may be used when importing a [&lt;regionBase&gt;](regionbase.md).  It defines the [&lt;regionBase&gt;](regionbase.md) element to be imported through its *id* value. |

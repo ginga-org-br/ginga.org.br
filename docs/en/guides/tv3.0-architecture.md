@@ -1,5 +1,7 @@
 ---
 title: "TV 3.0 Architecture"
+author: "Carlos Eduardo Coelho Batista"
+description: Interactive guide and cheat sheet for Brazilian TV 3.0 architecture (ABNT NBR 25601-25609:2025 / DTV+) covering RF physical layer, ROUTE/DASH IP transport, LLS/SLS signaling, and application platform.
 ---
 
 <style>

@@ -53,7 +53,34 @@ automatically restarted (transited from sleeping to occurring states) by the
 NCL player.  This attribute may contain the "indefinite" value, leading to
 an endless loop of the event occurrences until some external interruption.
 
-![Figure 1: Event state machine.](/assets/state-machine.png)
+<figure class="ginga-diagram-figure">
+<svg class="ginga-diagram ginga-diagram--state-machine" viewBox="0 0 560 270" role="img" aria-label="NCL Event State Machine">
+  <defs>
+    <marker id="sm-arrow-en" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"></path>
+    </marker>
+  </defs>
+  <ellipse class="ginga-diagram__node" cx="280" cy="42" rx="76" ry="26"></ellipse>
+  <text class="ginga-diagram__node-label" x="280" y="47" text-anchor="middle">paused</text>
+  <ellipse class="ginga-diagram__node" cx="96" cy="210" rx="78" ry="26"></ellipse>
+  <text class="ginga-diagram__node-label" x="96" y="215" text-anchor="middle">sleeping</text>
+  <ellipse class="ginga-diagram__node" cx="464" cy="210" rx="78" ry="26"></ellipse>
+  <text class="ginga-diagram__node-label" x="464" y="215" text-anchor="middle">occurring</text>
+  <path class="ginga-diagram__edge" d="M 152 190 Q 280 128 408 190" marker-end="url(#sm-arrow-en)"></path>
+  <text class="ginga-diagram__edge-label" x="280" y="150" text-anchor="middle">start</text>
+  <path class="ginga-diagram__edge" d="M 386 210 L 176 210" marker-end="url(#sm-arrow-en)"></path>
+  <text class="ginga-diagram__edge-label" x="280" y="202" text-anchor="middle">stop | natural end</text>
+  <path class="ginga-diagram__edge" d="M 408 230 Q 280 268 152 230" marker-end="url(#sm-arrow-en)"></path>
+  <text class="ginga-diagram__edge-label" x="280" y="262" text-anchor="middle">abort</text>
+  <path class="ginga-diagram__edge" d="M 436 184 L 324 66" marker-end="url(#sm-arrow-en)"></path>
+  <text class="ginga-diagram__edge-label" x="348" y="128" text-anchor="end">pause</text>
+  <path class="ginga-diagram__edge" d="M 342 56 L 454 176" marker-end="url(#sm-arrow-en)"></path>
+  <text class="ginga-diagram__edge-label" x="414" y="114" text-anchor="start">resume</text>
+  <path class="ginga-diagram__edge" d="M 224 58 L 110 180" marker-end="url(#sm-arrow-en)"></path>
+  <text class="ginga-diagram__edge-label" x="150" y="108" text-anchor="end">stop | abort</text>
+</svg>
+<figcaption>Figure 1: NCL event state machine.</figcaption>
+</figure>
 
 NCL 3.0 EDTV profile defines the following types of events:
 
@@ -83,12 +110,12 @@ NCL 3.0 EDTV profile defines the following types of events:
 
 ### Syntax { data-search-exclude }
 
-| Element | Attributes | Content | Parent |  |  |
-| --- | --- | --- | --- | --- | --- |
-| [&lt;causalConnector&gt;](causalconnector.md) | <u>*id*</u> | ([&lt;connectorParam&gt;](connectorparam.md)*, ([&lt;simpleCondition&gt;](simplecondition.md) | [&lt;compoundCondition&gt;](compoundcondition.md)), ([&lt;simpleAction&gt;](simpleaction.md) | [&lt;compoundAction&gt;](compoundaction.md))) | [&lt;connectorBase&gt;](connectorbase.md) |
+| Element | Attributes | Content | Parent |
+| --- | --- | --- | --- |
+| [&lt;causalConnector&gt;](causalconnector.md) | <u>*id*</u> | ([&lt;connectorParam&gt;](connectorparam.md)*, ([&lt;simpleCondition&gt;](simplecondition.md) &#124; [&lt;compoundCondition&gt;](compoundcondition.md)), ([&lt;simpleAction&gt;](simpleaction.md) &#124; [&lt;compoundAction&gt;](compoundaction.md))) | [&lt;connectorBase&gt;](connectorbase.md) |
 
 ### Attributes { data-search-exclude }
 
 | Name | Value | Description |
 | --- | --- | --- |
-| *id* | It may receive any string value that begins with a letter or an underscore and that only contains letters, digits, <".">, and <"_">. | The *id* attribute uniquely identifies the element within a document. |
+| *id* | It may receive any string value that begins with a letter or an underscore and that only contains letters, digits, `"."`, and `"_"`. | The *id* attribute uniquely identifies the element within a document. |

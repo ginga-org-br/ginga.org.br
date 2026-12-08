@@ -1,5 +1,6 @@
 ---
 title: Sobre Ginga-HTML5
+description: Descripción general de Ginga-HTML5 (ABNT NBR 15606-10), el perfil estandarizado de HTML5, CSS y APIs JavaScript para receptores de TV Digital interactiva (TV 2.5 y TV 3.0).
 ---
 
 # Ginga-HTML5

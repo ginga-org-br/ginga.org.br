@@ -36,9 +36,9 @@ action must be applied after the specified delay.
 
 ### Syntax { data-search-exclude }
 
-| Element | Attributes | Content | Parent |  |
-| --- | --- | --- | --- | --- |
-| [&lt;compoundAction&gt;](compoundaction.md) | <u>*operator*</u>, *delay* | ([&lt;simpleAction&gt;](simpleaction.md) | [&lt;compoundAction&gt;](compoundaction.md))+ | [&lt;causalConnector&gt;](causalconnector.md) or [&lt;compoundAction&gt;](compoundaction.md) |
+| Element | Attributes | Content | Parent |
+| --- | --- | --- | --- |
+| [&lt;compoundAction&gt;](compoundaction.md) | <u>*operator*</u>, *delay* | ([&lt;simpleAction&gt;](simpleaction.md) &#124; [&lt;compoundAction&gt;](compoundaction.md))+ | [&lt;causalConnector&gt;](causalconnector.md) or [&lt;compoundAction&gt;](compoundaction.md) |
 
 ### Attributes { data-search-exclude }
 

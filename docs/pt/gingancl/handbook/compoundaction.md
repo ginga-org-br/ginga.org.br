@@ -36,9 +36,9 @@ a ação deve ser aplicada após o atraso especificado.
 
 ### Sintaxe { data-search-exclude }
 
-| Elemento | Atributos | Conteúdo | Pai |  |
-| --- | --- | --- | --- | --- |
-| [&lt;compoundAction&gt;](compoundaction.md) | <u>*operador*</u>, *atraso* | ([&lt;simpleAction&gt;](simpleaction.md) | [&lt;compoundAction&gt;](compoundaction.md))+ | [&lt;causalConnector&gt;](causalconnector.md) ou [&lt;compoundAction&gt;](compoundaction.md) |
+| Elemento | Atributos | Conteúdo | Pai |
+| --- | --- | --- | --- |
+| [&lt;compoundAction&gt;](compoundaction.md) | <u>*operador*</u>, *atraso* | ([&lt;simpleAction&gt;](simpleaction.md) &#124; [&lt;compoundAction&gt;](compoundaction.md))+ | [&lt;causalConnector&gt;](causalconnector.md) ou [&lt;compoundAction&gt;](compoundaction.md) |
 
 ### Atributos { data-search-exclude }
 

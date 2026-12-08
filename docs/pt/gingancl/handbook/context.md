@@ -45,5 +45,5 @@ o referido elemento.
 
 | Nome | Valor | Descrição |
 | --- | --- | --- |
-| *id* | Pode receber qualquer valor de string que comece com uma letra ou sublinhado e que contenha apenas letras, dígitos, <"."> e <"_">. | O atributo *id* identifica exclusivamente o elemento dentro de um documento. |
+| *id* | Pode receber qualquer valor de string que comece com uma letra ou sublinhado e que contenha apenas letras, dígitos, `"."` e `"_"`. | O atributo *id* identifica exclusivamente o elemento dentro de um documento. |
 | *consulte* | IDREF ou a string "alias#id" onde "id" é um valor IDREF. | <p>O atributo *refer* refere-se a um elemento *id* que será reutilizado.  Um elemento que se refere a outro elemento não pode ser reutilizado; isto é, seu valor *id* não pode ser o valor de qualquer atributo *refer*.  O elemento referido deve ser um elemento [&lt;context&gt;](context.md) ou um elemento [&lt;body&gt;](body.md) importado.</p><p>O elemento referido e o elemento que se refere a ele devem ser considerados iguais em relação à especificação de seus dados.</p> <p>Se o nó referido (elemento [&lt;context&gt;](context.md) ou [&lt;body&gt;](body.md)) é definido em um documento D importado, o valor do atributo *refer* deve ter o formato "alias#id", onde "alias" é o valor do atributo *alias* associado ao documento D importado.</p> |

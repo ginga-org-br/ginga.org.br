@@ -60,7 +60,7 @@ el valor definido en los atributos homónimos de [&lt;descriptor&gt;](descriptor
 ### Propiedades predefinidas { data-search-exclude }
 
 Se utilizan varias palabras reservadas para especificar propiedades con valores predefinidos.
-semántica conocida por los jugadores de la NCL. Estas propiedades, su semántica, su
+semántica conocida por los reproductores NCL. Estas propiedades, su semántica, su
 Los valores posibles y sus valores predeterminados se presentan a continuación.
 
 #### Propiedades predefinidas para todos los &lt;media&gt; elementos { data-search-exclude }

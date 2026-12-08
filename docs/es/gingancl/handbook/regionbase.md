@@ -60,14 +60,14 @@ tipo) se inicializa con el valor del atributo *región*.
 
 ### Sintaxis { data-search-exclude }
 
-| Elemento | Atributos | Contenido | Padre |  |
-| --- | --- | --- | --- | --- |
-| [&lt;regionBase&gt;](regionbase.md) | *id*, *dispositivo*, *región* | ([&lt;importBase&gt;](importbase.md) | [&lt;region&gt;](region.md))+ | [&lt;head&gt;](head.md) |
+| Elemento | Atributos | Contenido | Padre |
+| --- | --- | --- | --- |
+| [&lt;regionBase&gt;](regionbase.md) | *id*, *dispositivo*, *región* | ([&lt;importBase&gt;](importbase.md) &#124; [&lt;region&gt;](region.md))+ | [&lt;head&gt;](head.md) |
 
 ### Atributos { data-search-exclude }
 
 | Nombre | Valor | Descripción |
 | --- | --- | --- |
-| *identificación* | Puede recibir cualquier valor de cadena que comience con una letra o un guión bajo y que solo contenga letras, dígitos, <"."> y <"_">. | El atributo *id* identifica de forma única el elemento dentro de un documento. |
+| *identificación* | Puede recibir cualquier valor de cadena que comience con una letra o un guión bajo y que solo contenga letras, dígitos, `"."` y `"_"`. | El atributo *id* identifica de forma única el elemento dentro de un documento. |
 | *dispositivo* | "systemScreen(i)" o "systemAudio(i)".  Cuando no se especifica el atributo, la presentación se realizará en la misma clase de dispositivo que ejecuta el reproductor NCL. | El atributo *dispositivo* identifica la clase de dispositivos donde se realizará la presentación. |
 | *región* | IDREF. | El atributo *region* identifica un elemento [&lt;region&gt;](region.md) en otro [&lt;regionBase&gt;](regionbase.md) asociado con el dispositivo principal que crea el mapa de bits enviado a la clase pasiva; en la región especificada también se debe exhibir el mapa de bits. |

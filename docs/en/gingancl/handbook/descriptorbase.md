@@ -26,12 +26,12 @@ elements, each of which defines initial values of [&lt;media&gt;](media.md) prop
 
 ### Syntax { data-search-exclude }
 
-| Element | Attributes | Content | Parent |  |  |
-| --- | --- | --- | --- | --- | --- |
-| [&lt;descriptorBase&gt;](descriptorbase.md) | *id* | ([&lt;importBase&gt;](importbase.md) | [&lt;descriptor&gt;](descriptor.md) | [&lt;descriptorSwitch&gt;](descriptorswitch.md))+ | [&lt;head&gt;](head.md) |
+| Element | Attributes | Content | Parent |
+| --- | --- | --- | --- |
+| [&lt;descriptorBase&gt;](descriptorbase.md) | *id* | ([&lt;importBase&gt;](importbase.md) &#124; [&lt;descriptor&gt;](descriptor.md) &#124; [&lt;descriptorSwitch&gt;](descriptorswitch.md))+ | [&lt;head&gt;](head.md) |
 
 ### Attributes { data-search-exclude }
 
 | Name | Value | Description |
 | --- | --- | --- |
-| *id* | It may receive any string value that begins with a letter or an underscore and that only contains letters, digits, <".">, and <"_">. | The *id* attribute uniquely identifies the element within a document. |
+| *id* | It may receive any string value that begins with a letter or an underscore and that only contains letters, digits, `"."`, and `"_"`. | The *id* attribute uniquely identifies the element within a document. |

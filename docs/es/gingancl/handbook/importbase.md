@@ -28,7 +28,7 @@ elementos definidos en un documento externo) a otro ya definido
 base. Su atributodocumentURI se refiere a un URI correspondiente a la NCL
 documento que contiene la base a importar. El atributo alias especifica un
 nombre que se utilizará como prefijo cuando se haga referencia a elementos de este importado
-base. La referencia debe tener el formato: <nowiki>alias#element_id</nowiki>.
+base. La referencia debe tener el formato: `alias#element_id`.
 
 La operación de importación es transitiva, es decir, si baseA importa baseB que
 importa baseC, luego baseA importa baseC. Sin embargo, el alias definido para
@@ -79,7 +79,7 @@ Se deben cumplir las siguientes restricciones:
 
 | Nombre | Valor | Descripción |
 | --- | --- | --- |
-| *alias* | Puede recibir cualquier valor de cadena que comience con una letra o un guión bajo y que solo contenga letras, dígitos, <"."> y <"_">. | El atributo *alias* especifica un nombre que se utilizará como prefijo cuando se haga referencia a elementos de la base importada.  El valor *alias* debe ser único en un documento y su alcance está restringido al documento que ha definido el atributo alias. |
+| *alias* | Puede recibir cualquier valor de cadena que comience con una letra o un guión bajo y que solo contenga letras, dígitos, `"."` y `"_"`. | El atributo *alias* especifica un nombre que se utilizará como prefijo cuando se haga referencia a elementos de la base importada.  El valor *alias* debe ser único en un documento y su alcance está restringido al documento que ha definido el atributo alias. |
 | *documentURI* | URI. | El atributo *documentURI* es el localizador del documento NCL desde donde se importará la base o el documento. |
 | *región* | IDREF. | El atributo *región* se puede utilizar al importar un [&lt;regionBase&gt;](regionbase.md).  Identifica un elemento [&lt;region&gt;](region.md) del documento de importación que anidará (será la región principal) todos los elementos [&lt;region&gt;](region.md) importados. |
 | *ID base* | IDREF. | El atributo *baseId* se puede utilizar al importar un [&lt;regionBase&gt;](regionbase.md).  Define el elemento [&lt;regionBase&gt;](regionbase.md) que se importará a través de su valor *id*. |

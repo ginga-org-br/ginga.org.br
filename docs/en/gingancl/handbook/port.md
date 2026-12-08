@@ -43,6 +43,6 @@ anchor// is assumed.
 
 | Name | Value | Description |
 | --- | --- | --- |
-| *id* | It may receive any string value that begins with a letter or an underscore and that only contains letters, digits, <".">, and <"_">. | The *id* attribute uniquely identifies the element within a document. |
+| *id* | It may receive any string value that begins with a letter or an underscore and that only contains letters, digits, `"."`, and `"_"`. | The *id* attribute uniquely identifies the element within a document. |
 | *component* | IDREF. | The *component* attribute identifies a child element of the composition, which may be a media object or another composite-object, through its *id* value. |
 | *interface* | <p>String.</p><p>The default value is the whole content anchor.</p> | The *interface* attribute uniquely identifies an interface ([&lt;area&gt;](area.md), [&lt;property&gt;](property.md), [&lt;port&gt;](port.md), or [&lt;switchPort&gt;](switchport.md)) of a child element of the composition, through its *id* or *name* value.  Defaults to the whole content anchor of the referred component. |

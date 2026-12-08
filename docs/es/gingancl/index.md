@@ -1,5 +1,6 @@
 ---
 title: Sobre Ginga-NCL
+description: Descripción general de Ginga-NCL, entorno de presentación declarativa en Nested Context Language (NCL) para TV Digital ISDB-Tb y TV 3.0, incluidas las versiones 3.0 a 4.0 e informes de la PUC-Rio.
 ---
 
 # Ginga-NCL
@@ -29,34 +30,40 @@ Ginga-NCL es el subsistema Ginga encargado de la presentación de documentos NCL
 
 ## ¿Qué es NCL?
 
-NCL es el acrónimo de *Lenguaje de contexto anidado*.
+NCL es el acrónimo de *Nested Context Language*.
 
-NCL es un lenguaje declarativo, de hecho una aplicación XML, que ha sido especificado de forma modular, con el objetivo de combinar sus módulos en un lenguaje perfiles.
+NCL es un lenguaje declarativo (una aplicación XML) especificado de forma modular, con el objetivo de combinar sus módulos en perfiles de lenguaje.
 
-Entre los perfiles de NCL se encuentran aquellos dirigidos al dominio DTV.  La flexibilidad de NCL, su función de reutilización, soporte multidispositivo, contenido de aplicaciones y adaptabilidad de la presentación y, principalmente, su soporte intrínseco para facilitar definir la sincronización espacio-temporal entre los activos de los medios, incluidos aquellos provenientes de las interacciones de los espectadores, hacen de NCL una solución excepcional para todos tipos de sistemas DTV interactivos.
+Entre los perfiles de NCL se encuentran aquellos dirigidos al dominio DTV. La flexibilidad de NCL, su facilidad de reutilización, el soporte multidispositivo, la adaptabilidad del contenido y de la presentación y, principalmente, su soporte intrínseco para definir la sincronización espacio-temporal entre objetos de medios (incluidos los provenientes de las interacciones del espectador) hacen de NCL una solución excepcional para todo tipo de sistemas de TV Digital interactiva.
 
 NCL es el lenguaje declarativo del middleware DTV japonés-brasileño ISDB-T<sub>B</sub>[^1][^2], y también la Recomendación UIT-T para servicios de IPTV[^3].
 
-NCL tiene una separación más estricta entre el contenido y la estructura de la aplicación. NCL no define ningún contenido multimedia por sí mismo.  En cambio, define el pegamento que mantiene unidos a los medios en presentaciones multimedia.  Así, una NCL documento sólo define cómo se estructuran y relacionan los objetos multimedia en el tiempo y espacio.
+NCL mantiene una separación estricta entre el contenido y la estructura de la aplicación. NCL no define ningún contenido multimedia por sí mismo: en cambio, define el pegamento que mantiene unidos los medios en presentaciones multimedia. Así, un documento NCL solo define cómo se estructuran y relacionan los objetos multimedia en el tiempo y el espacio.
 
-Como lenguaje *pegamento*, NCL no restringe ni prescribe ningún tipo de contenido de objeto multimedia.  Los objetos multimedia admitidos dependen del reproductores multimedia integrados en el formateador NCL (el reproductor NCL).
+Como lenguaje *pegamento*, NCL no restringe ni prescribe ningún tipo de contenido de objeto multimedia. Los objetos multimedia admitidos dependen de los reproductores multimedia integrados en el formateador NCL (el reproductor NCL).
 
-Por lo tanto, podemos tener contenido perceptual, como videos, imágenes, audios y textos, como objetos multimedia NCL.  También podemos tener objetos multimedia con imperativo contenido del código, como código Lua, código ECMAScript, código Java, etc. Además, podemos tener objetos multimedia con contenido de código declarativo, como los basados en HTML código, código SVG, código X3D, código SMIL, código NCL (sí, las aplicaciones NCL incorporan otras aplicaciones NCL), etc. Por lo tanto, NCL no sustituye sino que incorpora aplicaciones de otros lenguajes, relacionando todos los objetos en el tiempo y el espacio en una presentación distribuida en múltiples dispositivos.
+Por lo tanto, podemos tener contenido perceptual, como videos, imágenes, audios y textos, como objetos multimedia NCL. También podemos tener objetos multimedia con código imperativo, como Lua, ECMAScript o Java. Además, podemos tener objetos multimedia con código declarativo, como HTML, SVG, X3D, SMIL y la propia NCL (las aplicaciones NCL pueden incorporar otras aplicaciones NCL). De este modo, NCL no sustituye a otros lenguajes, sino que los integra, relacionando todos los objetos en el tiempo y el espacio en una presentación distribuida en múltiples dispositivos.
 
 ## Versiones NCL
 
-Las siguientes instrucciones de procesamiento deben escribirse en un documento NCL. Identifican las aplicaciones NCL y la versión NCL con la que cumple el documento.
+Las siguientes instrucciones de procesamiento deben escribirse en un documento NCL. Identifican las aplicaciones NCL y la versión de NCL con la que cumple el documento.
 
 ```xml
 <?xml version="1.0" encoding="ISO-8859-1"?>
-<ncl id="any string" xmlns="http://www.ncl.org.br/NCL3.0/profileName">
+<ncl id="any string" xmlns="http://www.ncl.org.br/NCL3.0/EDTVProfile">
 ```
 
-Una versión específica se indica en la ruta URI, donde el número de versión "x.y" se escribe inmediatamente después de "/NCL".
+Una versión específica se indica en la ruta URI, donde el número de versión `x.y` se escribe inmediatamente después de `/NCL`.
 
-El número de versión de una especificación de documento NCL consta de un número mayor y un número menor, separados por un punto. Los números se representan como cadenas de caracteres decimales con los ceros a la izquierda suprimidos. El número de versión estándar inicial es 3.0.
+El número de versión de una especificación de documento NCL consta de un número principal (*major*) y un número secundario (*minor*), separados por un punto. Los números se representan como cadenas decimales sin ceros a la izquierda. El número de versión estándar inicial es `3.0`.
 
-Las nuevas versiones de NCL se publicarán de acuerdo con la siguiente política de versionado. Si los reproductores NCL compatibles con versiones anteriores aún pueden recibir un documento basado en la especificación revisada — debido a correcciones de errores, razones operativas o la adición de una nueva notación de sintaxis concisa ("azúcar sintáctico") que pueda traducirse en tiempo de compilación a la anterior —, la nueva versión de NCL se publicará actualizando el número menor. Si los reproductores NCL compatibles con versiones anteriores no pueden recibir un documento basado en las especificaciones revisadas, debe actualizarse el número mayor.
+Las nuevas versiones de NCL se publican de acuerdo con la siguiente política de versionado: si los reproductores NCL compatibles con versiones anteriores aún pueden procesar un documento basado en la especificación revisada (debido a correcciones de errores, razones operativas o la adición de una notación concisa o "azúcar sintáctico" traducible en tiempo de compilación a la anterior), la nueva versión actualiza el número secundario. Si los reproductores anteriores no pueden procesar documentos basados en la nueva especificación, debe actualizarse el número principal.
+
+| Versión | Referencia Normativa | URI de Namespace Estándar | Aspectos Destacados |
+| :--- | :--- | :--- | :--- |
+| **NCL 3.0** | ABNT NBR 15606-2 (2007 / 2011), UIT-T H.761 | `http://www.ncl.org.br/NCL3.0/EDTVProfile` | Lenguaje declarativo base de ISDB-Tb (perfiles EDTV/BDTV), sincronización espacio-temporal, conectores causales, reglas adaptativas, comandos de edición en vivo y scripts NCLua. |
+| **NCL 3.1** | ABNT NBR 15606-2 (2018 / 2020) | `http://www.ncl.org.br/NCL3.1/EDTVProfile` | Extensiones retrocompatibles para Ginga Perfil D / TV 2.5, propiedades multimedia mejoradas, incrustación de objetos HTML5 e integración directa con Ginga-CC-WebServices. |
+| **NCL 4.0** | ABNT NBR 15606-2:2023 | `http://www.ncl.org.br/NCL4.0/EDTVProfile` | Especificación modernizada que alinea la sincronización multimedia declarativa con receptores de TV 2.5 y TV 3.0, perfiles de medios y dispositivos actualizados, mejoras multidispositivo e interoperabilidad ampliada con NCLua y WebServices. |
 
 ## Referencia del Manual NCL
 

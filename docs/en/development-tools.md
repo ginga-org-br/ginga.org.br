@@ -1,5 +1,6 @@
 ---
 title: "Development Tools"
+description: Tools, emulators, online playgrounds, and editor extensions for developing and testing Ginga NCL and HTML5 interactive TV applications.
 ---
 
 # Development Tools
