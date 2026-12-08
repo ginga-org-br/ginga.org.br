@@ -72,6 +72,26 @@ HTML_I18N = {
     ),
 }
 
+CCWS_I18N = {
+    "en": (
+        "Explore the Ginga-CC WebServices example below:",
+        "Explore the Ginga-CC WebServices examples below:",
+        "Ginga Playground examples",
+    ),
+    "pt": (
+        "Explore o exemplo de Ginga-CC WebServices abaixo:",
+        "Explore os exemplos de Ginga-CC WebServices abaixo:",
+        "Exemplos do Ginga Playground",
+    ),
+    "es": (
+        "Explore el ejemplo de Ginga-CC WebServices a continuación:",
+        "Explore los ejemplos de Ginga-CC WebServices a continuación:",
+        "Ejemplos de Ginga Playground",
+    ),
+}
+
+CCWS_EXAMPLE_NAMES = {"current_service.html"}
+
 BLOCK_RE = re.compile(
     r'\n+Explore [^\n]+:\n+<div class="ginga-playground-container">.*?</div>\n+',
     re.S,
@@ -267,29 +287,41 @@ def sync_handbook_playgrounds(catalog_data, docs_dir=DEFAULT_DOCS_DIR):
                         ncl_overview_path.write_text(new_ncl_text, encoding="utf-8")
                         updated += 1
 
-        html_path = docs_root / lang / "gingahtml5" / "index.md"
-        if html_path.is_file():
-            html_files = by_slug.get("html", [])
-            html_text = html_path.read_text(encoding="utf-8")
-            html_cleaned = BLOCK_RE.sub("\n\n", html_text)
-            if not html_files:
-                if html_cleaned != html_text:
-                    html_path.write_text(html_cleaned, encoding="utf-8")
-                    updated += 1
-            else:
-                m_h1 = H1_RE.search(html_cleaned)
-                if m_h1:
-                    h_one, h_many, h_aria = HTML_I18N[lang]
-                    tabs = build_tabs(html_files)
-                    widget = render_playground_block(
-                        "Ginga-HTML5", tabs, h_one, h_many, h_aria
-                    )
-                    pos = m_h1.end()
-                    rest = html_cleaned[pos:].lstrip("\n")
-                    new_html_text = html_cleaned[:pos] + widget + rest
-                    if new_html_text != html_text:
-                        html_path.write_text(new_html_text, encoding="utf-8")
+        all_html_files = by_slug.get("html", [])
+        html_overview_files = [
+            mf for mf in all_html_files
+            if os.path.basename(mf.partition("?")[0]) not in CCWS_EXAMPLE_NAMES
+        ]
+        ccws_files = [
+            mf for mf in all_html_files
+            if os.path.basename(mf.partition("?")[0]) in CCWS_EXAMPLE_NAMES
+        ]
+
+        for target_path, target_files, target_i18n, target_label in (
+            (docs_root / lang / "gingahtml5" / "index.md", html_overview_files, HTML_I18N[lang], "Ginga-HTML5"),
+            (docs_root / lang / "gingahtml5" / "ccws.md", ccws_files, CCWS_I18N[lang], "Ginga-CC WebServices"),
+        ):
+            if target_path.is_file():
+                page_text = target_path.read_text(encoding="utf-8")
+                page_cleaned = BLOCK_RE.sub("\n\n", page_text)
+                if not target_files:
+                    if page_cleaned != page_text:
+                        target_path.write_text(page_cleaned, encoding="utf-8")
                         updated += 1
+                else:
+                    m_h1 = H1_RE.search(page_cleaned)
+                    if m_h1:
+                        t_one, t_many, t_aria = target_i18n
+                        tabs = build_tabs(target_files)
+                        widget = render_playground_block(
+                            target_label, tabs, t_one, t_many, t_aria
+                        )
+                        pos = m_h1.end()
+                        rest = page_cleaned[pos:].lstrip("\n")
+                        new_page_text = page_cleaned[:pos] + widget + rest
+                        if new_page_text != page_text:
+                            target_path.write_text(new_page_text, encoding="utf-8")
+                            updated += 1
 
     return updated
 

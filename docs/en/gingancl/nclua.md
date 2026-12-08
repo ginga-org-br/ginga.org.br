@@ -31,8 +31,7 @@ Explore the NCLua interactive examples below, including **GingaHero** (a rhythm 
 An NCLua script is declared as a [&lt;media&gt;](handbook/media.md) object referencing a `.lua` file (`type="application/x-ginga-NCLua"`). Communication with the enclosing NCL document happens through [&lt;area&gt;](handbook/area.md) anchors (presentation events) and [&lt;property&gt;](handbook/property.md) nodes (attribution events).
 
 ```xml
-<?xml version="1.0" encoding="ISO-8859-1"?>
-<ncl id="ncluaApp" xmlns="http://www.ncl.org.br/NCL3.0/EDTVProfile">
+<ncl>
   <head>
     <regionBase>
       <region id="rgLua" left="5%" top="70%" width="90%" height="22%" zIndex="2"/>

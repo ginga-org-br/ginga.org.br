@@ -46,24 +46,15 @@ Por lo tanto, podemos tener contenido perceptual, como videos, imágenes, audios
 
 ## Versiones NCL
 
-Las siguientes instrucciones de procesamiento deben escribirse en un documento NCL. Identifican las aplicaciones NCL y la versión de NCL con la que cumple el documento.
-
-```xml
-<?xml version="1.0" encoding="ISO-8859-1"?>
-<ncl id="any string" xmlns="http://www.ncl.org.br/NCL3.0/EDTVProfile">
-```
-
-Una versión específica se indica en la ruta URI, donde el número de versión `x.y` se escribe inmediatamente después de `/NCL`.
-
 El número de versión de una especificación de documento NCL consta de un número principal (*major*) y un número secundario (*minor*), separados por un punto. Los números se representan como cadenas decimales sin ceros a la izquierda. El número de versión estándar inicial es `3.0`.
 
 Las nuevas versiones de NCL se publican de acuerdo con la siguiente política de versionado: si los reproductores NCL compatibles con versiones anteriores aún pueden procesar un documento basado en la especificación revisada (debido a correcciones de errores, razones operativas o la adición de una notación concisa o "azúcar sintáctico" traducible en tiempo de compilación a la anterior), la nueva versión actualiza el número secundario. Si los reproductores anteriores no pueden procesar documentos basados en la nueva especificación, debe actualizarse el número principal.
 
-| Versión | Referencia Normativa | URI de Namespace Estándar | Aspectos Destacados |
-| :--- | :--- | :--- | :--- |
-| **NCL 3.0** | ABNT NBR 15606-2 (2007 / 2011), UIT-T H.761 | `http://www.ncl.org.br/NCL3.0/EDTVProfile` | Lenguaje declarativo base de ISDB-Tb (perfiles EDTV/BDTV), sincronización espacio-temporal, conectores causales, reglas adaptativas, comandos de edición en vivo y scripts NCLua. |
-| **NCL 3.1** | ABNT NBR 15606-2 (2018 / 2020) | `http://www.ncl.org.br/NCL3.1/EDTVProfile` | Extensiones retrocompatibles para Ginga Perfil D / TV 2.5, propiedades multimedia mejoradas, incrustación de objetos HTML5 e integración directa con Ginga-CC-WebServices. |
-| **NCL 4.0** | ABNT NBR 15606-2:2023 | `http://www.ncl.org.br/NCL4.0/EDTVProfile` | Especificación modernizada que alinea la sincronización multimedia declarativa con receptores de TV 2.5 y TV 3.0, perfiles de medios y dispositivos actualizados, mejoras multidispositivo e interoperabilidad ampliada con NCLua y WebServices. |
+| Versión | Referencia Normativa | Aspectos Destacados |
+| :--- | :--- | :--- |
+| **NCL 3.0** | ABNT NBR 15606-2 (2007 / 2011), UIT-T H.761 | Lenguaje declarativo base de ISDB-Tb (perfiles EDTV/BDTV), sincronización espacio-temporal, conectores causales, reglas adaptativas, comandos de edición en vivo y scripts NCLua. |
+| **NCL 3.1** | ABNT NBR 15606-2 (2018 / 2020) | Extensiones retrocompatibles para Ginga Perfil D / TV 2.5, propiedades multimedia mejoradas, incrustación de objetos HTML5 e integración directa con Ginga-CC-WebServices. |
+| **NCL 4.0** | ABNT NBR 15606-2:2023 | Especificación modernizada que alinea la sincronización multimedia declarativa con receptores de TV 2.5 y TV 3.0, perfiles de medios y dispositivos actualizados, mejoras multidispositivo e interoperabilidad ampliada con NCLua y WebServices. |
 
 ## Referencia del Manual NCL
 

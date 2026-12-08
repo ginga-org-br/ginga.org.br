@@ -31,8 +31,7 @@ Explore os exemplos interativos de NCLua abaixo, incluindo o **GingaHero** (jogo
 Um script NCLua é declarado como um objeto [&lt;media&gt;](handbook/media.md) que referencia um arquivo `.lua` (`type="application/x-ginga-NCLua"`). A comunicação com o documento NCL ocorre por meio de âncoras [&lt;area&gt;](handbook/area.md) (eventos de apresentação) e nós [&lt;property&gt;](handbook/property.md) (eventos de atribuição).
 
 ```xml
-<?xml version="1.0" encoding="ISO-8859-1"?>
-<ncl id="ncluaApp" xmlns="http://www.ncl.org.br/NCL3.0/EDTVProfile">
+<ncl>
   <head>
     <regionBase>
       <region id="rgLua" left="5%" top="70%" width="90%" height="22%" zIndex="2"/>
