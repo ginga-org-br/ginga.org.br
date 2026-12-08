@@ -1,7 +1,9 @@
-.PHONY: help deps test build build-playground check-links serve zip deploy analytics clean
+.PHONY: help deps test build build-playground check-links serve serve-local-gingaf zip deploy analytics clean
 
 CATALOG_URL ?= https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/catalog.json
 LOCAL_CATALOG ?= ../gingaf/examples/catalog.json
+GINGAF_DIR ?= ../gingaf
+GINGAF_CDN_PORT ?= 5174
 PORT ?= 8000
 
 help:
@@ -12,7 +14,8 @@ help:
 	@echo "  build-playground - Generate NCL handbook playground embeds from catalog.json"
 	@echo "  build            - Build the site"
 	@echo "  check-links      - Verify external links and playground app URLs in built site"
-	@echo "  serve            - Serve the site locally with a development server"
+	@echo "  serve              - Serve the site locally with a development server"
+	@echo "  serve-local-gingaf - Build and serve site locally using local gingaf.min.js CDN"
 	@echo "  zip              - Build and package site directory into site.zip"
 	@echo "  deploy           - Build, test, check links, and deploy site via rsync"
 	@echo "  analytics        - Open Google Analytics statistics in browser"
@@ -50,3 +53,6 @@ clean:
 
 serve:
 	python -m zensical serve -a 127.0.0.1:$(PORT)
+
+serve-local-gingaf: build
+	python scripts/serve_local_gingaf.py --port $(PORT) --gingaf-dir "$(GINGAF_DIR)" --cdn-port $(GINGAF_CDN_PORT)
