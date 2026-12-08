@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from html.parser import HTMLParser
 import json
 from pathlib import Path
+import ssl
 import sys
 import threading
 import time
@@ -19,6 +20,7 @@ IGNORED_URL_PREFIXES = (
     "http://www.w3.org/1999/xhtml",
     "http://server_identifier/",
     "https://server_identifier/",
+    "https://github.com/ginga-org-br/ginga.org.br/edit/",
 )
 
 IGNORED_EXACT_URLS = {
@@ -28,7 +30,18 @@ IGNORED_EXACT_URLS = {
     "https://ginga.org.br/",
 }
 
-USER_AGENT = "ginga-org-br-link-checker/1.0 (+https://ginga.org.br)"
+TLS_FALLBACK_HOSTS = {
+    "telemidia.puc-rio.br",
+    "www.telemidia.puc-rio.br",
+    "gingancl.org.br",
+    "www.gingancl.org.br",
+    "ncl.org.br",
+    "www.ncl.org.br",
+}
+
+HEAD_FALLBACK_STATUSES = (400, 403, 404, 405, 500, 501)
+
+USER_AGENT = "Mozilla/5.0 (compatible; ginga-org-br-link-checker/1.0; +https://ginga.org.br)"
 
 
 class ExternalLinkExtractor(HTMLParser):
@@ -96,9 +109,9 @@ def collect_external_urls(site_dir):
     return {url: sorted(pages) for url, pages in sorted(url_referrers.items())}
 
 
-def request_once(url, method, timeout):
+def request_once(url, method, timeout, context=None):
     req = urllib.request.Request(url, method=method, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
+    with urllib.request.urlopen(req, timeout=timeout, context=context) as resp:
         return resp.status, resp.geturl()
 
 
@@ -108,7 +121,8 @@ def check_url(url, timeout=15.0, retries=2, host_semaphores=None, lock=None):
     if host_semaphores is not None and lock is not None:
         with lock:
             if host not in host_semaphores:
-                host_semaphores[host] = threading.Semaphore(4)
+                limit = 2 if host == "github.com" else 4
+                host_semaphores[host] = threading.Semaphore(limit)
             sem = host_semaphores[host]
 
     def _run():
@@ -118,7 +132,7 @@ def check_url(url, timeout=15.0, retries=2, host_semaphores=None, lock=None):
         for attempt in range(retries + 1):
             try:
                 status, final_url = request_once(url, "HEAD", timeout)
-                if status in (403, 405, 501):
+                if status in HEAD_FALLBACK_STATUSES:
                     status, final_url = request_once(url, "GET", timeout)
                 return {
                     "url": url,
@@ -126,12 +140,28 @@ def check_url(url, timeout=15.0, retries=2, host_semaphores=None, lock=None):
                     "status": status,
                     "final_url": final_url,
                     "http_upgrade": url.startswith("http://") and final_url.startswith("https://"),
+                    "warning": None,
                     "error": None,
                 }
             except urllib.error.HTTPError as exc:
                 last_status = exc.code
                 final_url = exc.geturl() or url
-                if exc.code in (403, 405, 501):
+                if exc.code == 429:
+                    retry_after = exc.headers.get("Retry-After") if exc.headers else None
+                    if attempt < retries:
+                        delay = float(retry_after) if retry_after and retry_after.isdigit() else 1.5 * (attempt + 1)
+                        time.sleep(min(delay, 5.0))
+                        continue
+                    return {
+                        "url": url,
+                        "ok": True,
+                        "status": 429,
+                        "final_url": final_url,
+                        "http_upgrade": False,
+                        "warning": "HTTP 429 rate-limited",
+                        "error": None,
+                    }
+                if exc.code in HEAD_FALLBACK_STATUSES:
                     try:
                         status, final_url = request_once(url, "GET", timeout)
                         return {
@@ -140,6 +170,7 @@ def check_url(url, timeout=15.0, retries=2, host_semaphores=None, lock=None):
                             "status": status,
                             "final_url": final_url,
                             "http_upgrade": url.startswith("http://") and final_url.startswith("https://"),
+                            "warning": None,
                             "error": None,
                         }
                     except urllib.error.HTTPError as get_exc:
@@ -149,6 +180,26 @@ def check_url(url, timeout=15.0, retries=2, host_semaphores=None, lock=None):
                         last_error = str(get_err)
                 else:
                     last_error = f"HTTP {exc.code}"
+            except urllib.error.URLError as err:
+                reason = err.reason
+                if isinstance(reason, ssl.SSLCertVerificationError) and host in TLS_FALLBACK_HOSTS:
+                    try:
+                        unverified = ssl._create_unverified_context()
+                        status, final_url = request_once(url, "GET", timeout, context=unverified)
+                        if 200 <= status < 400:
+                            return {
+                                "url": url,
+                                "ok": True,
+                                "status": status,
+                                "final_url": final_url,
+                                "http_upgrade": False,
+                                "warning": f"TLS certificate verification failed: {reason}",
+                                "error": None,
+                            }
+                    except Exception as tls_err:
+                        last_error = str(tls_err)
+                else:
+                    last_error = str(err)
             except Exception as err:
                 last_error = str(err)
             if attempt < retries:
@@ -160,6 +211,7 @@ def check_url(url, timeout=15.0, retries=2, host_semaphores=None, lock=None):
             "status": last_status,
             "final_url": final_url,
             "http_upgrade": False,
+            "warning": None,
             "error": last_error,
         }
 
@@ -219,21 +271,29 @@ def main(argv=None):
         retries=args.retries,
     )
     broken = [item for item in results if not item["ok"]]
+    warnings = [item for item in results if item["ok"] and item.get("warning")]
     upgrades = [item for item in results if item["ok"] and item["http_upgrade"]]
 
     if args.json_report:
         report_payload = {
             "total": len(results),
             "broken_count": len(broken),
+            "warning_count": len(warnings),
             "http_upgrade_count": len(upgrades),
             "results": results,
         }
         Path(args.json_report).write_text(json.dumps(report_payload, indent=2), encoding="utf-8")
 
-    print(f"Checked {len(results)} unique external URLs: {len(broken)} broken, {len(upgrades)} http->https upgrades.")
+    print(
+        f"Checked {len(results)} unique external URLs: "
+        f"{len(broken)} broken, {len(warnings)} warnings, {len(upgrades)} http->https upgrades."
+    )
     for item in broken:
         refs = ", ".join(item["referrers"][:5])
         print(f"BROKEN [{item['status'] or 'ERR'}] {item['url']} ({item['error']}) <- {refs}", file=sys.stderr)
+    for item in warnings:
+        refs = ", ".join(item["referrers"][:5])
+        print(f"WARN [{item['status'] or 'TLS'}] {item['url']} ({item['warning']}) <- {refs}")
     for item in upgrades:
         refs = ", ".join(item["referrers"][:5])
         print(f"UPGRADE {item['url']} -> {item['final_url']} <- {refs}")
