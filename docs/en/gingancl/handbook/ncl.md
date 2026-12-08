@@ -4,9 +4,7 @@ title: "Element &lt;ncl&gt;"
 
 # &lt;ncl&gt;
 
-The [&lt;ncl&gt;](ncl.md) tag represents the root of an NCL document.
-
-The [&lt;ncl&gt;](ncl.md) tag is the container for all other NCL elements.
+The [&lt;ncl&gt;](ncl.md) element is the root of an NCL document and serves as the container for all other NCL elements.
 
 ### Syntax { data-search-exclude }
 

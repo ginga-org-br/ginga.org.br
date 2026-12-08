@@ -4,9 +4,7 @@ title: "Elemento &lt;ncl&gt;"
 
 # &lt;ncl&gt;
 
-El elemento [&lt;ncl&gt;](ncl.md) representa la raíz de un documento NCL.
-
-El elemento [&lt;ncl&gt;](ncl.md) es el contenedor de todos los demás elementos NCL.
+El elemento [&lt;ncl&gt;](ncl.md) representa la raíz de un documento NCL y actúa como el contenedor de todos los demás elementos NCL.
 
 ### Sintaxis { data-search-exclude }
 

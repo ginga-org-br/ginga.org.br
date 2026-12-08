@@ -4,9 +4,7 @@ title: "Elemento &lt;ncl&gt;"
 
 # &lt;ncl&gt;
 
-A tag [&lt;ncl&gt;](ncl.md) representa a raiz de um documento NCL.
-
-A tag [&lt;ncl&gt;](ncl.md) é o contêiner para todos os outros elementos NCL.
+O elemento [&lt;ncl&gt;](ncl.md) representa a raiz de um documento NCL e atua como o contêiner para todos os outros elementos NCL.
 
 ### Sintaxe { data-search-exclude }
 
