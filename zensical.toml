@@ -19,13 +19,14 @@ Copyright &copy; 2026 ginga.org.br team
 
 nav = [
     { "Português" = [
-        { "Intro" = "pt/index.md" },
-        { "Normas" = "pt/standards.md" },
-        { "Ferramentas de Desenvolvimento" = "pt/development-tools.md" },
-        { "Guias" = "pt/guides/index.md" },
-        { "Aplicações NCL" = [
+        { "Intro" = [
+            { "Início" = "pt/index.md" },
+            { "Normas" = "pt/standards.md" },
+            { "Ferramentas de Desenvolvimento" = "pt/development-tools.md" },
+            { "Guias" = "pt/guides/index.md" },
+        ] },
+        { "Ginga-NCL" = [
             { "Visão Geral" = "pt/gingancl/index.md" },
-            { "NCLua" = "pt/gingancl/nclua.md" },
             { "Estrutura e Contexto" = [
                 { "<media>" = "pt/gingancl/handbook/media.md" },
                 { "<ncl>" = "pt/gingancl/handbook/ncl.md" },
@@ -81,19 +82,22 @@ nav = [
                 { "<importedDocumentBase>" = "pt/gingancl/handbook/importeddocumentbase.md" },
                 { "<importNCL>" = "pt/gingancl/handbook/importncl.md" },
             ] },
+            { "NCLua" = "pt/gingancl/nclua.md" },
         ] },
-        { "Aplicações HTML" = [
+        { "Ginga-HTML5" = [
             { "Visão Geral" = "pt/gingahtml5/index.md" },
+            { "Integração CCWS" = "pt/gingahtml5/ccws.md" },
         ] },
     ] },
     { "English" = [
-        { "Intro" = "en/index.md" },
-        { "Standards" = "en/standards.md" },
-        { "Development Tools" = "en/development-tools.md" },
-        { "Guides" = "en/guides/index.md" },
-        { "NCL Apps" = [
+        { "Intro" = [
+            { "Welcome" = "en/index.md" },
+            { "Standards" = "en/standards.md" },
+            { "Development Tools" = "en/development-tools.md" },
+            { "Guides" = "en/guides/index.md" },
+        ] },
+        { "Ginga-NCL" = [
             { "Overview" = "en/gingancl/index.md" },
-            { "NCLua" = "en/gingancl/nclua.md" },
             { "Structure & Context" = [
                 { "<media>" = "en/gingancl/handbook/media.md" },
                 { "<ncl>" = "en/gingancl/handbook/ncl.md" },
@@ -149,19 +153,22 @@ nav = [
                 { "<importedDocumentBase>" = "en/gingancl/handbook/importeddocumentbase.md" },
                 { "<importNCL>" = "en/gingancl/handbook/importncl.md" },
             ] },
+            { "NCLua" = "en/gingancl/nclua.md" },
         ] },
-        { "HTML Apps" = [
+        { "Ginga-HTML5" = [
             { "Overview" = "en/gingahtml5/index.md" },
+            { "CCWS Integration" = "en/gingahtml5/ccws.md" },
         ] },
     ] },
     { "Español" = [
-        { "Intro" = "es/index.md" },
-        { "Normas" = "es/standards.md" },
-        { "Herramientas de Desarrollo" = "es/development-tools.md" },
-        { "Guías" = "es/guides/index.md" },
-        { "Aplicaciones NCL" = [
+        { "Intro" = [
+            { "Inicio" = "es/index.md" },
+            { "Normas" = "es/standards.md" },
+            { "Herramientas de Desarrollo" = "es/development-tools.md" },
+            { "Guías" = "es/guides/index.md" },
+        ] },
+        { "Ginga-NCL" = [
             { "Descripción General" = "es/gingancl/index.md" },
-            { "NCLua" = "es/gingancl/nclua.md" },
             { "Estructura y Contexto" = [
                 { "<media>" = "es/gingancl/handbook/media.md" },
                 { "<ncl>" = "es/gingancl/handbook/ncl.md" },
@@ -217,9 +224,11 @@ nav = [
                 { "<importedDocumentBase>" = "es/gingancl/handbook/importeddocumentbase.md" },
                 { "<importNCL>" = "es/gingancl/handbook/importncl.md" },
             ] },
+            { "NCLua" = "es/gingancl/nclua.md" },
         ] },
-        { "Aplicaciones HTML" = [
+        { "Ginga-HTML5" = [
             { "Descripción General" = "es/gingahtml5/index.md" },
+            { "Integración CCWS" = "es/gingahtml5/ccws.md" },
         ] },
     ] },
 ]
@@ -241,7 +250,8 @@ features = [
     "content.footnote.tooltips",
     "content.tabs.link",
     "content.tooltips",
-    "navigation.sections",
+    "navigation.tabs",
+    "navigation.tabs.sticky",
     "search.highlight",
 ]
 

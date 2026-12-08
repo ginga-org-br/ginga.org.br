@@ -1,6 +1,3 @@
-{#-
-  Custom nav-item.html override to properly escape HTML entities like <area>, <body>, <head> in navigation titles.
--#}
 {% macro render_status(nav_item, type) %}
   {% set class = "md-status md-status--" ~ type %}
   {% if config.extra.status and config.extra.status[type] %}
@@ -47,9 +44,10 @@
     </a>
   {% endif %}
 {% endmacro %}
-{% macro render(nav_item, path, level, parent) %}
+{% macro render(nav_item, path, level, parent, force_active=false) %}
+  {% set is_active = nav_item.active or force_active %}
   {% set class = "md-nav__item" %}
-  {% if nav_item.active %}
+  {% if is_active %}
     {% set class = class ~ " md-nav__item--active" %}
   {% endif %}
   {% if nav_item.pages %}
@@ -68,12 +66,12 @@
     {% endif %}
     {% set index = _.index %}
     {% if "navigation.tabs" in features %}
-      {% if level == 1 and nav_item.active %}
+      {% if level == 1 and is_active %}
         {% set class = class ~ " md-nav__item--section" %}
         {% set is_section = true %}
       {% endif %}
       {% if "navigation.sections" in features %}
-        {% if level == 2 and parent.active %}
+        {% if level == 2 and parent and parent.active %}
           {% set class = class ~ " md-nav__item--section" %}
           {% set is_section = true %}
         {% endif %}
@@ -85,14 +83,14 @@
       {% endif %}
     {% endif %}
     {% if "navigation.prune" in features %}
-      {% if not is_section and not nav_item.active %}
+      {% if not is_section and not is_active %}
         {% set class = class ~ " md-nav__item--pruned" %}
         {% set is_pruned = true %}
       {% endif %}
     {% endif %}
     <li class="{{ class }} md-nav__item--nested">
       {% if not is_pruned %}
-        {% set checked = "checked" if nav_item.active %}
+        {% set checked = "checked" if is_active %}
         {% if "navigation.expand" in features and not checked %}
           {% set indeterminate = "md-toggle--indeterminate" %}
         {% endif %}
@@ -117,7 +115,7 @@
             {% endif %}
           </div>
         {% endif %}
-        <nav class="md-nav" data-md-level="{{ level }}" aria-labelledby="{{ path }}_label" aria-expanded="{{ nav_item.active | tojson }}">
+        <nav class="md-nav" data-md-level="{{ level }}" aria-labelledby="{{ path }}_label" aria-expanded="{{ is_active | tojson }}">
           <label class="md-nav__title" for="{{ path }}">
             <span class="md-nav__icon md-icon"></span>
             {{ render_title(nav_item) }}

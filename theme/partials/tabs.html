@@ -1,0 +1,29 @@
+{% set _page_url = (page.url if page and page.url else "") %}
+{% macro first_url(item) %}{% if item.children %}{{ first_url(item.children | first) }}{% else %}{{ item.url | url }}{% endif %}{% endmacro %}
+<nav class="md-tabs" aria-label="{{ lang.t('tabs') }}" data-md-component="tabs">
+  <ul class="md-tabs__list">
+    {% set _matched = namespace(items=none) %}
+    {% for nav_item in nav.items %}
+      {% set lang_match = (nav_item.title == "Português" and _page_url[:3] == "pt/") or (nav_item.title == "English" and _page_url[:3] == "en/") or (nav_item.title == "Español" and _page_url[:3] == "es/") %}
+      {% if nav_item.active or lang_match %}
+        {% set _matched.items = nav_item.children %}
+      {% endif %}
+    {% endfor %}
+    {% if _matched.items %}
+      {% set _has_active = namespace(value=false) %}
+      {% for tab in _matched.items %}
+        {% if tab.active %}
+          {% set _has_active.value = true %}
+        {% endif %}
+      {% endfor %}
+      {% for tab in _matched.items %}
+        {% set _is_active = tab.active or (not _has_active.value and loop.first) %}
+        <li class="md-tabs__item{% if _is_active %} md-tabs__item--active{% endif %}">
+          <a href="{{ first_url(tab) }}" class="md-tabs__link">
+            {{ tab.title | e }}
+          </a>
+        </li>
+      {% endfor %}
+    {% endif %}
+  </ul>
+</nav>

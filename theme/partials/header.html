@@ -31,15 +31,11 @@
             {{ config.site_name }}
           </span>
         </div>
-        <div class="md-header__topic" data-md-component="header-topic">
-          <span class="md-ellipsis">
-            {% if page and page.title and page.title != config.site_name %}
-            {{ page.title | e }}
-            {% endif %}
-          </span>
-        </div>
       </div>
     </div>
+    {% if "navigation.tabs" in features %}
+    {% include "partials/tabs.html" %}
+    {% endif %}
     {% if config.theme.palette %}
     {% include "partials/palette.html" %}
     {% endif %}

@@ -26,9 +26,16 @@
       {% if nav_item.active or lang_match %}
         {% set active_found.value = true %}
         {% if nav_item.children %}
+          {% set any_child_active = namespace(value=false) %}
+          {% for child in nav_item.children %}
+            {% if child.active %}
+              {% set any_child_active.value = true %}
+            {% endif %}
+          {% endfor %}
           {% for child in nav_item.children %}
             {% set path = "__nav_" ~ loop.index %}
-            {{ item.render(child, path, 1) }}
+            {% set force_act = (not any_child_active.value and loop.first) %}
+            {{ item.render(child, path, 1, none, force_act) }}
           {% endfor %}
         {% else %}
           {% set path = "__nav_" ~ loop.index %}
