@@ -1,7 +1,8 @@
-.PHONY: help deps test build build-playground serve zip deploy-folder analytics clean
+.PHONY: help deps test build build-playground check-links serve zip deploy analytics clean
 
 CATALOG_URL ?= https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/catalog.json
 LOCAL_CATALOG ?= ../gingaf/examples/catalog.json
+PORT ?= 8000
 
 help:
 	@echo "Available Makefile targets:"
@@ -10,9 +11,10 @@ help:
 	@echo "  test             - Run unit tests"
 	@echo "  build-playground - Generate NCL handbook playground embeds from catalog.json"
 	@echo "  build            - Build the site"
+	@echo "  check-links      - Verify external links and playground app URLs in built site"
 	@echo "  serve            - Serve the site locally with a development server"
 	@echo "  zip              - Build and package site directory into site.zip"
-	@echo "  deploy-folder    - Deploy site to destination via rsync"
+	@echo "  deploy           - Build, test, check links, and deploy site via rsync"
 	@echo "  analytics        - Open Google Analytics statistics in browser"
 	@echo "  clean            - Cleanup built site and cache files"
 
@@ -29,11 +31,17 @@ build-playground:
 build:
 	python -m zensical build
 
+check-links:
+	python scripts/check_external_links.py
+
 zip: build-playground build
 	python -c "import shutil; shutil.make_archive('site', 'zip', 'site')"
 
-deploy-folder: build test
+deploy: build test check-links
 	python scripts/deploy_folder.py "$(GINGA_ORG_DEPLOY)"
+
+analytics:
+	python -c "import tomllib, webbrowser; cfg = tomllib.load(open('zensical.toml', 'rb')); pid = cfg['project']['extra']['analytics']['property_id']; webbrowser.open(f'https://analytics.google.com/analytics/web/#/p{pid}/reports/intelligenthome')"
 
 clean:
 	rm -rf site/
@@ -41,4 +49,4 @@ clean:
 	rm -f site.zip
 
 serve:
-	zensical serve
+	python -m zensical serve -a 127.0.0.1:$(PORT)
