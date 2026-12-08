@@ -5,19 +5,18 @@ description: Referencia completa de NCLua (ABNT NBR 15606-2 y UIT-T H.761), cubr
 
 # Referencia de Scripting y APIs NCLua
 
-Explore los ejemplos interactivos de NCLua a continuación, incluido **GingaHero** (un juego rítmico de guitarra desarrollado con NCL y Lua):
+Explore los ejemplos interactivos de NCLua a continuación:
 
 <div class="ginga-playground-container">
 
 <nav class="ginga-playground-tabs" role="tablist" aria-label="Ejemplos NCLua de Ginga Playground">
-  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="https://ginga.org.br/gingaf/playground/?app=https://raw.githubusercontent.com/ginga-org-br/ginga-ncl-apps-community/main/ginga-hero/main.ncl">GingaHero</button>
-  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="false" data-playground-src="https://ginga.org.br/gingaf/playground/?app=https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/media_nclua.ncl">media_nclua.ncl</button>
+  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="https://ginga.org.br/gingaf/playground/?app=https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/media_nclua.ncl">media_nclua.ncl</button>
   <button type="button" class="ginga-playground-tab" role="tab" aria-selected="false" data-playground-src="https://ginga.org.br/gingaf/playground/?app=https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/lua_canvas.ncl">lua_canvas.ncl</button>
 </nav>
 
 <iframe
   class="ginga-playground"
-  src="https://ginga.org.br/gingaf/playground/?app=https://raw.githubusercontent.com/ginga-org-br/ginga-ncl-apps-community/main/ginga-hero/main.ncl"
+  src="https://ginga.org.br/gingaf/playground/?app=https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/media_nclua.ncl"
   loading="lazy"
   allow="autoplay; fullscreen">
 </iframe>
@@ -172,7 +171,7 @@ local currentFocus = settings.service.currentFocus
 
 ## Lecturas Complementarias
 
-- Código fuente completo de **[GingaHero](https://github.com/ginga-org-br/ginga-ncl-apps-community/tree/main/ginga-hero)** en NCL + Lua (`main.ncl`, `frame/hero.lua`, `frame/menu.lua`, `frame/engine.lua`, `frame/musica.lua`).
+- [Juegos en NCLua](nclua-games.md) para ejemplos interactivos de desarrollo de juegos, incluido GingaHero.
 - [Descripción General de Ginga-NCL](index.md) e Informe Técnico PUC-Rio *Part 10: Imperative Objects in NCL (The NCLua Scripting Language)*.
 - Referencias del Manual NCL: [&lt;media&gt;](handbook/media.md), [&lt;area&gt;](handbook/area.md) y [&lt;property&gt;](handbook/property.md).
 - [Normas ABNT NBR 15606-2](../standards.md).

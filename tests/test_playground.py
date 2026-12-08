@@ -646,20 +646,35 @@ process.stdout.write(JSON.stringify({{
 
 @pytest.mark.parametrize("lang", LOCALES)
 def test_nclua_guide_embeds_gingahero_playground(built_site, lang):
+    expected_nclua_urls = (
+        f"https://ginga.org.br/gingaf/playground/?app={EXAMPLES_BASE_URL}/ginga.org.br/media_nclua.ncl",
+        f"https://ginga.org.br/gingaf/playground/?app={EXAMPLES_BASE_URL}/lua_canvas.ncl",
+    )
+    nclua_html_path = built_site / lang / "gingancl" / "nclua" / "index.html"
+    assert nclua_html_path.is_file(), f"Missing {nclua_html_path}"
+    nclua_parser = PlaygroundHTMLParser()
+    nclua_parser.feed(nclua_html_path.read_text(encoding="utf-8"))
+
+    assert len(nclua_parser.playground_iframes) == 1
+    assert nclua_parser.playground_iframes[0].get("src") == expected_nclua_urls[0]
+    assert [t.get("data-playground-src") for t in nclua_parser.playground_tabs] == list(
+        expected_nclua_urls
+    )
+
     expected_hero_url = (
         "https://ginga.org.br/gingaf/playground/?app="
         "https://raw.githubusercontent.com/ginga-org-br/ginga-ncl-apps-community/main/ginga-hero/main.ncl"
     )
-    html_path = built_site / lang / "gingancl" / "nclua" / "index.html"
-    assert html_path.is_file(), f"Missing {html_path}"
-    parser = PlaygroundHTMLParser()
-    parser.feed(html_path.read_text(encoding="utf-8"))
+    games_html_path = built_site / lang / "gingancl" / "nclua-games" / "index.html"
+    assert games_html_path.is_file(), f"Missing {games_html_path}"
+    games_parser = PlaygroundHTMLParser()
+    games_parser.feed(games_html_path.read_text(encoding="utf-8"))
 
-    assert len(parser.playground_iframes) == 1
-    assert parser.playground_iframes[0].get("src") == expected_hero_url
-    assert len(parser.playground_tabs) == 3
-    assert parser.playground_tabs[0].get("aria-selected") == "true"
-    assert parser.playground_tabs[0].get("data-playground-src") == expected_hero_url
+    assert len(games_parser.playground_iframes) == 1
+    assert games_parser.playground_iframes[0].get("src") == expected_hero_url
+    assert len(games_parser.playground_tabs) == 1
+    assert games_parser.playground_tabs[0].get("aria-selected") == "true"
+    assert games_parser.playground_tabs[0].get("data-playground-src") == expected_hero_url
 
 
 

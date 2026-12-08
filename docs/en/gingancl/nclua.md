@@ -5,19 +5,18 @@ description: Complete reference for NCLua (ABNT NBR 15606-2 and ITU-T H.761), co
 
 # NCLua Scripting and API Reference
 
-Explore the NCLua interactive examples below, including **GingaHero** (a rhythm guitar game built with NCL and Lua):
+Explore the NCLua interactive examples below:
 
 <div class="ginga-playground-container">
 
 <nav class="ginga-playground-tabs" role="tablist" aria-label="NCLua Ginga Playground examples">
-  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="https://ginga.org.br/gingaf/playground/?app=https://raw.githubusercontent.com/ginga-org-br/ginga-ncl-apps-community/main/ginga-hero/main.ncl">GingaHero</button>
-  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="false" data-playground-src="https://ginga.org.br/gingaf/playground/?app=https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/media_nclua.ncl">media_nclua.ncl</button>
+  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="https://ginga.org.br/gingaf/playground/?app=https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/media_nclua.ncl">media_nclua.ncl</button>
   <button type="button" class="ginga-playground-tab" role="tab" aria-selected="false" data-playground-src="https://ginga.org.br/gingaf/playground/?app=https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/lua_canvas.ncl">lua_canvas.ncl</button>
 </nav>
 
 <iframe
   class="ginga-playground"
-  src="https://ginga.org.br/gingaf/playground/?app=https://raw.githubusercontent.com/ginga-org-br/ginga-ncl-apps-community/main/ginga-hero/main.ncl"
+  src="https://ginga.org.br/gingaf/playground/?app=https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/media_nclua.ncl"
   loading="lazy"
   allow="autoplay; fullscreen">
 </iframe>
@@ -172,7 +171,7 @@ local currentFocus = settings.service.currentFocus
 
 ## Further Reading
 
-- **[GingaHero](https://github.com/ginga-org-br/ginga-ncl-apps-community/tree/main/ginga-hero)** full NCL + Lua source code (`main.ncl`, `frame/hero.lua`, `frame/menu.lua`, `frame/engine.lua`, `frame/musica.lua`).
+- [NCLua Games](nclua-games.md) for interactive game development examples including GingaHero.
 - [Ginga-NCL Overview](index.md) and PUC-Rio Technical Report *Part 10: Imperative Objects in NCL (The NCLua Scripting Language)*.
 - [&lt;media&gt;](handbook/media.md), [&lt;area&gt;](handbook/area.md), and [&lt;property&gt;](handbook/property.md) handbook references.
 - [ABNT NBR 15606-2 Standards](../standards.md).
