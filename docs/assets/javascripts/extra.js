@@ -43,16 +43,135 @@
     return item;
   }
 
-  function deriveSourceUrl(playgroundSrc) {
+  function parsePlaygroundConfig(raw) {
+    if (!raw || typeof raw !== 'string') return null;
+    try {
+      var direct = JSON.parse(raw);
+      return direct && typeof direct === 'object' && !Array.isArray(direct) ? direct : null;
+    } catch (e) {}
+    try {
+      var out = '';
+      var i = 0;
+      var len = raw.length;
+      while (i < len) {
+        var ch = raw.charAt(i);
+        if (ch === '"' || ch === "'") {
+          var quote = ch;
+          out += '"';
+          i += 1;
+          while (i < len) {
+            var c = raw.charAt(i);
+            if (c === '\\' && i + 1 < len) {
+              var next = raw.charAt(i + 1);
+              if (quote === "'" && next === "'") {
+                out += "'";
+              } else {
+                out += '\\' + next;
+              }
+              i += 2;
+              continue;
+            }
+            if (c === quote) {
+              i += 1;
+              break;
+            }
+            if (c === '"') {
+              out += '\\"';
+            } else {
+              out += c;
+            }
+            i += 1;
+          }
+          out += '"';
+        } else if (/[A-Za-z_$]/.test(ch)) {
+          var start = i;
+          while (i < len && /[A-Za-z0-9_$]/.test(raw.charAt(i))) {
+            i += 1;
+          }
+          var token = raw.slice(start, i);
+          var j = i;
+          while (j < len && /\s/.test(raw.charAt(j))) j += 1;
+          if (raw.charAt(j) === ':') {
+            out += '"' + token + '"';
+          } else {
+            out += token;
+          }
+        } else {
+          out += ch;
+          i += 1;
+        }
+      }
+      var parsed = JSON.parse(out);
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function formatPlaygroundConfig(val) {
+    if (typeof val === 'boolean') return val ? 'true' : 'false';
+    if (val === null) return 'null';
+    if (typeof val === 'number') return String(val);
+    if (typeof val === 'string') {
+      return "'" + val.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'";
+    }
+    if (Array.isArray(val)) {
+      return '[' + val.map(formatPlaygroundConfig).join(',') + ']';
+    }
+    if (typeof val === 'object') {
+      var parts = [];
+      Object.keys(val).forEach(function (k) {
+        var keyStr = /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(k) ? k : formatPlaygroundConfig(k);
+        parts.push(keyStr + ':' + formatPlaygroundConfig(val[k]));
+      });
+      return '{' + parts.join(',') + '}';
+    }
+    return formatPlaygroundConfig(String(val));
+  }
+
+  function extractPlaygroundAppUrl(playgroundSrc) {
     if (!playgroundSrc || typeof playgroundSrc !== 'string') return '';
-    var appUrl = '';
     try {
       var parsed = new URL(playgroundSrc, 'https://ginga.org.br');
-      appUrl = parsed.searchParams.get('app') || '';
+      var directApp = parsed.searchParams.get('app');
+      if (directApp) return directApp;
+      var rawConfig = parsed.searchParams.get('config');
+      if (rawConfig) {
+        var cfg = parsePlaygroundConfig(rawConfig);
+        if (cfg && typeof cfg.app === 'string') {
+          return cfg.app;
+        }
+      }
     } catch (e) {
       var match = playgroundSrc.match(/[?&]app=([^&]+)/);
-      appUrl = match ? decodeURIComponent(match[1]) : '';
+      if (match) return decodeURIComponent(match[1]);
     }
+    return '';
+  }
+
+  function deriveOpenPlaygroundUrl(playgroundSrc) {
+    if (!playgroundSrc || typeof playgroundSrc !== 'string') return '';
+    try {
+      var isRelative = playgroundSrc.charAt(0) === '/';
+      var parsed = new URL(playgroundSrc, 'https://ginga.org.br');
+      var rawConfig = parsed.searchParams.get('config');
+      if (!rawConfig) return playgroundSrc;
+      var cfg = parsePlaygroundConfig(rawConfig);
+      if (!cfg) return playgroundSrc;
+      delete cfg.controls;
+      var base = isRelative ? parsed.pathname : (parsed.origin + parsed.pathname);
+      var keys = Object.keys(cfg).filter(function (k) { return k !== 'playground'; });
+      if (keys.length === 1 && keys[0] === 'app' && typeof cfg.app === 'string') {
+        return base + '?app=' + cfg.app;
+      }
+      return base + '?config=' + formatPlaygroundConfig(cfg);
+    } catch (e) {
+      return playgroundSrc;
+    }
+  }
+
+  function deriveSourceUrl(playgroundSrc) {
+    var appUrl = extractPlaygroundAppUrl(playgroundSrc);
     if (!appUrl) return '';
     var refsMatch = appUrl.match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/refs\/heads\/([^/]+)\/(.+)$/);
     if (refsMatch) {
@@ -191,7 +310,7 @@
 
       function updateActions(playgroundSrc) {
         if (openLink && playgroundSrc) {
-          openLink.setAttribute('href', playgroundSrc);
+          openLink.setAttribute('href', deriveOpenPlaygroundUrl(playgroundSrc));
         }
         if (sourceLink) {
           var srcUrl = deriveSourceUrl(playgroundSrc);

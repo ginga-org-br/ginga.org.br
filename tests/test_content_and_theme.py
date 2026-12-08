@@ -786,7 +786,8 @@ def test_external_link_checker_offline(tmp_path):
                 f'<a href="{base}/redirect">redir</a>'
                 f'<a href="{base}/get-only">get</a>'
                 f'<a href="http://www.ncl.org.br/NCL3.0/EDTVProfile">ns</a>'
-                f'<iframe src="https://ginga.org.br/gingaf/playground/?app={base}/ok"></iframe>',
+                f'<iframe src="https://ginga.org.br/gingaf/playground/?app={base}/ok"></iframe>'
+                f"<iframe src=\"https://ginga.org.br/gingaf/playground/?config={{controls:'playOnly',app:'{base}/redirect'}}\"></iframe>",
                 encoding="utf-8",
             )
             urls = checker.collect_external_urls(ok_site)

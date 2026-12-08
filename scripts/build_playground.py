@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import re
+import urllib.parse
 import urllib.request
 
 
@@ -16,6 +17,7 @@ EXAMPLES_BASE_URL = (
     "https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples"
 )
 PLAYGROUND_BASE_URL = "https://ginga.org.br/gingaf/playground/"
+EMBED_CONTROLS_MODE = "playOnly"
 NON_ELEMENT_FILES = {"about.md", "footer.md"}
 
 I18N = {
@@ -183,13 +185,65 @@ def group_examples_by_element(catalog_data):
     return by_slug, canon_tag
 
 
+JSON5_IDENT_RE = re.compile(r"^[A-Za-z_$][A-Za-z0-9_$]*$")
+
+
+def format_json5_string(value):
+    escaped = value.replace("\\", "\\\\").replace("'", "\\'")
+    return f"'{escaped}'"
+
+
+def format_json5_value(value):
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if value is None:
+        return "null"
+    if isinstance(value, (int, float)):
+        return str(value)
+    if isinstance(value, str):
+        return format_json5_string(value)
+    if isinstance(value, list):
+        return "[" + ",".join(format_json5_value(item) for item in value) + "]"
+    if isinstance(value, dict):
+        items = []
+        for k, v in value.items():
+            key_str = k if JSON5_IDENT_RE.match(k) else format_json5_string(k)
+            items.append(f"{key_str}:{format_json5_value(v)}")
+        return "{" + ",".join(items) + "}"
+    return format_json5_string(str(value))
+
+
+def build_playground_url(
+    app_url,
+    playground_base=PLAYGROUND_BASE_URL,
+    controls=EMBED_CONTROLS_MODE,
+    extra_query="",
+):
+    cfg = {}
+    if controls and controls != "full":
+        cfg["controls"] = controls
+    if extra_query:
+        for key, values in urllib.parse.parse_qs(extra_query).items():
+            if not values:
+                continue
+            cfg[key] = values[0] if len(values) == 1 else values
+    if cfg:
+        cfg["app"] = app_url
+        return f"{playground_base}?config={format_json5_value(cfg)}"
+    return f"{playground_base}?app={app_url}"
+
+
 def build_tabs(main_files, examples_base=EXAMPLES_BASE_URL, playground_base=PLAYGROUND_BASE_URL):
     file_parts = [mf.partition("?")[0].lstrip("/") for mf in main_files]
     tabs = []
     for mf, fp in zip(main_files, file_parts):
         _, _, query = mf.partition("?")
         app_url = f"{examples_base}/{fp}"
-        pg_url = f"{playground_base}?app={app_url}" + (f"&{query}" if query else "")
+        pg_url = build_playground_url(
+            app_url,
+            playground_base=playground_base,
+            extra_query=query,
+        )
         bn = os.path.basename(fp)
         is_dup = sum(1 for item in file_parts if os.path.basename(item) == bn) > 1
         label = fp if (bn in ("main.ncl", "main.ncl360", "main.html") or is_dup) else bn

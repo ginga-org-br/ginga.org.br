@@ -3,7 +3,7 @@ import importlib.util
 import json
 import subprocess
 import time
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 import pytest
 
@@ -28,16 +28,106 @@ EXPECTED_MEDIA_FILES = (
     "ginga.org.br/media_ncl.ncl",
     "ginga.org.br/media_html.ncl",
 )
+def format_json5_string(value):
+    escaped = value.replace("\\", "\\\\").replace("'", "\\'")
+    return f"'{escaped}'"
+
+
+def format_json5_value(value):
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if value is None:
+        return "null"
+    if isinstance(value, (int, float)):
+        return str(value)
+    if isinstance(value, str):
+        return format_json5_string(value)
+    if isinstance(value, list):
+        return "[" + ",".join(format_json5_value(item) for item in value) + "]"
+    if isinstance(value, dict):
+        items = []
+        for k, v in value.items():
+            key_str = k if k.isidentifier() else format_json5_string(k)
+            items.append(f"{key_str}:{format_json5_value(v)}")
+        return "{" + ",".join(items) + "}"
+    return format_json5_string(str(value))
+
+
+def parse_json5_object(raw):
+    try:
+        parsed = json.loads(raw)
+        if isinstance(parsed, dict):
+            return parsed
+    except Exception:
+        pass
+    out = []
+    i = 0
+    n = len(raw)
+    while i < n:
+        ch = raw[i]
+        if ch in ("'", '"'):
+            quote_char = ch
+            out.append('"')
+            i += 1
+            while i < n:
+                c = raw[i]
+                if c == "\\" and i + 1 < n:
+                    nxt = raw[i + 1]
+                    if quote_char == "'" and nxt == "'":
+                        out.append("'")
+                    else:
+                        out.append("\\" + nxt)
+                    i += 2
+                    continue
+                if c == quote_char:
+                    i += 1
+                    break
+                out.append('\\"' if c == '"' else c)
+                i += 1
+            out.append('"')
+        elif ch.isalpha() or ch in ("_", "$"):
+            start = i
+            while i < n and (raw[i].isalnum() or raw[i] in ("_", "$")):
+                i += 1
+            token = raw[start:i]
+            j = i
+            while j < n and raw[j].isspace():
+                j += 1
+            if j < n and raw[j] == ":":
+                out.append(f'"{token}"')
+            else:
+                out.append(token)
+        else:
+            out.append(ch)
+            i += 1
+    parsed = json.loads("".join(out))
+    assert isinstance(parsed, dict)
+    return parsed
+
+
+def make_embed_playground_url(app_url, extra_query=""):
+    cfg = {"controls": "playOnly"}
+    if extra_query:
+        for key, values in parse_qs(extra_query).items():
+            if values:
+                cfg[key] = values[0] if len(values) == 1 else values
+    cfg["app"] = app_url
+    return f"https://ginga.org.br/gingaf/playground/?config={format_json5_value(cfg)}"
+
+
 EXPECTED_MEDIA_APP_URLS = tuple(f"{EXAMPLES_BASE_URL}/{f}" for f in EXPECTED_MEDIA_FILES)
-EXPECTED_MEDIA_PLAYGROUND_URLS = tuple(
+EXPECTED_MEDIA_OPEN_PLAYGROUND_URLS = tuple(
     f"https://ginga.org.br/gingaf/playground/?app={u}" for u in EXPECTED_MEDIA_APP_URLS
+)
+EXPECTED_MEDIA_PLAYGROUND_URLS = tuple(
+    make_embed_playground_url(u) for u in EXPECTED_MEDIA_APP_URLS
 )
 EXPECTED_HTML_OVERVIEW_FILES = ("image.html",)
 EXPECTED_CCWS_FILES = ("current_service.html",)
 EXPECTED_HTML_FILES = EXPECTED_HTML_OVERVIEW_FILES + EXPECTED_CCWS_FILES
 EXPECTED_HTML_APP_URLS = tuple(f"{EXAMPLES_BASE_URL}/{f}" for f in EXPECTED_HTML_FILES)
 EXPECTED_HTML_PLAYGROUND_URLS = tuple(
-    f"https://ginga.org.br/gingaf/playground/?app={u}" for u in EXPECTED_HTML_APP_URLS
+    make_embed_playground_url(u) for u in EXPECTED_HTML_APP_URLS
 )
 EXPECTED_HTML_OVERVIEW_PLAYGROUND_URLS = (EXPECTED_HTML_PLAYGROUND_URLS[0],)
 EXPECTED_CCWS_PLAYGROUND_URLS = (EXPECTED_HTML_PLAYGROUND_URLS[1],)
@@ -93,10 +183,17 @@ def assert_valid_playground_url(raw_url, expected_app_url=None):
     assert parsed.path == "/gingaf/playground/"
 
     params = parse_qs(parsed.query)
-    assert "app" in params
-    assert len(params["app"]) == 1
+    assert "config" in params
+    assert len(params["config"]) == 1
+    assert "app" not in params
 
-    app_url = params["app"][0]
+    assert "%" not in parsed.query
+    cfg = parse_json5_object(params["config"][0])
+    assert isinstance(cfg, dict)
+    assert cfg.get("controls") == "playOnly"
+    app_url = cfg.get("app")
+    assert isinstance(app_url, str) and app_url
+
     parsed_app = urlsplit(app_url)
     assert parsed_app.scheme == "https"
     assert bool(parsed_app.netloc)
@@ -330,9 +427,7 @@ def test_handbook_playgrounds_match_gingaf_catalog_tags():
             else 1
         )
         app_url = f"{EXAMPLES_BASE_URL}/{clean_file}"
-        pg_url = f"https://ginga.org.br/gingaf/playground/?app={app_url}" + (
-            f"&{query_part}" if query_part else ""
-        )
+        pg_url = make_embed_playground_url(app_url, extra_query=query_part)
         for tag in tags:
             raw_by_slug.setdefault(str(tag).strip().lower(), []).append((rank, pg_url))
 
@@ -346,7 +441,8 @@ def test_handbook_playgrounds_match_gingaf_catalog_tags():
     assert "body" not in expected_by_slug
     assert len(expected_by_slug) == 43
     for slug, urls in expected_by_slug.items():
-        assert "/examples/ginga.org.br/" in urls[0], (
+        first_app = assert_valid_playground_url(urls[0])
+        assert "/examples/ginga.org.br/" in first_app, (
             f"Priority ginga.org.br/ example is not first for {slug}: {urls}"
         )
 
@@ -429,12 +525,12 @@ def test_build_playground_script_sync_and_idempotency(tmp_path):
         parser.feed(area_md)
         assert len(parser.playground_iframes) == 1
         assert len(parser.playground_tabs) == 2
-        assert parser.playground_tabs[0].get("data-playground-src", "").endswith(
-            "/examples/ginga.org.br/area.ncl"
-        )
-        assert parser.playground_tabs[1].get("data-playground-src", "").endswith(
-            "/examples/video.ncl"
-        )
+        assert assert_valid_playground_url(
+            parser.playground_tabs[0].get("data-playground-src", "")
+        ).endswith("/examples/ginga.org.br/area.ncl")
+        assert assert_valid_playground_url(
+            parser.playground_tabs[1].get("data-playground-src", "")
+        ).endswith("/examples/video.ncl")
         assert "ginga-playground-container" not in (
             tmp_path / lang / "gingancl" / "handbook" / "about.md"
         ).read_text(encoding="utf-8")
@@ -463,7 +559,7 @@ def test_browser_loads_playground_iframe_and_switches_between_image_and_video(
     requested_playground_urls = []
 
     def handle_playground_route(route):
-        requested_playground_urls.append(route.request.url)
+        requested_playground_urls.append(unquote(route.request.url))
         route.fulfill(
             status=200,
             content_type="text/html; charset=utf-8",
@@ -525,13 +621,13 @@ def test_browser_loads_playground_iframe_and_switches_between_image_and_video(
         assert open_link.get_attribute("target") == "_blank"
         assert "noopener" in (open_link.get_attribute("rel") or "")
         assert "noreferrer" in (open_link.get_attribute("rel") or "")
-        assert open_link.get_attribute("href") == EXPECTED_MEDIA_PLAYGROUND_URLS[1]
+        assert open_link.get_attribute("href") == EXPECTED_MEDIA_OPEN_PLAYGROUND_URLS[1]
         assert source_link.get_attribute("href") == (
             "https://github.com/ginga-org-br/gingaf/blob/main/examples/ginga.org.br/media_video.ncl"
         )
 
         page.wait_for_function(
-            "expected => Array.from(document.querySelectorAll('iframe.ginga-playground')).some(f => f.src === expected)",
+            "expected => Array.from(document.querySelectorAll('iframe.ginga-playground')).some(f => decodeURIComponent(f.src) === expected)",
             arg=EXPECTED_MEDIA_PLAYGROUND_URLS[1],
             timeout=5000,
         )
@@ -647,8 +743,8 @@ process.stdout.write(JSON.stringify({{
 @pytest.mark.parametrize("lang", LOCALES)
 def test_nclua_guide_embeds_gingahero_playground(built_site, lang):
     expected_nclua_urls = (
-        f"https://ginga.org.br/gingaf/playground/?app={EXAMPLES_BASE_URL}/ginga.org.br/media_nclua.ncl",
-        f"https://ginga.org.br/gingaf/playground/?app={EXAMPLES_BASE_URL}/lua_canvas.ncl",
+        make_embed_playground_url(f"{EXAMPLES_BASE_URL}/ginga.org.br/media_nclua.ncl"),
+        make_embed_playground_url(f"{EXAMPLES_BASE_URL}/lua_canvas.ncl"),
     )
     nclua_html_path = built_site / lang / "gingancl" / "nclua" / "index.html"
     assert nclua_html_path.is_file(), f"Missing {nclua_html_path}"
@@ -661,8 +757,7 @@ def test_nclua_guide_embeds_gingahero_playground(built_site, lang):
         expected_nclua_urls
     )
 
-    expected_hero_url = (
-        "https://ginga.org.br/gingaf/playground/?app="
+    expected_hero_url = make_embed_playground_url(
         "https://raw.githubusercontent.com/ginga-org-br/ginga-ncl-apps-community/main/ginga-hero/main.ncl"
     )
     games_html_path = built_site / lang / "gingancl" / "nclua-games" / "index.html"

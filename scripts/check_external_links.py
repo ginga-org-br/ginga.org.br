@@ -75,6 +75,60 @@ def should_ignore_url(url):
     return False
 
 
+def parse_playground_config(raw):
+    try:
+        parsed = json.loads(raw)
+        return parsed if isinstance(parsed, dict) else None
+    except Exception:
+        pass
+
+    out = []
+    i = 0
+    n = len(raw)
+    while i < n:
+        ch = raw[i]
+        if ch in ("'", '"'):
+            quote = ch
+            out.append('"')
+            i += 1
+            while i < n:
+                c = raw[i]
+                if c == "\\" and i + 1 < n:
+                    nxt = raw[i + 1]
+                    if quote == "'" and nxt == "'":
+                        out.append("'")
+                    else:
+                        out.append("\\" + nxt)
+                    i += 2
+                    continue
+                if c == quote:
+                    i += 1
+                    break
+                out.append('\\"' if c == '"' else c)
+                i += 1
+            out.append('"')
+        elif ch.isalpha() or ch in ("_", "$"):
+            start = i
+            while i < n and (raw[i].isalnum() or raw[i] in ("_", "$")):
+                i += 1
+            token = raw[start:i]
+            j = i
+            while j < n and raw[j].isspace():
+                j += 1
+            if j < n and raw[j] == ":":
+                out.append(f'"{token}"')
+            else:
+                out.append(token)
+        else:
+            out.append(ch)
+            i += 1
+    try:
+        parsed = json.loads("".join(out))
+        return parsed if isinstance(parsed, dict) else None
+    except Exception:
+        return None
+
+
 def unwrap_playground_app_url(url):
     parsed = urllib.parse.urlsplit(url)
     if parsed.netloc == "ginga.org.br" and parsed.path.rstrip("/") == "/gingaf/playground":
@@ -82,6 +136,11 @@ def unwrap_playground_app_url(url):
         app_values = params.get("app")
         if app_values:
             return app_values[0]
+        config_values = params.get("config")
+        if config_values:
+            cfg = parse_playground_config(config_values[0])
+            if isinstance(cfg, dict) and isinstance(cfg.get("app"), str) and cfg["app"]:
+                return cfg["app"]
     return None
 
 
