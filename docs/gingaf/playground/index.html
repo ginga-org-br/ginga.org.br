@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <title>Ginga Playground</title>
+  <style>
+    html,
+    body,
+    #ginga {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #000000;
+    }
+
+    video {
+      object-fit: fill !important;
+    }
+  </style>
+</head>
+<body>
+  <div id="ginga"></div>
+  <script
+    src="https://cdn.jsdelivr.net/npm/@ginga-org-br/gingaf@0.4/dist/gingaf.min.js"
+    data-container="#ginga"
+  ></script>
+</body>
+</html>
