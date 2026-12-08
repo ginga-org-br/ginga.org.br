@@ -1,0 +1,70 @@
+{% extends "main.html" %}
+
+{% block content %}
+<div class="ginga-404" id="ginga-404">
+  <h1 id="ginga-404-title">404 - Page Not Found</h1>
+  <p id="ginga-404-message">The page you are looking for could not be found. Choose a section below to continue exploring the Ginga documentation portal.</p>
+  <ul id="ginga-404-links">
+    <li><a href="/en/" id="ginga-404-home">Documentation Home</a></li>
+    <li><a href="/en/standards/" id="ginga-404-standards">Standards</a></li>
+    <li><a href="/en/guides/tv3.0-architecture/" id="ginga-404-tv3">TV 3.0 Architecture</a></li>
+  </ul>
+  <p>
+    <a href="/pt/">Português</a> &middot;
+    <a href="/en/">English</a> &middot;
+    <a href="/es/">Español</a>
+  </p>
+</div>
+<script>
+  (function () {
+    var path = (window.location.pathname || '').toLowerCase();
+    var lang = 'en';
+    if (path.indexOf('/pt/') === 0 || path === '/pt') {
+      lang = 'pt';
+    } else if (path.indexOf('/es/') === 0 || path === '/es') {
+      lang = 'es';
+    } else if (path.indexOf('/en/') === 0 || path === '/en') {
+      lang = 'en';
+    } else {
+      var navLang = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+      if (navLang.indexOf('pt') === 0) lang = 'pt';
+      else if (navLang.indexOf('es') === 0) lang = 'es';
+    }
+    var copy = {
+      pt: {
+        title: '404 - Página não encontrada',
+        message: 'A página solicitada não foi encontrada. Escolha uma das seções abaixo para continuar navegando na documentação do Ginga.',
+        home: 'Página inicial da documentação',
+        standards: 'Normas',
+        tv3: 'Arquitetura da TV 3.0'
+      },
+      en: {
+        title: '404 - Page Not Found',
+        message: 'The page you are looking for could not be found. Choose a section below to continue exploring the Ginga documentation portal.',
+        home: 'Documentation Home',
+        standards: 'Standards',
+        tv3: 'TV 3.0 Architecture'
+      },
+      es: {
+        title: '404 - Página no encontrada',
+        message: 'No se pudo encontrar la página solicitada. Seleccione una sección a continuación para continuar explorando la documentación de Ginga.',
+        home: 'Inicio de la documentación',
+        standards: 'Normas',
+        tv3: 'Arquitectura de la TV 3.0'
+      }
+    };
+    var t = copy[lang] || copy.en;
+    document.documentElement.lang = lang;
+    var titleEl = document.getElementById('ginga-404-title');
+    var msgEl = document.getElementById('ginga-404-message');
+    var homeEl = document.getElementById('ginga-404-home');
+    var stdEl = document.getElementById('ginga-404-standards');
+    var tv3El = document.getElementById('ginga-404-tv3');
+    if (titleEl) titleEl.textContent = t.title;
+    if (msgEl) msgEl.textContent = t.message;
+    if (homeEl) { homeEl.href = '/' + lang + '/'; homeEl.textContent = t.home; }
+    if (stdEl) { stdEl.href = '/' + lang + '/standards/'; stdEl.textContent = t.standards; }
+    if (tv3El) { tv3El.href = '/' + lang + '/guides/tv3.0-architecture/'; tv3El.textContent = t.tv3; }
+  })();
+</script>
+{% endblock %}

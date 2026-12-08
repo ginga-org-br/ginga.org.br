@@ -1,0 +1,42 @@
+{% set _page_url = (page.url if page and page.url else "") %}
+{% if _page_url[:3] == "en/" or _page_url == "en" %}
+  {% set _title = "Cookie consent" %}
+  {% set _desc = "We use cookies to measure visits and improve the Ginga documentation portal. You can accept, reject, or customize your preferences at any time." %}
+  {% set _accept = "Accept" %}
+  {% set _reject = "Reject" %}
+  {% set _manage = "Manage settings" %}
+  {% set _analytics_label = "Google Analytics (anonymous usage statistics)" %}
+{% elif _page_url[:3] == "es/" or _page_url == "es" %}
+  {% set _title = "Consentimiento de cookies" %}
+  {% set _desc = "Utilizamos cookies para medir las visitas y mejorar el portal de documentación de Ginga. Puede aceptar, rechazar o personalizar sus preferencias en cualquier momento." %}
+  {% set _accept = "Aceptar" %}
+  {% set _reject = "Rechazar" %}
+  {% set _manage = "Configurar" %}
+  {% set _analytics_label = "Google Analytics (estadísticas anónimas de uso)" %}
+{% else %}
+  {% set _title = "Consentimento de cookies" %}
+  {% set _desc = "Utilizamos cookies para medir visitas e melhorar o portal de documentação do Ginga conforme a LGPD. Você pode aceitar, rejeitar ou personalizar suas preferências a qualquer momento." %}
+  {% set _accept = "Aceitar" %}
+  {% set _reject = "Rejeitar" %}
+  {% set _manage = "Gerenciar preferências" %}
+  {% set _analytics_label = "Google Analytics (estatísticas anônimas de uso)" %}
+{% endif %}
+<h4>{{ _title }}</h4>
+<p>{{ _desc }}</p>
+<input class="md-toggle" type="checkbox" id="__settings">
+<div class="md-consent__settings">
+  <ul class="task-list">
+    <li class="task-list-item">
+      <label class="task-list-control">
+        <input type="checkbox" name="analytics" checked>
+        <span class="task-list-indicator"></span>
+        {{ _analytics_label }}
+      </label>
+    </li>
+  </ul>
+</div>
+<div class="md-consent__controls">
+  <button type="submit" class="md-button md-button--primary">{{ _accept }}</button>
+  <button type="reset" class="md-button md-button--primary">{{ _reject }}</button>
+  <label class="md-button" for="__settings">{{ _manage }}</label>
+</div>

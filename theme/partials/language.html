@@ -1,0 +1,4 @@
+{% import "partials/languages/en.html" as lang_en %}
+{% import "partials/languages/pt.html" as lang_pt %}
+{% import "partials/languages/es.html" as lang_es %}
+{% macro t(key) %}{% set _url = (page.url if page and page.url else "") %}{% if _url[:3] == "en/" or _url == "en" %}{{ lang_en.t(key) }}{% elif _url[:3] == "es/" or _url == "es" %}{{ lang_es.t(key) or lang_en.t(key) }}{% else %}{{ lang_pt.t(key) or lang_en.t(key) }}{% endif %}{% endmacro %}

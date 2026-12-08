@@ -1,0 +1,30 @@
+{% set _page_url = (page.url if page and page.url else "") %}
+{% if _page_url[:3] == "pt/" or _page_url[:3] == "en/" or _page_url[:3] == "es/" %}
+  {% set _rel_path = _page_url[3:] %}
+{% else %}
+  {% set _rel_path = "" %}
+{% endif %}
+<div class="md-header__option">
+  <div class="md-select">
+    <button class="md-header__button md-icon" aria-label="{{ lang.t('select.language') }}">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-languages" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        {% for alt in config.extra.alternate %}
+          {% set _base = alt.link %}
+          {% if _rel_path %}
+            {% set _target_href = (_base ~ _rel_path) if _base[-1:] == "/" else (_base ~ "/" ~ _rel_path) %}
+          {% else %}
+            {% set _target_href = _base %}
+          {% endif %}
+          <li class="md-select__item">
+            <a href="{{ _target_href }}" hreflang="{{ alt.lang }}" class="md-select__link">
+              {{ alt.name }}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>

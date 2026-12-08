@@ -25,6 +25,7 @@ nav = [
         { "Guias" = "pt/guides/index.md" },
         { "Aplicações NCL" = [
             { "Visão Geral" = "pt/gingancl/index.md" },
+            { "NCLua" = "pt/gingancl/nclua.md" },
             { "Estrutura e Contexto" = [
                 { "<media>" = "pt/gingancl/handbook/media.md" },
                 { "<ncl>" = "pt/gingancl/handbook/ncl.md" },
@@ -92,6 +93,7 @@ nav = [
         { "Guides" = "en/guides/index.md" },
         { "NCL Apps" = [
             { "Overview" = "en/gingancl/index.md" },
+            { "NCLua" = "en/gingancl/nclua.md" },
             { "Structure & Context" = [
                 { "<media>" = "en/gingancl/handbook/media.md" },
                 { "<ncl>" = "en/gingancl/handbook/ncl.md" },
@@ -159,6 +161,7 @@ nav = [
         { "Guías" = "es/guides/index.md" },
         { "Aplicaciones NCL" = [
             { "Descripción General" = "es/gingancl/index.md" },
+            { "NCLua" = "es/gingancl/nclua.md" },
             { "Estructura y Contexto" = [
                 { "<media>" = "es/gingancl/handbook/media.md" },
                 { "<ncl>" = "es/gingancl/handbook/ncl.md" },
@@ -265,6 +268,15 @@ alternate = [
 provider = "google"
 property = "G-3QDMBCTMZ0"
 property_id = "559127533"
+
+[project.extra.consent]
+title = "Cookie consent"
+description = "We use cookies to measure visits and improve the Ginga documentation portal."
+actions = ["accept", "reject", "manage"]
+
+[project.extra.consent.cookies.analytics]
+name = "Google Analytics"
+checked = true
 
 [project.plugins.search]
 separator = '[\s\-_,:!=\[\]()\\"`/<>&;]+|\.(?!\d)'

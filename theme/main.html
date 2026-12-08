@@ -1,11 +1,137 @@
 {% extends "base.html" %}
 
-{% block header_actions %}
-  {{ super() if super }}
-  <a href="/playground/" class="md-header__button md-playground-button" title="Try Ginga Playground" aria-label="Try Ginga Playground">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="md-playground-icon">
-      <polygon points="6 3 20 12 6 21 6 3"></polygon>
-    </svg>
-    <span class="md-playground-text">Try Ginga Playground</span>
-  </a>
+{% block site_meta %}
+  {% set _page_url = (page.url if page and page.url else "") %}
+  {% if _page_url[:3] == "en/" or _page_url == "en" %}
+    {% set _lang = "en" %}
+    {% set _rel_path = _page_url[3:] %}
+    {% set _fallback_desc = "Official documentation and technical specifications for the Ginga Digital TV middleware (ISDB-Tb, TV 2.5, and TV 3.0)." %}
+  {% elif _page_url[:3] == "es/" or _page_url == "es" %}
+    {% set _lang = "es" %}
+    {% set _rel_path = _page_url[3:] %}
+    {% set _fallback_desc = "Portal oficial de documentación y especificaciones técnicas del middleware Ginga para TV Digital (ISDB-Tb, TV 2.5 y TV 3.0)." %}
+  {% elif _page_url[:3] == "pt/" or _page_url == "pt" %}
+    {% set _lang = "pt" %}
+    {% set _rel_path = _page_url[3:] %}
+    {% set _fallback_desc = "Portal de documentação e especificações do middleware Ginga para TV Digital (ISDB-Tb, TV 2.5 e TV 3.0)." %}
+  {% else %}
+    {% set _lang = "en" %}
+    {% set _rel_path = "" %}
+    {% set _fallback_desc = "Official documentation and technical specifications for the Ginga Digital TV middleware." %}
+  {% endif %}
+  {% set _meta_desc = (page.meta.description if page and page.meta and page.meta.description else _fallback_desc) %}
+  {% set _site_base = (config.site_url[:-1] if config.site_url and config.site_url[-1:] == "/" else (config.site_url or "https://ginga.org.br")) %}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="{{ _meta_desc | e }}">
+  {% if page and page.meta and page.meta.author %}
+    <meta name="author" content="{{ page.meta.author | e }}">
+  {% elif config.site_author %}
+    <meta name="author" content="{{ config.site_author | e }}">
+  {% endif %}
+  {% if page and page.canonical_url %}
+    <link rel="canonical" href="{{ page.canonical_url }}">
+  {% endif %}
+  {% if page and page.previous_page %}
+    <link rel="prev" href="{{ page.previous_page.url | url }}">
+  {% endif %}
+  {% if page and page.next_page %}
+    <link rel="next" href="{{ page.next_page.url | url }}">
+  {% endif %}
+  {% if _page_url[:3] == "pt/" or _page_url[:3] == "en/" or _page_url[:3] == "es/" %}
+    <link rel="alternate" href="{{ _site_base }}/pt/{{ _rel_path }}" hreflang="pt">
+    <link rel="alternate" href="{{ _site_base }}/en/{{ _rel_path }}" hreflang="en">
+    <link rel="alternate" href="{{ _site_base }}/es/{{ _rel_path }}" hreflang="es">
+    <link rel="alternate" href="{{ _site_base }}/en/{{ _rel_path }}" hreflang="x-default">
+  {% else %}
+    <link rel="alternate" href="{{ _site_base }}/pt/" hreflang="pt">
+    <link rel="alternate" href="{{ _site_base }}/en/" hreflang="en">
+    <link rel="alternate" href="{{ _site_base }}/es/" hreflang="es">
+    <link rel="alternate" href="{{ _site_base }}/en/" hreflang="x-default">
+  {% endif %}
+  <link rel="icon" href="{{ config.theme.favicon | url }}">
+  <meta name="generator" content="zensical">
+{% endblock %}
+
+{% block extrahead %}
+  {% set _page_url = (page.url if page and page.url else "") %}
+  {% if _page_url[:3] == "en/" or _page_url == "en" %}
+    {% set _lang = "en" %}
+    {% set _og_locale = "en_US" %}
+    {% set _alt_locales = ["pt_BR", "es_ES"] %}
+    {% set _fallback_desc = "Official documentation and technical specifications for the Ginga Digital TV middleware (ISDB-Tb, TV 2.5, and TV 3.0)." %}
+  {% elif _page_url[:3] == "es/" or _page_url == "es" %}
+    {% set _lang = "es" %}
+    {% set _og_locale = "es_ES" %}
+    {% set _alt_locales = ["pt_BR", "en_US"] %}
+    {% set _fallback_desc = "Portal oficial de documentación y especificaciones técnicas del middleware Ginga para TV Digital (ISDB-Tb, TV 2.5 y TV 3.0)." %}
+  {% else %}
+    {% set _lang = "pt" %}
+    {% set _og_locale = "pt_BR" %}
+    {% set _alt_locales = ["en_US", "es_ES"] %}
+    {% set _fallback_desc = "Portal de documentação e especificações do middleware Ginga para TV Digital (ISDB-Tb, TV 2.5 e TV 3.0)." %}
+  {% endif %}
+  {% set _site_base = (config.site_url[:-1] if config.site_url and config.site_url[-1:] == "/" else (config.site_url or "https://ginga.org.br")) %}
+  {% set _raw_title = (page.meta.title if page and page.meta and page.meta.title else (page.title if page and page.title else config.site_name)) %}
+  {% set _clean_title = _raw_title | replace("&lt;", "<") | replace("&gt;", ">") | replace("&amp;", "&") %}
+  {% set _meta_desc = (page.meta.description if page and page.meta and page.meta.description else _fallback_desc) %}
+  {% set _canonical = (page.canonical_url if page and page.canonical_url else (_site_base ~ "/" ~ _page_url)) %}
+  {% set _og_image = (page.meta.image if page and page.meta and page.meta.image else (_site_base ~ "/assets/social-card.png")) %}
+  {% set _is_home = (_page_url == "pt/" or _page_url == "en/" or _page_url == "es/" or _page_url == "") %}
+  <meta property="og:type" content="{{ 'website' if _is_home else 'article' }}">
+  <meta property="og:site_name" content="{{ config.site_name | e }}">
+  <meta property="og:title" content="{{ _clean_title | e }}">
+  <meta property="og:description" content="{{ _meta_desc | e }}">
+  <meta property="og:url" content="{{ _canonical }}">
+  <meta property="og:image" content="{{ _og_image }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="{{ _og_locale }}">
+  {% for _alt_loc in _alt_locales %}
+  <meta property="og:locale:alternate" content="{{ _alt_loc }}">
+  {% endfor %}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ _clean_title | e }}">
+  <meta name="twitter:description" content="{{ _meta_desc | e }}">
+  <meta name="twitter:image" content="{{ _og_image }}">
+  {% if _is_home %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": {{ config.site_name | tojson }},
+    "headline": {{ _clean_title | tojson }},
+    "description": {{ _meta_desc | tojson }},
+    "url": {{ _canonical | tojson }},
+    "inLanguage": {{ _lang | tojson }},
+    "image": {{ _og_image | tojson }},
+    "publisher": {
+      "@type": "Organization",
+      "name": {{ config.site_name | tojson }},
+      "url": {{ (_site_base ~ "/") | tojson }}
+    }
+  }
+  </script>
+  {% else %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": {{ _clean_title | tojson }},
+    "description": {{ _meta_desc | tojson }},
+    "url": {{ _canonical | tojson }},
+    "inLanguage": {{ _lang | tojson }},
+    "image": {{ _og_image | tojson }},
+    "author": {
+      "@type": "Organization",
+      "name": {{ (page.meta.author if page and page.meta and page.meta.author else config.site_author) | tojson }}
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": {{ config.site_name | tojson }},
+      "url": {{ (_site_base ~ "/") | tojson }}
+    }
+  }
+  </script>
+  {% endif %}
 {% endblock %}

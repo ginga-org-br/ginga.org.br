@@ -1,0 +1,46 @@
+{% if "material/tags" in config.plugins and tags %}
+  {% include "partials/tags.html" %}
+{% endif %}
+{% include "partials/actions.html" %}
+{% set _page_url = (page.url if page and page.url else "") %}
+{% set _content = page.content %}
+{% if _page_url[:3] == "pt/" or _page_url == "pt" %}
+  {% set _content = _content
+    | replace('title="Pontificia Universidad Católica de Río de Janeiro">PUC-Rio</abbr>', 'title="Pontifícia Universidade Católica do Rio de Janeiro">PUC-Rio</abbr>')
+    | replace('title="Universidad Federal de Paraíba">UFPB</abbr>', 'title="Universidade Federal da Paraíba">UFPB</abbr>')
+    | replace('title="Laboratorio de Aplicaciones de Video Digital">LAViD</abbr>', 'title="Laboratório de Aplicações de Vídeo Digital">LAViD</abbr>')
+    | replace('title="Entorno de ejecución Ginga para aplicaciones HTML5">Ginga-HTML5</abbr>', 'title="Ambiente de execução Ginga para aplicações HTML5">Ginga-HTML5</abbr>')
+    | replace('title="Entorno de ejecución declarativo Ginga para aplicaciones NCL">Ginga-NCL</abbr>', 'title="Ambiente de execução declarativo Ginga para aplicações NCL">Ginga-NCL</abbr>')
+    | replace('title="Servicios Web de Ginga Common Core">Ginga-CC-WebServices</abbr>', 'title="Serviços Web do Ginga Common Core">Ginga-CC-WebServices</abbr>')
+    | replace('title="Entorno de ejecución procedimental Ginga para aplicaciones Java">Ginga-J</abbr>', 'title="Ambiente de execução procedural Ginga para aplicações Java">Ginga-J</abbr>')
+    | replace('title="Asociación Brasileña de Normas Técnicas">ABNT</abbr>', 'title="Associação Brasileira de Normas Técnicas">ABNT</abbr>')
+    | replace('title="Sistema Brasileño de Televisión Digital">SBTVD</abbr>', 'title="Sistema Brasileiro de Televisão Digital">SBTVD</abbr>')
+    | replace('title="Lenguaje de script liviano para ejecución procedimental en NCL">Lua</abbr>', 'title="Linguagem de script leve para execução procedural em NCL">Lua</abbr>')
+    | replace('title="Norma Brasileña">NBR</abbr>', 'title="Norma Brasileira">NBR</abbr>')
+    | replace('title="Entorno de script Lua integrado al lenguaje NCL">NCLua</abbr>', 'title="Ambiente de script Lua integrado à linguagem NCL">NCLua</abbr>')
+    | replace('title="Ley General de Protección de Datos Personales">LGPD</abbr>', 'title="Lei Geral de Proteção de Dados Pessoais">LGPD</abbr>')
+  %}
+{% elif _page_url[:3] == "en/" or _page_url == "en" %}
+  {% set _content = _content
+    | replace('title="Pontificia Universidad Católica de Río de Janeiro">PUC-Rio</abbr>', 'title="Pontifical Catholic University of Rio de Janeiro">PUC-Rio</abbr>')
+    | replace('title="Universidad Federal de Paraíba">UFPB</abbr>', 'title="Federal University of Paraíba">UFPB</abbr>')
+    | replace('title="Laboratorio de Aplicaciones de Video Digital">LAViD</abbr>', 'title="Digital Video Applications Laboratory">LAViD</abbr>')
+    | replace('title="Entorno de ejecución Ginga para aplicaciones HTML5">Ginga-HTML5</abbr>', 'title="Ginga HTML5 runtime">Ginga-HTML5</abbr>')
+    | replace('title="Entorno de ejecución declarativo Ginga para aplicaciones NCL">Ginga-NCL</abbr>', 'title="Ginga Nested Context Language runtime">Ginga-NCL</abbr>')
+    | replace('title="Servicios Web de Ginga Common Core">Ginga-CC-WebServices</abbr>', 'title="Ginga Common Core Web Services">Ginga-CC-WebServices</abbr>')
+    | replace('title="Entorno de ejecución procedimental Ginga para aplicaciones Java">Ginga-J</abbr>', 'title="Ginga Java procedural environment">Ginga-J</abbr>')
+    | replace('title="Asociación Brasileña de Normas Técnicas">ABNT</abbr>', 'title="Brazilian Association of Technical Standards">ABNT</abbr>')
+    | replace('title="Sistema Brasileño de Televisión Digital">SBTVD</abbr>', 'title="Brazilian Digital Television System">SBTVD</abbr>')
+    | replace('title="Lenguaje de script liviano para ejecución procedimental en NCL">Lua</abbr>', 'title="Lightweight scripting language for procedural NCL code execution">Lua</abbr>')
+    | replace('title="Norma Brasileña">NBR</abbr>', 'title="Brazilian Technical Standard">NBR</abbr>')
+    | replace('title="Entorno de script Lua integrado al lenguaje NCL">NCLua</abbr>', 'title="Lua scripting environment integrated with NCL">NCLua</abbr>')
+    | replace('title="Ley General de Protección de Datos Personales">LGPD</abbr>', 'title="Brazilian General Data Protection Law">LGPD</abbr>')
+  %}
+{% endif %}
+{% if "<h1" not in _content %}
+  <h1 id="__skip">{{ page.title | e }}</h1>
+{% endif %}
+{{ _content }}
+{% include "partials/source-file.html" %}
+{% include "partials/feedback.html" %}
+{% include "partials/comments.html" %}

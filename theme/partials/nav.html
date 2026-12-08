@@ -37,9 +37,12 @@
       {% endif %}
     {% endfor %}
     {% if not active_found.value %}
-      {% for nav_item in nav.items %}
-        {% set path = "__nav_" ~ loop.index %}
-        {{ item.render(nav_item, path, 1) }}
+      {% for alt in config.extra.alternate %}
+        <li class="md-nav__item">
+          <a href="{{ alt.link }}" hreflang="{{ alt.lang }}" class="md-nav__link">
+            <span class="md-ellipsis">{{ alt.name }}</span>
+          </a>
+        </li>
       {% endfor %}
     {% endif %}
   </ul>

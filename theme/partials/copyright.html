@@ -1,0 +1,18 @@
+{% set _page_url = (page.url if page and page.url else "") %}
+{% if _page_url[:3] == "en/" or _page_url == "en" %}
+  {% set _cookie_settings = "Change cookie settings" %}
+{% elif _page_url[:3] == "es/" or _page_url == "es" %}
+  {% set _cookie_settings = "Cambiar configuración de cookies" %}
+{% else %}
+  {% set _cookie_settings = "Alterar configurações de cookies" %}
+{% endif %}
+<div class="md-copyright">
+  {% if config.copyright %}
+    <div class="md-copyright__highlight">
+      {{ config.copyright }}
+    </div>
+  {% endif %}
+  {% if config.extra.consent %}
+    <a href="#__consent" class="md-copyright__consent">{{ _cookie_settings }}</a>
+  {% endif %}
+</div>
