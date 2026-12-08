@@ -55,4 +55,4 @@ serve:
 	python -m zensical serve -a 127.0.0.1:$(PORT)
 
 serve-local-gingaf: build
-	python scripts/serve_local_gingaf.py --port $(PORT) --gingaf-dir "$(GINGAF_DIR)" --cdn-port $(GINGAF_CDN_PORT)
+	@python scripts/serve_local_gingaf.py --port $(PORT) --gingaf-dir "$(GINGAF_DIR)" --cdn-port $(GINGAF_CDN_PORT)
