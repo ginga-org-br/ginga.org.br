@@ -35,13 +35,13 @@ Bem-vindo à documentação do middleware Ginga mantida pelo laboratório TeleM�
 
 Ginga® é o nome do Middleware Aberto do Sistema Nipo-Brasileiro de TV Digital (ISDB-TB) e Recomendação ITU-T para serviços IPTV. Ginga é constituído por um conjunto de tecnologias padronizadas e inovações brasileiras que o tornam a especificação de middleware mais avançada.
 
-O ambiente de apresentação [Ginga-NCL](http://www.gingancl.org.br) é o subsistema lógico obrigatório do Ginga, responsável pela execução de aplicações declarativas [NCL](http://www.ncl.org.br). As aplicações são entregues para o Ginga-NCL pelo subsistema "Núcleo Comum Ginga" (Ginga-CC).
+O ambiente de apresentação [Ginga-NCL](gingancl/index.md) é o subsistema lógico obrigatório do Ginga, responsável pela execução de aplicações declarativas [NCL](gingancl/index.md). As aplicações são entregues para o Ginga-NCL pelo subsistema "Núcleo Comum Ginga" (Ginga-CC).
 
 A arquitetura Ginga permite a adição de extensões opcionais. Por exemplo, o ambiente de execução Ginga-J, responsável pela execução de aplicativos Java. TVs Conectadas, ou Broadband TVs,  também podem definir extensões para implementação de seus serviços. Serviços IPTV específicos, tais como VoD, etc., são exemplos de outras extensões possíveis. Ginga NCL oferece serviços NCL para todas as extensões por meio de uma API bem definida.
 
 Ginga permite extensões, tais como  extensões para serviços IPTV, TVs conectadas, e o ambiente Ginga-J.
 
-O Ginga é fruto do desenvolvimento de projetos de pesquisa coordenados pelos laboratórios [Telemídia](http://www.telemidia.puc-rio.br) da [PUC-Rio](http://www.puc-rio.br) e [LAViD](http://www.lavid.ufpb.br) da [UFPB](http://www.ufpb.br). Todas as informações oficiais sobre o middleware Ginga possuem referências neste site.  
+O Ginga é fruto do desenvolvimento de projetos de pesquisa coordenados pelos laboratórios [Telemídia](https://telemidia.puc-rio.br/) da [PUC-Rio](https://www.puc-rio.br/) e [LAViD](https://www.ci.ufpb.br/lavid/) da [UFPB](https://www.ufpb.br/). Todas as informações oficiais sobre o middleware Ginga possuem referências neste site.  
 
 ## Por que o nome Ginga?
 

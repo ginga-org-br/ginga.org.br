@@ -35,13 +35,13 @@ Bienvenido a la documentación del middleware Ginga mantenida por el laboratorio
 
 Ginga® es el nombre del Middleware Abierto del Sistema Nipo-Brasileño de TV Digital (ISDB-TB). Ginga está formado por un conjunto de tecnologías estandarizadas e innovaciones brasileñas que lo convierten en la especificación de middleware más avanzada.
 
-El ambiente de presentación [Ginga-NCL](http://www.gingancl.org.br) es el subsistema lógico necesario de Ginga, responsable de la ejecución de aplicaciones [NCL](http://www.ncl.org.br). Las aplicaciones se entregan en el Ginga-NCL por el subsistema "Núcleo Común Ginga" (Ginga-CC).
+El ambiente de presentación [Ginga-NCL](gingancl/index.md) es el subsistema lógico necesario de Ginga, responsable de la ejecución de aplicaciones [NCL](gingancl/index.md). Las aplicaciones se entregan en el Ginga-NCL por el subsistema "Núcleo Común Ginga" (Ginga-CC).
 
 La arquitectura Ginga permite extensiones opcionales. Por ejemplo, el ambiente de ejecución Ginga-J, el responsable de la ejecución de aplicaciones Java. Televisiones Conectadas también pueden definir extensiones para implementar sus servicios. Los servicios de IPTV específicos, tales como video bajo demanda, difusión de datos, etc., son ejemplos de otras posibles extensiones. Ginga ofrece servicios NCL a todas las extensiones a través de una API bien definida.
 
 Ginga permite extensiones dirigidas a la TV digital, entre ellas: las extensiones para los servicios de IPTV, para la TV conectada, y el ambiente Ginga-J.
 
-Ginga es el resultado del desarrollo de proyectos de investigación coordinados por los laboratorios [Telemídia](http://www.telemidia.puc-rio.br) en la [PUC-Rio](http://www.puc-rio.br) y [LAViD](http://www.lavid.ufpb.br) en la [UFPB](http://www.ufpb.br). Toda la información oficial sobre el Ginga tener referencias en este sitio.
+Ginga es el resultado del desarrollo de proyectos de investigación coordinados por los laboratorios [Telemídia](https://telemidia.puc-rio.br/) en la [PUC-Rio](https://www.puc-rio.br/) y [LAViD](https://www.ci.ufpb.br/lavid/) en la [UFPB](https://www.ufpb.br/). Toda la información oficial sobre el Ginga tener referencias en este sitio.
 
 ## ¿Por qué el nombre Ginga?
 

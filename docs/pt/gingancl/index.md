@@ -26,7 +26,7 @@ Explore os exemplos de Ginga-NCL abaixo:
 
 </div>
 
-Ginga-NCL é o subsistema [Ginga](http://www.ginga.org.br/) desenvolvido pela [PUC-Rio](http://www.puc-rio.br/) que visa prover uma infraestrutura de apresentação para aplicações declarativas escritas na linguagem NCL (Nested Context Language). [NCL](http://www.ncl.org.br/) é uma linguagem de aplicação XML com facilidades para a especificação de aspectos de interatividade, sincronismo espaço-temporal entre objetos de mídia, adaptabilidade, suporte a múltiplos dispositivos e suporte à produção ao vivo de programas interativos não-lineares.
+Ginga-NCL é o subsistema [Ginga](../index.md) desenvolvido pela [PUC-Rio](https://www.puc-rio.br/) que visa prover uma infraestrutura de apresentação para aplicações declarativas escritas na linguagem NCL (Nested Context Language). NCL é uma linguagem de aplicação XML com facilidades para a especificação de aspectos de interatividade, sincronismo espaço-temporal entre objetos de mídia, adaptabilidade, suporte a múltiplos dispositivos e suporte à produção ao vivo de programas interativos não-lineares.
 
 ## O que é NCL?
 
@@ -110,6 +110,6 @@ As páginas de referência dos elementos NCL nesta seção (começando por [&lt;
     **[Validating Hypermedia Documents: a Timed Automata Approach](https://bib-di.inf.puc-rio.br/techreports/)** (PDF).  
     Monografias em Ciência da Computação, Departamento de Informática, PUC-Rio, 2001.
 
-[^1]: Associação Brasileira de Normas Técnicas.  NBR 15606-2.  TV digital terrestre -- Codificação de dados e especificações de transmissão para radiodifusão digital -- Parte 2: Ginga-NCL para receptores fixos e móveis -- Linguagem XML de aplicação para codificação de aplicações. 2ª Edição. Maio, 2011. Disponível em https://forumsbtvd.org.br/legislacao-e-normas-tecnicas/normas-tecnicas-da-tv-digital/portugues/
-[^2]: Associação Brasileira de Normas Técnicas. NBR 15606-5.  TV digital terrestre -- Codificação de dados e especificações de transmissão para radiodifusão digital -- Parte 5: Ginga-NCL para receptores portáteis -- Linguagem XML de aplicação para codificação de aplicações. 2ª Edição. Maio, 2011. Disponível em https://forumsbtvd.org.br/legislacao-e-normas-tecnicas/normas-tecnicas-da-tv-digital/portugues/
-[^3]: Recomendação ITU-T H.761. Nested Context Language (NCL) e Ginga-NCL para Serviços IPTV.  Genebra, Abril, 2009.  Disponível em http://www.itu.int/rec/T-REC-H.761
+[^1]: Associação Brasileira de Normas Técnicas.  NBR 15606-2.  TV digital terrestre -- Codificação de dados e especificações de transmissão para radiodifusão digital -- Parte 2: Ginga-NCL para receptores fixos e móveis -- Linguagem XML de aplicação para codificação de aplicações. 2ª Edição. Maio, 2011. Disponível em https://forumsbtvd.org.br/legislacao-e-normas-tecnicas/normas-tecnicas-da-tv-digital/
+[^2]: Associação Brasileira de Normas Técnicas. NBR 15606-5.  TV digital terrestre -- Codificação de dados e especificações de transmissão para radiodifusão digital -- Parte 5: Ginga-NCL para receptores portáteis -- Linguagem XML de aplicação para codificação de aplicações. 2ª Edição. Maio, 2011. Disponível em https://forumsbtvd.org.br/legislacao-e-normas-tecnicas/normas-tecnicas-da-tv-digital/
+[^3]: Recomendação ITU-T H.761. Nested Context Language (NCL) e Ginga-NCL para Serviços IPTV.  Genebra, Abril, 2009.  Disponível em https://www.itu.int/rec/T-REC-H.761

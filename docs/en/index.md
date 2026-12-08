@@ -35,13 +35,13 @@ Welcome to the documentation of Ginga middleware maintained by the TeleMidia lab
 
 Ginga® is the middleware of the Japanese-Brazilian Digital TV System (ISDB-TB) and ITU-T Recommendation for IPTV services. Ginga is made up by a set of standardized technologies and Brazilian innovations that make it the most advanced middleware specification.
 
-[Ginga-NCL](http://www.gingancl.org.br/en/abertura) Presentation Environment is the required logical subsystem of Ginga, responsible for running [NCL](http://www.ncl.org.br/index_en.html) applications. Applications are delivered to Ginga-NCL by the "Ginga Common Core" (Ginga-CC) subsystem.
+[Ginga-NCL](gingancl/index.md) Presentation Environment is the required logical subsystem of Ginga, responsible for running [NCL](gingancl/index.md) applications. Applications are delivered to Ginga-NCL by the "Ginga Common Core" (Ginga-CC) subsystem.
 
 The Ginga architecture allows for optional extensions. For example, the Ginga-J execution engine, responsible for running Java applications. Connected or Broadband TV may also define extensions to implement its services. IPTV specific services, such as VoD, datacasting, etc. are examples of other possible extensions. Ginga offers NCL services to all extensions by a well-defined API.
 
 Ginga allows for extensions targeting the DTV domain, among them: extensions for IPTV services, for Broadband TV, and the Ginga-J environment.
 
-Ginga was developed by [Telemídia Lab](http://www.telemidia.puc-rio.br) from [PUC-Rio](http://www.puc-rio.br) and [LAViD](http://www.lavid.ufpb.br) from [UFPB](http://www.ufpb.br). Use this site to obtain all official information related to Ginga.
+Ginga was developed by [Telemídia Lab](https://telemidia.puc-rio.br/) from [PUC-Rio](https://www.puc-rio.br/) and [LAViD](https://www.ci.ufpb.br/lavid/) from [UFPB](https://www.ufpb.br/). Use this site to obtain all official information related to Ginga.
 
 ## Why the name Ginga?
 
