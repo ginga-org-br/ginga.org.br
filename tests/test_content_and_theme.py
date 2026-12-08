@@ -205,7 +205,7 @@ def test_handbook_xml_tag_titles_are_escaped_in_navigation(built_site, lang):
     critical_tags = ("area", "body", "head", "link", "media", "meta")
     html = (built_site / lang / "index.html").read_text(encoding="utf-8")
     match = re.search(
-        r'<nav class="md-nav md-nav--primary".*?</nav>\s*</div>',
+        r'<nav class="md-nav md-nav--primary[^"]*".*?</nav>\s*</div>',
         html,
         re.S,
     )
@@ -322,26 +322,44 @@ def test_sidebar_sections_and_pinned_media_link_visible(browser, site_server):
     page = context.new_page()
     try:
         page.goto(site_server.url("/en/"), wait_until="load", timeout=15000)
+        tabs = page.locator("nav.md-tabs a.md-tabs__link")
+        assert [tabs.nth(i).inner_text().strip() for i in range(tabs.count())] == [
+            "Intro",
+            "Ginga-NCL",
+            "Ginga-HTML5",
+        ]
+        assert page.locator('[data-md-component="header-topic"]').count() == 0
+        title_box = page.locator(".md-header__title").bounding_box()
+        tabs_box = page.locator(".md-header__inner .md-tabs__list").bounding_box()
+        palette_box = page.locator("form.md-header__option").bounding_box()
+        assert title_box is not None and title_box["width"] > 50
+        assert tabs_box is not None and palette_box is not None
+        gap_left = tabs_box["x"] - (title_box["x"] + title_box["width"])
+        gap_right = palette_box["x"] - (tabs_box["x"] + tabs_box["width"])
+        assert gap_left > 0 and gap_right > 0
+        assert abs(gap_left - gap_right) <= 4
+
         sidebar = page.locator("nav.md-nav--primary")
         sidebar_text = sidebar.inner_text()
-        expected_order = (
-            "Intro",
+        expected_intro_order = (
+            "Welcome",
             "Standards",
             "Development Tools",
             "Guides",
-            "NCL Apps",
-            "HTML Apps",
         )
-        positions = [sidebar_text.index(label) for label in expected_order]
+        positions = [sidebar_text.index(label) for label in expected_intro_order]
         assert positions == sorted(positions)
+        assert "Structure & Context" not in sidebar_text
         assert "TV 3.0 Architecture" not in sidebar_text
 
-        ncl_overview_link = sidebar.locator("a.md-nav__link", has_text="Overview").first
-        assert ncl_overview_link.is_visible()
-        ncl_overview_link.click()
+        tabs.nth(1).click()
         page.wait_for_url("**/en/gingancl/", timeout=10000)
         assert page.url.endswith("/en/gingancl/")
         assert page.locator("iframe.ginga-playground").count() == 1
+        ncl_sidebar_text = sidebar.inner_text()
+        assert "Overview" in ncl_sidebar_text
+        assert "NCLua" in ncl_sidebar_text
+        assert "Standards" not in ncl_sidebar_text
 
         structure_item = sidebar.locator(
             "li.md-nav__item--nested:not(.md-nav__item--section)",
@@ -357,6 +375,23 @@ def test_sidebar_sections_and_pinned_media_link_visible(browser, site_server):
         page.wait_for_url("**/en/gingancl/handbook/media/", timeout=10000)
         assert page.url.endswith("/en/gingancl/handbook/media/")
 
+        tabs.nth(2).click()
+        page.wait_for_url("**/en/gingahtml5/", timeout=10000)
+        assert page.url.endswith("/en/gingahtml5/")
+        assert page.locator("iframe.ginga-playground").count() == 1
+        html_sidebar_text = sidebar.inner_text()
+        assert "Overview" in html_sidebar_text
+        assert "CCWS Integration" in html_sidebar_text
+
+        ccws_link = sidebar.locator("a.md-nav__link", has_text="CCWS Integration").first
+        assert ccws_link.is_visible()
+        ccws_link.click()
+        page.wait_for_url("**/en/gingahtml5/ccws/", timeout=10000)
+        assert page.url.endswith("/en/gingahtml5/ccws/")
+        assert page.locator("iframe.ginga-playground").count() == 1
+
+        tabs.nth(0).click()
+        page.wait_for_url("**/en/", timeout=10000)
         guides_link = sidebar.locator("a.md-nav__link", has_text="Guides").first
         assert guides_link.is_visible()
         guides_link.click()

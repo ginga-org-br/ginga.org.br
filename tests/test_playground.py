@@ -32,14 +32,15 @@ EXPECTED_MEDIA_APP_URLS = tuple(f"{EXAMPLES_BASE_URL}/{f}" for f in EXPECTED_MED
 EXPECTED_MEDIA_PLAYGROUND_URLS = tuple(
     f"https://ginga.org.br/gingaf/playground/?app={u}" for u in EXPECTED_MEDIA_APP_URLS
 )
-EXPECTED_HTML_FILES = (
-    "image.html",
-    "current_service.html",
-)
+EXPECTED_HTML_OVERVIEW_FILES = ("image.html",)
+EXPECTED_CCWS_FILES = ("current_service.html",)
+EXPECTED_HTML_FILES = EXPECTED_HTML_OVERVIEW_FILES + EXPECTED_CCWS_FILES
 EXPECTED_HTML_APP_URLS = tuple(f"{EXAMPLES_BASE_URL}/{f}" for f in EXPECTED_HTML_FILES)
 EXPECTED_HTML_PLAYGROUND_URLS = tuple(
     f"https://ginga.org.br/gingaf/playground/?app={u}" for u in EXPECTED_HTML_APP_URLS
 )
+EXPECTED_HTML_OVERVIEW_PLAYGROUND_URLS = (EXPECTED_HTML_PLAYGROUND_URLS[0],)
+EXPECTED_CCWS_PLAYGROUND_URLS = (EXPECTED_HTML_PLAYGROUND_URLS[1],)
 NON_ELEMENT_HANDBOOK_PAGES = {"about", "footer"}
 ELEMENTS_WITHOUT_PLAYGROUND = {"ncl", "body"}
 
@@ -211,16 +212,31 @@ def test_html_apps_page_embeds_playground_html_examples(built_site, lang):
 
     assert len(parser.playground_iframes) == 1
     iframe = parser.playground_iframes[0]
-    assert iframe.get("src") == EXPECTED_HTML_PLAYGROUND_URLS[0]
+    assert iframe.get("src") == EXPECTED_HTML_OVERVIEW_PLAYGROUND_URLS[0]
     assert iframe.get("title") is None
     assert iframe.get("loading") == "lazy"
 
-    assert len(parser.playground_tabs) == len(EXPECTED_HTML_PLAYGROUND_URLS)
-    for idx, expected_url in enumerate(EXPECTED_HTML_PLAYGROUND_URLS):
+    assert len(parser.playground_tabs) == len(EXPECTED_HTML_OVERVIEW_PLAYGROUND_URLS)
+    for idx, expected_url in enumerate(EXPECTED_HTML_OVERVIEW_PLAYGROUND_URLS):
         assert parser.playground_tabs[idx].get("aria-selected") == (
             "true" if idx == 0 else "false"
         )
         assert parser.playground_tabs[idx].get("data-playground-src") == expected_url
+
+    ccws_path = built_site / lang / "gingahtml5" / "ccws" / "index.html"
+    assert ccws_path.is_file(), f"Missing {ccws_path}"
+    ccws_parser = PlaygroundHTMLParser()
+    ccws_parser.feed(ccws_path.read_text(encoding="utf-8"))
+
+    assert len(ccws_parser.playground_iframes) == 1
+    ccws_iframe = ccws_parser.playground_iframes[0]
+    assert ccws_iframe.get("src") == EXPECTED_CCWS_PLAYGROUND_URLS[0]
+    assert ccws_iframe.get("title") is None
+    assert ccws_iframe.get("loading") == "lazy"
+
+    assert len(ccws_parser.playground_tabs) == len(EXPECTED_CCWS_PLAYGROUND_URLS)
+    assert ccws_parser.playground_tabs[0].get("aria-selected") == "true"
+    assert ccws_parser.playground_tabs[0].get("data-playground-src") == EXPECTED_CCWS_PLAYGROUND_URLS[0]
 
 
 @pytest.mark.parametrize("lang", LOCALES)
@@ -349,7 +365,15 @@ def test_handbook_playgrounds_match_gingaf_catalog_tags():
         html_md_parser.feed(html_md_path.read_text(encoding="utf-8"))
         assert [
             t.get("data-playground-src") for t in html_md_parser.playground_tabs
-        ] == expected_html_urls
+        ] == list(EXPECTED_HTML_OVERVIEW_PLAYGROUND_URLS)
+
+        ccws_md_path = DOCS_DIR / lang / "gingahtml5" / "ccws.md"
+        assert ccws_md_path.is_file()
+        ccws_md_parser = PlaygroundHTMLParser()
+        ccws_md_parser.feed(ccws_md_path.read_text(encoding="utf-8"))
+        assert [
+            t.get("data-playground-src") for t in ccws_md_parser.playground_tabs
+        ] == list(EXPECTED_CCWS_PLAYGROUND_URLS)
 
     for lang in LOCALES:
         for slug, expected_urls in expected_by_slug.items():
