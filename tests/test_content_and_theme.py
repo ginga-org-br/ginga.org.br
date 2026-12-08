@@ -1,7 +1,14 @@
 from html.parser import HTMLParser
+import http.server
 import importlib.util
+import json
 import posixpath
 import re
+import socketserver
+import struct
+import subprocess
+import sys
+import threading
 from types import SimpleNamespace
 from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
@@ -390,3 +397,374 @@ def test_deploy_folder_script_validates_mount_and_invokes_rsync(monkeypatch, tmp
     assert recorded_cmds[0][:3] == ["rsync", "-rlptcO", "--delete-after"]
     assert "/gingaf" in recorded_cmds[0]
     assert recorded_cmds[0][-1] == "/mnt/ftpes/public_html"
+
+
+def test_no_legacy_dokuwiki_markup_or_broken_syntax_tables():
+    for md_file in sorted(DOCS_DIR.rglob("*.md")):
+        text = md_file.read_text(encoding="utf-8")
+        assert "<nowiki>" not in text, f"Legacy <nowiki> found in {md_file}"
+        assert '<"' not in text, f"Legacy DokuWiki <\"...\"> found in {md_file}"
+        for line in text.splitlines():
+            if line.startswith("|"):
+                assert not re.search(r"\|\s+\|\s*$", line), (
+                    f"Empty trailing table column in {md_file}: {line}"
+                )
+        assert "Jogador NCL" not in text, f"Mistranslation in {md_file}"
+        assert "jugadores de la NCL" not in text, f"Mistranslation in {md_file}"
+        assert "imóvel de um nó" not in text, f"Mistranslation in {md_file}"
+
+    en_ncl = (DOCS_DIR / "en" / "gingancl" / "index.md").read_text(encoding="utf-8")
+    assert "NCL 4.0" in en_ncl
+    assert "ABNT NBR 15606-2:2023" in en_ncl
+    assert "Automatic Scheduling of Hypermedia Documents with Elastic Times" in en_ncl
+    assert "Elastic Time Computations for Hypermedia Documents" in en_ncl
+    assert "Validating Hypermedia Documents: a Timed Automata Approach" in en_ncl
+
+    for lang in LOCALES:
+        nclua_md = DOCS_DIR / lang / "gingancl" / "nclua.md"
+        assert nclua_md.is_file()
+        nclua_text = nclua_md.read_text(encoding="utf-8")
+        for token in ("event.register", "canvas:drawRect", "settings"):
+            assert token in nclua_text
+
+
+def test_makefile_deploy_and_analytics_targets():
+    proc = subprocess.run(
+        ["make", "-n", "deploy", "GINGA_ORG_DEPLOY=/tmp/dummy"],
+        cwd=ROOT_DIR,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0, proc.stderr
+    assert "zensical build" in proc.stdout
+    assert "pytest" in proc.stdout
+    assert "check_external_links.py" in proc.stdout
+    assert "deploy_folder.py" in proc.stdout
+    assert proc.stdout.index("zensical build") < proc.stdout.index("pytest")
+    assert proc.stdout.index("pytest") < proc.stdout.index("check_external_links.py")
+    assert proc.stdout.index("check_external_links.py") < proc.stdout.index("deploy_folder.py")
+
+    proc_analytics = subprocess.run(
+        ["make", "-n", "analytics"],
+        cwd=ROOT_DIR,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc_analytics.returncode == 0, proc_analytics.stderr
+    assert "analytics.google.com" in proc_analytics.stdout
+
+    proc_links = subprocess.run(
+        ["make", "-n", "check-links"],
+        cwd=ROOT_DIR,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc_links.returncode == 0, proc_links.stderr
+    assert "check_external_links.py" in proc_links.stdout
+
+
+def test_seo_metadata_social_card_robots_and_404(built_site):
+    for card_path in (
+        DOCS_DIR / "assets" / "social-card.png",
+        built_site / "assets" / "social-card.png",
+    ):
+        assert card_path.is_file()
+        header = card_path.read_bytes()[:24]
+        assert header[:8] == b"\x89PNG\r\n\x1a\n"
+        width, height = struct.unpack(">II", header[16:24])
+        assert (width, height) == (1200, 630)
+
+    robots = (built_site / "robots.txt").read_text(encoding="utf-8")
+    assert "Sitemap: https://ginga.org.br/sitemap.xml" in robots
+
+    html_404 = (built_site / "404.html").read_text(encoding="utf-8")
+    assert len(html_404.splitlines()) < 1000
+    assert "ginga-404" in html_404
+
+    locale_map = {"pt": "pt_BR", "en": "en_US", "es": "es_ES"}
+    sample_pages = ("", "guides/tv3.0-architecture/", "gingancl/handbook/media/")
+    for lang in LOCALES:
+        for rel in sample_pages:
+            html_path = (
+                built_site / lang / rel / "index.html"
+                if rel
+                else built_site / lang / "index.html"
+            )
+            html = html_path.read_text(encoding="utf-8")
+            assert "&amp;lt;" not in html
+            assert f'property="og:locale" content="{locale_map[lang]}"' in html
+            assert 'property="og:image" content="https://ginga.org.br/assets/social-card.png"' in html
+            assert 'name="twitter:card" content="summary_large_image"' in html
+            assert f'href="https://ginga.org.br/pt/{rel}" hreflang="pt"' in html
+            assert f'href="https://ginga.org.br/en/{rel}" hreflang="en"' in html
+            assert f'href="https://ginga.org.br/es/{rel}" hreflang="es"' in html
+            assert f'href="https://ginga.org.br/en/{rel}" hreflang="x-default"' in html
+
+            ld_blocks = re.findall(
+                r'<script type="application/ld\+json">(.*?)</script>', html, re.S
+            )
+            assert len(ld_blocks) == 1
+            ld_data = json.loads(ld_blocks[0])
+            assert ld_data["@context"] == "https://schema.org"
+            assert ld_data["inLanguage"] == lang
+            if rel == "":
+                assert ld_data["@type"] == "WebSite"
+            else:
+                assert ld_data["@type"] == "TechArticle"
+                if "handbook/media" in rel:
+                    assert "<media>" in ld_data["headline"]
+
+
+def test_glossary_covers_all_abbreviations_and_is_searchable(built_site, browser, site_server):
+    abbr_lines = [
+        line.strip()
+        for line in (ROOT_DIR / "includes" / "abbreviations_pt.md")
+        .read_text(encoding="utf-8")
+        .splitlines()
+        if line.strip().startswith("*[")
+    ]
+    acronyms = [line.split("]:", 1)[0][2:] for line in abbr_lines]
+    assert len(acronyms) >= 90
+
+    for lang in LOCALES:
+        glossary_md = DOCS_DIR / lang / "guides" / "glossary.md"
+        assert glossary_md.is_file()
+        glossary_text = glossary_md.read_text(encoding="utf-8")
+        for acronym in acronyms:
+            assert f"**{acronym}**" in glossary_text, (
+                f"Missing acronym {acronym} in {glossary_md}"
+            )
+        guides_idx = (DOCS_DIR / lang / "guides" / "index.md").read_text(encoding="utf-8")
+        assert "glossary.md" in guides_idx
+        assert (built_site / lang / "guides" / "glossary" / "index.html").is_file()
+
+    search_data = json.loads((built_site / "search.json").read_text(encoding="utf-8"))
+    items = search_data.get("items", [])
+    for lang in LOCALES:
+        glossary_text_combined = " ".join(
+            (item.get("text") or "")
+            for item in items
+            if (item.get("location") or "").startswith(f"{lang}/guides/glossary/")
+        )
+        for term in (
+            "Physical Layer Pipe",
+            "Layered Division Multiplexing",
+            "Transmitter IDentification",
+        ):
+            assert term in glossary_text_combined
+
+    context = browser.new_context(viewport={"width": 1280, "height": 900})
+    page = context.new_page()
+    try:
+        for lang in LOCALES:
+            page_errors = []
+            on_err = lambda err: page_errors.append(str(err))
+            page.on("pageerror", on_err)
+            resp = page.goto(
+                site_server.url(f"/{lang}/guides/glossary/"),
+                wait_until="load",
+                timeout=15000,
+            )
+            page.remove_listener("pageerror", on_err)
+            assert resp is not None and resp.status == 200
+            assert page_errors == []
+    finally:
+        context.close()
+
+
+def test_dark_mode_diagrams_and_mobile_viewport_layout(browser, site_server):
+    extra_css = (DOCS_DIR / "assets" / "stylesheets" / "extra.css").read_text(encoding="utf-8")
+    assert ".subsystem-grid" not in extra_css
+    assert ":focus-visible" in extra_css
+
+    context = browser.new_context(viewport={"width": 1280, "height": 900})
+    page = context.new_page()
+    try:
+        for path, selector in (
+            ("/en/gingancl/handbook/causalconnector/", "svg.ginga-diagram--state-machine"),
+            ("/en/gingancl/handbook/region/", "svg.ginga-diagram--region"),
+            ("/en/", 'img[src$="ginga.gif"]'),
+        ):
+            page_errors = []
+            on_err = lambda err: page_errors.append(str(err))
+            page.on("pageerror", on_err)
+            page.goto(site_server.url(path), wait_until="load", timeout=15000)
+            page.evaluate("() => document.body.setAttribute('data-md-color-scheme', 'slate')")
+            el = page.locator(selector).first
+            assert el.is_visible()
+            box = el.bounding_box()
+            assert box is not None and box["width"] > 100 and box["height"] > 80
+            page.remove_listener("pageerror", on_err)
+            assert page_errors == []
+    finally:
+        context.close()
+
+    mobile_context = browser.new_context(viewport={"width": 375, "height": 812})
+    mobile_page = mobile_context.new_page()
+    try:
+        for path in ("/en/standards/", "/en/gingancl/handbook/property/"):
+            page_errors = []
+            on_err = lambda err: page_errors.append(str(err))
+            mobile_page.on("pageerror", on_err)
+            mobile_page.goto(site_server.url(path), wait_until="load", timeout=15000)
+            overflow = mobile_page.evaluate(
+                "() => document.documentElement.scrollWidth - document.documentElement.clientWidth"
+            )
+            mobile_page.remove_listener("pageerror", on_err)
+            assert overflow <= 2, f"Horizontal overflow on {path}: {overflow}px"
+            assert page_errors == []
+    finally:
+        mobile_context.close()
+
+
+@pytest.mark.parametrize("lang", LOCALES)
+def test_tv30_architecture_interactive_controls(browser, site_server, lang):
+    context = browser.new_context(viewport={"width": 1280, "height": 900})
+    page = context.new_page()
+    page_errors = []
+    page.on("pageerror", lambda err: page_errors.append(str(err)))
+    try:
+        page.goto(
+            site_server.url(f"/{lang}/guides/tv3.0-architecture/"),
+            wait_until="load",
+            timeout=15000,
+        )
+        card = page.locator("#fig1 button.blk").first
+        assert card.is_visible()
+        card.click()
+
+        next_btn = page.locator('button.icon[data-k="next"]').first
+        if next_btn.count() > 0:
+            next_btn.click()
+
+        sig_btn = page.locator(".sigchips button").first
+        if sig_btn.count() > 0:
+            sig_btn.click()
+            assert page.locator("#sigDetail").inner_text().strip() != ""
+
+        assert page_errors == []
+    finally:
+        context.close()
+
+
+def test_cookie_consent_gates_google_analytics_across_locales(browser, site_server):
+    expected_labels = {
+        "pt": ("Consentimento de cookies", "Alterar configurações de cookies"),
+        "en": ("Cookie consent", "Change cookie settings"),
+        "es": ("Consentimiento de cookies", "Cambiar configuración de cookies"),
+    }
+
+    for lang, (heading_text, footer_text) in expected_labels.items():
+        context = browser.new_context(viewport={"width": 1280, "height": 900})
+        gtag_requests = []
+
+        def intercept_gtm(route):
+            gtag_requests.append(route.request.url)
+            route.fulfill(status=200, content_type="application/javascript", body="")
+
+        context.route("https://www.googletagmanager.com/**", intercept_gtm)
+        page = context.new_page()
+        try:
+            page.goto(site_server.url(f"/{lang}/"), wait_until="load", timeout=15000)
+            page.wait_for_timeout(400)
+            assert gtag_requests == []
+            assert footer_text in page.locator("footer a[href='#__consent']").inner_text()
+            banner = page.locator("aside.md-consent__inner")
+            banner.wait_for(state="visible", timeout=5000)
+            assert heading_text in banner.inner_text()
+
+            with page.expect_navigation(wait_until="load", timeout=15000):
+                banner.locator("button[type='reset']").click()
+            page.wait_for_timeout(300)
+            assert gtag_requests == []
+
+            page.locator("footer a[href='#__consent']").click()
+            banner.wait_for(state="visible", timeout=5000)
+            banner.locator("label[for='__settings']").click()
+            banner.locator("input[name='analytics']").check(force=True)
+            with page.expect_navigation(wait_until="load", timeout=15000):
+                banner.locator("button[type='submit']").click()
+            page.wait_for_function(
+                "() => Array.from(document.scripts).some(s => (s.src || '').includes('G-3QDMBCTMZ0'))",
+                timeout=5000,
+            )
+            assert any("G-3QDMBCTMZ0" in url for url in gtag_requests)
+        finally:
+            context.close()
+
+
+def test_external_link_checker_offline(tmp_path):
+    script_path = ROOT_DIR / "scripts" / "check_external_links.py"
+    spec = importlib.util.spec_from_file_location("check_external_links", script_path)
+    checker = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(checker)
+
+    class FixtureHandler(http.server.BaseHTTPRequestHandler):
+        def do_HEAD(self):
+            if self.path == "/ok":
+                self.send_response(200)
+                self.end_headers()
+            elif self.path == "/redirect":
+                self.send_response(301)
+                self.send_header("Location", "/ok")
+                self.end_headers()
+            elif self.path == "/get-only":
+                self.send_response(405)
+                self.end_headers()
+            else:
+                self.send_response(404)
+                self.end_headers()
+
+        def do_GET(self):
+            if self.path in ("/ok", "/get-only"):
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(b"ok")
+            elif self.path == "/redirect":
+                self.send_response(301)
+                self.send_header("Location", "/ok")
+                self.end_headers()
+            else:
+                self.send_response(404)
+                self.end_headers()
+
+        def log_message(self, format, *args):
+            pass
+
+    class ReusableServer(socketserver.TCPServer):
+        allow_reuse_address = True
+
+    with ReusableServer(("127.0.0.1", 0), FixtureHandler) as srv:
+        port = srv.server_address[1]
+        thread = threading.Thread(target=srv.serve_forever, daemon=True)
+        thread.start()
+        base = f"http://127.0.0.1:{port}"
+        try:
+            ok_site = tmp_path / "ok_site"
+            ok_site.mkdir()
+            (ok_site / "index.html").write_text(
+                f'<a href="{base}/ok">ok</a>'
+                f'<a href="{base}/redirect">redir</a>'
+                f'<a href="{base}/get-only">get</a>'
+                f'<a href="http://www.ncl.org.br/NCL3.0/EDTVProfile">ns</a>'
+                f'<iframe src="https://ginga.org.br/gingaf/playground/?app={base}/ok"></iframe>',
+                encoding="utf-8",
+            )
+            urls = checker.collect_external_urls(ok_site)
+            assert "http://www.ncl.org.br/NCL3.0/EDTVProfile" not in urls
+            assert f"{base}/ok" in urls
+            assert f"{base}/get-only" in urls
+            assert checker.main(["--site-dir", str(ok_site), "--retries", "0"]) == 0
+
+            bad_site = tmp_path / "bad_site"
+            bad_site.mkdir()
+            (bad_site / "index.html").write_text(
+                f'<a href="{base}/missing">missing</a>',
+                encoding="utf-8",
+            )
+            assert checker.main(["--site-dir", str(bad_site), "--retries", "0"]) == 1
+        finally:
+            srv.shutdown()

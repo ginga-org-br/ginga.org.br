@@ -1,6 +1,7 @@
 from html.parser import HTMLParser
 import importlib.util
 import json
+import subprocess
 import time
 from urllib.parse import parse_qs, urlsplit
 
@@ -487,6 +488,24 @@ def test_browser_loads_playground_iframe_and_switches_between_image_and_video(
         assert tabs.nth(1).get_attribute("aria-selected") == "true"
         assert iframe_el.get_attribute("src") == EXPECTED_MEDIA_PLAYGROUND_URLS[1]
 
+        expected_toolbar = {
+            "pt": ("Abrir no Playground", "Ver código"),
+            "en": ("Open in Playground", "View source"),
+            "es": ("Abrir en Playground", "Ver código"),
+        }
+        open_label, source_label = expected_toolbar[lang]
+        open_link = page.locator("a.ginga-playground-open")
+        source_link = page.locator("a.ginga-playground-source")
+        assert open_link.inner_text().strip() == open_label
+        assert source_link.inner_text().strip() == source_label
+        assert open_link.get_attribute("target") == "_blank"
+        assert "noopener" in (open_link.get_attribute("rel") or "")
+        assert "noreferrer" in (open_link.get_attribute("rel") or "")
+        assert open_link.get_attribute("href") == EXPECTED_MEDIA_PLAYGROUND_URLS[1]
+        assert source_link.get_attribute("href") == (
+            "https://github.com/ginga-org-br/gingaf/blob/main/examples/ginga.org.br/media_video.ncl"
+        )
+
         page.wait_for_function(
             "expected => Array.from(document.querySelectorAll('iframe.ginga-playground')).some(f => f.src === expected)",
             arg=EXPECTED_MEDIA_PLAYGROUND_URLS[1],
@@ -500,7 +519,123 @@ def test_browser_loads_playground_iframe_and_switches_between_image_and_video(
             page.wait_for_timeout(50)
         assert EXPECTED_MEDIA_PLAYGROUND_URLS[1] in requested_playground_urls
 
+        page.wait_for_function(
+            "() => { const el = document.querySelector('.ginga-playground-loading'); return el && el.hidden === true; }",
+            timeout=5000,
+        )
+
+        tabs.nth(1).focus()
+        page.keyboard.press("ArrowRight")
+        assert tabs.nth(2).get_attribute("aria-selected") == "true"
+        assert tabs.nth(2).get_attribute("tabindex") == "0"
+        assert tabs.nth(1).get_attribute("tabindex") == "-1"
+        assert iframe_el.get_attribute("src") == EXPECTED_MEDIA_PLAYGROUND_URLS[2]
+
         assert page_errors == []
     finally:
         context.close()
+
+
+def test_extra_js_playground_tabs_keyboard_and_idempotency():
+    extra_js = DOCS_DIR / "assets" / "javascripts" / "extra.js"
+    driver = f"""
+const fs = require('fs');
+const vm = require('vm');
+const extraCode = fs.readFileSync({json.dumps(str(extra_js))}, 'utf8');
+
+function makeEl(attrs) {{
+  const listeners = {{}};
+  const map = Object.assign({{}}, attrs || {{}});
+  return {{
+    focused: false,
+    getAttribute(k) {{ return Object.prototype.hasOwnProperty.call(map, k) ? map[k] : null; }},
+    setAttribute(k, v) {{ map[k] = String(v); }},
+    addEventListener(type, fn) {{ (listeners[type] = listeners[type] || []).push(fn); }},
+    dispatch(type, evt) {{ (listeners[type] || []).forEach(fn => fn(evt || {{}})); }},
+    focus() {{ this.focused = true; }},
+    listenerCount(type) {{ return (listeners[type] || []).length; }},
+  }};
+}}
+
+const iframe = makeEl({{ src: 'https://ginga.org.br/gingaf/playground/?app=https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/media_image.ncl' }});
+const tab0 = makeEl({{ 'aria-selected': 'true', 'data-playground-src': 'https://ginga.org.br/gingaf/playground/?app=https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/media_image.ncl' }});
+const tab1 = makeEl({{ 'aria-selected': 'false', 'data-playground-src': 'https://ginga.org.br/gingaf/playground/?app=https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/media_video.ncl' }});
+const tab2 = makeEl({{ 'aria-selected': 'false', 'data-playground-src': 'https://ginga.org.br/gingaf/playground/?app=https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/media_nclua.ncl' }});
+const container = makeEl({{}});
+container.querySelector = (sel) => sel === 'iframe.ginga-playground' ? iframe : null;
+container.querySelectorAll = (sel) => sel === '.ginga-playground-tab' ? [tab0, tab1, tab2] : [];
+
+let docSubscriber = null;
+const doc = {{
+  readyState: 'complete',
+  documentElement: {{ lang: 'en' }},
+  addEventListener() {{}},
+  querySelectorAll: (sel) => sel === '.ginga-playground-container' ? [container] : [],
+}};
+
+const sandbox = {{
+  URL,
+  window: {{
+    location: {{ pathname: '/en/gingancl/handbook/media/' }},
+    fetch: null,
+    document$: {{ subscribe(fn) {{ docSubscriber = fn; }} }},
+  }},
+  document: doc,
+}};
+
+vm.runInNewContext(extraCode, sandbox);
+docSubscriber(doc);
+
+const clickCountAfterRebind = tab0.listenerCount('click');
+tab0.dispatch('keydown', {{ key: 'ArrowRight', preventDefault() {{}} }});
+const afterRight = {{
+  src: iframe.getAttribute('src'),
+  sel1: tab1.getAttribute('aria-selected'),
+  ti1: tab1.getAttribute('tabindex'),
+  ti0: tab0.getAttribute('tabindex'),
+  focused1: tab1.focused,
+}};
+tab1.dispatch('keydown', {{ key: 'End', preventDefault() {{}} }});
+const afterEnd = iframe.getAttribute('src');
+tab2.dispatch('keydown', {{ key: 'Home', preventDefault() {{}} }});
+const afterHome = iframe.getAttribute('src');
+
+process.stdout.write(JSON.stringify({{
+  clickCountAfterRebind,
+  afterRight,
+  afterEnd,
+  afterHome,
+}}));
+"""
+    proc = subprocess.run(["node", "-e", driver], capture_output=True, text=True, check=False)
+    assert proc.returncode == 0, proc.stderr
+    data = json.loads(proc.stdout)
+    assert data["clickCountAfterRebind"] == 1
+    assert data["afterRight"]["sel1"] == "true"
+    assert data["afterRight"]["ti1"] == "0"
+    assert data["afterRight"]["ti0"] == "-1"
+    assert data["afterRight"]["focused1"] is True
+    assert data["afterRight"]["src"].endswith("media_video.ncl")
+    assert data["afterEnd"].endswith("media_nclua.ncl")
+    assert data["afterHome"].endswith("media_image.ncl")
+
+
+@pytest.mark.parametrize("lang", LOCALES)
+def test_nclua_guide_embeds_gingahero_playground(built_site, lang):
+    expected_hero_url = (
+        "https://ginga.org.br/gingaf/playground/?app="
+        "https://raw.githubusercontent.com/ginga-org-br/ginga-ncl-apps-community/main/ginga-hero/main.ncl"
+    )
+    html_path = built_site / lang / "gingancl" / "nclua" / "index.html"
+    assert html_path.is_file(), f"Missing {html_path}"
+    parser = PlaygroundHTMLParser()
+    parser.feed(html_path.read_text(encoding="utf-8"))
+
+    assert len(parser.playground_iframes) == 1
+    assert parser.playground_iframes[0].get("src") == expected_hero_url
+    assert len(parser.playground_tabs) == 3
+    assert parser.playground_tabs[0].get("aria-selected") == "true"
+    assert parser.playground_tabs[0].get("data-playground-src") == expected_hero_url
+
+
 

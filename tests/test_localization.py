@@ -454,3 +454,40 @@ def test_live_search_ui_returns_scoped_results_with_escaped_tags(browser, site_s
     finally:
         context.close()
 
+
+@pytest.mark.parametrize(
+    ("lang", "expected_abnt", "expected_pg_label"),
+    [
+        ("pt", "Associação Brasileira de Normas Técnicas", "Testar no Ginga Playground"),
+        ("en", "Brazilian Association of Technical Standards", "Try Ginga Playground"),
+        ("es", "Asociación Brasileña de Normas Técnicas", "Probar en Ginga Playground"),
+    ],
+)
+def test_locale_html_lang_abbr_tooltips_header_and_path_preserving_switcher(
+    built_site, lang, expected_abnt, expected_pg_label
+):
+    home_html = (built_site / lang / "index.html").read_text(encoding="utf-8")
+    assert f'<html lang="{lang}"' in home_html
+    assert f'title="{expected_abnt}">ABNT</abbr>' in home_html
+    assert f'title="{expected_pg_label}"' in home_html
+    assert f'href="/{lang}/"' in home_html
+
+    media_html = (
+        built_site / lang / "gingancl" / "handbook" / "media" / "index.html"
+    ).read_text(encoding="utf-8")
+    assert f'<html lang="{lang}"' in media_html
+    assert "&lt;media&gt;" in media_html
+    parser = HeaderLinksParser()
+    parser.feed(media_html)
+    alt_hrefs = {
+        a.get("href")
+        for a in parser.header_links
+        if "md-select__link" in a.get("class", "").split()
+    }
+    assert alt_hrefs == {
+        "/pt/gingancl/handbook/media/",
+        "/en/gingancl/handbook/media/",
+        "/es/gingancl/handbook/media/",
+    }
+
+
