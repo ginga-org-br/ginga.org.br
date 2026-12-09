@@ -2,7 +2,6 @@ import http.server
 import os
 from pathlib import Path
 import shutil
-import socketserver
 import subprocess
 import sys
 import threading
@@ -60,6 +59,8 @@ def chromium_launch_kwargs():
 
 
 class QuietSiteHTTPHandler(http.server.SimpleHTTPRequestHandler):
+    timeout = 5
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(SITE_DIR), **kwargs)
 
@@ -67,8 +68,15 @@ class QuietSiteHTTPHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-class ReusableTCPServer(socketserver.TCPServer):
+class ReusableThreadingHTTPServer(http.server.ThreadingHTTPServer):
     allow_reuse_address = True
+    daemon_threads = True
+
+    def handle_error(self, request, client_address):
+        exc = sys.exc_info()[1]
+        if isinstance(exc, (BrokenPipeError, ConnectionResetError, TimeoutError)):
+            return
+        super().handle_error(request, client_address)
 
 
 class LocalSiteServer:
@@ -78,7 +86,7 @@ class LocalSiteServer:
         self.port = None
 
     def __enter__(self):
-        self._server = ReusableTCPServer(("127.0.0.1", 0), QuietSiteHTTPHandler)
+        self._server = ReusableThreadingHTTPServer(("127.0.0.1", 0), QuietSiteHTTPHandler)
         self.port = self._server.server_address[1]
         self._thread = threading.Thread(target=self._server.serve_forever, daemon=True)
         self._thread.start()
@@ -113,12 +121,32 @@ def site_server(built_site):
         yield server
 
 
+class _OfflineFontsBrowser:
+    def __init__(self, wrapped):
+        self._wrapped = wrapped
+
+    def new_context(self, *args, **kwargs):
+        context = self._wrapped.new_context(*args, **kwargs)
+        context.route(
+            "https://fonts.googleapis.com/**",
+            lambda route: route.fulfill(status=200, content_type="text/css", body=""),
+        )
+        context.route(
+            "https://fonts.gstatic.com/**",
+            lambda route: route.fulfill(status=204, body=""),
+        )
+        return context
+
+    def __getattr__(self, name):
+        return getattr(self._wrapped, name)
+
+
 @pytest.fixture(scope="session")
 def browser(built_site):
     with sync_playwright() as playwright:
         instance = playwright.chromium.launch(**chromium_launch_kwargs())
         try:
-            yield instance
+            yield _OfflineFontsBrowser(instance)
         finally:
             instance.close()
 
