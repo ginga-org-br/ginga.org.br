@@ -5,7 +5,11 @@ description: Apresentações multidispositivos sincronizadas em Ginga-NCL combin
 
 # Multidispositivos
 
-Explore o exemplo multidispositivos em Ginga-NCL abaixo (tela principal da TV sincronizada com dispositivos secundários integrados `ncl-360-vr` e `html-accessibility` VLibras):
+O Ginga-NCL estende aplicações de TV interativa para além da tela principal, permitindo que um único documento declarativo NCL descubra e sincronize dispositivos secundários, como smartphones, visualizadores de acessibilidade e óculos de realidade virtual em 360 graus. Na evolução da camada de codificação de aplicações da TV 3.0 brasileira, o suporte a multidispositivos integra classes de dispositivos, eventos entre telas e apresentações complementares em um modelo declarativo unificado (Moreno et al., 2023; Santos et al., 2024).
+
+## Exemplos
+
+No exemplo abaixo (`multidevice_vlibras_vr360.ncl`), um único documento declarativo NCL coordena um vídeo em repetição na tela principal (`bgVideo`) e uma barra de status em NCLua (`multidevice_guide.lua`) com duas visões secundárias iniciadas por meio da propriedade `device`: uma cena em 360 graus com ponto de interesse interativo (`vr360_companion.ncl360` direcionada a `ncl-360-vr`) e uma página HTML com VLibras que recebe atualizações sincronizadas da propriedade `librasGloss` (`vlibras_companion.html` direcionada a `html-accessibility`). Elos causais mantêm a contagem de dispositivos conectados (`<deviceClass>.devNumber`) e interações entre telas (`onBeginView`, `onEndView` e `onSelection`) sincronizadas. Observe que `html-accessibility` é um nome de classe de dispositivo definido apenas para este cenário de exemplo, e não um identificador fixo da norma: as aplicações podem escolher qualquer nome de classe acordado entre o documento NCL principal e os receptores secundários.
 
 <div class="ginga-playground-container">
 
@@ -21,8 +25,6 @@ Explore o exemplo multidispositivos em Ginga-NCL abaixo (tela principal da TV si
 </iframe>
 
 </div>
-
-No exemplo acima (`multidevice_vlibras_vr360.ncl`), um único documento declarativo NCL coordena um vídeo em repetição na tela principal (`bgVideo`) e uma barra de status em NCLua (`multidevice_guide.lua`) com duas visões secundárias iniciadas por meio da propriedade `device`: uma cena em 360 graus com ponto de interesse interativo (`vr360_companion.ncl360` direcionada a `ncl-360-vr`) e uma página HTML com VLibras que recebe atualizações sincronizadas da propriedade `librasGloss` (`vlibras_companion.html` direcionada a `html-accessibility`). Elos causais mantêm a contagem de dispositivos conectados (`<deviceClass>.devNumber`) e interações entre telas (`onBeginView`, `onEndView` e `onSelection`) sincronizadas. Observe que `html-accessibility` é um nome de classe de dispositivo definido apenas para este cenário de exemplo, e não um identificador fixo da norma: as aplicações podem escolher qualquer nome de classe acordado entre o documento NCL principal e os receptores secundários.
 
 ## Artigos de Referência
 
