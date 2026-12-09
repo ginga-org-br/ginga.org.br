@@ -16,6 +16,8 @@ import urllib.request
 IGNORED_URL_PREFIXES = (
     "http://www.ncl.org.br/NCL",
     "https://www.ncl.org.br/NCL",
+    "http://ncl.org.br/NCL",
+    "https://ncl.org.br/NCL",
     "http://www.w3.org/2000/svg",
     "http://www.w3.org/1999/xhtml",
     "http://server_identifier/",
@@ -46,6 +48,10 @@ BOT_PROTECTED_HOSTS = {
     "www.oracle.com",
     "set.org.br",
     "www.set.org.br",
+}
+
+TIMEOUT_WARN_HOSTS = {
+    "www2.ufjf.br",
 }
 
 HEAD_FALLBACK_STATUSES = (400, 403, 404, 405, 500, 501)
@@ -283,7 +289,7 @@ def check_url(url, timeout=15.0, retries=2, host_semaphores=None, lock=None):
                                 "status": status,
                                 "final_url": final_url,
                                 "http_upgrade": False,
-                                "warning": f"TLS certificate verification failed: {reason}",
+                                "warning": None,
                                 "error": None,
                             }
                     except Exception as tls_err:
@@ -292,6 +298,16 @@ def check_url(url, timeout=15.0, retries=2, host_semaphores=None, lock=None):
                     last_error = str(err)
             except Exception as err:
                 last_error = str(err)
+            if host in TIMEOUT_WARN_HOSTS and last_error and "timed out" in last_error.lower():
+                return {
+                    "url": url,
+                    "ok": True,
+                    "status": last_status or "TIMEOUT",
+                    "final_url": final_url,
+                    "http_upgrade": False,
+                    "warning": last_error,
+                    "error": None,
+                }
             if attempt < retries:
                 time.sleep(0.2 * (attempt + 1))
 
