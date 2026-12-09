@@ -4,7 +4,20 @@ title: "Elemento &lt;bind&gt;"
 
 # &lt;bind&gt;
 
-Explore o exemplo de `<bind>` abaixo:
+O elemento [&lt;bind&gt;](bind.md) permite associar uma interface de um objeto a um
+função de conector.
+
+Se a função do conector referida vier de um elemento [&lt;simpleAction&gt;](simpleaction.md)
+cujo *eventType* é igual a "atribuição" e cujo
+*actionType* é igual a "start" e se o valor especificado for
+`"$anyName"`, o valor atribuído é recuperado da propriedade associada
+com a função "anyName" e definido por um elemento filho [&lt;bind&gt;](bind.md) no
+mesmo elemento [&lt;link&gt;](link.md).  Se este valor não puder ser recuperado, nenhuma atribuição
+é feito.
+
+### Exemplos { data-search-exclude }
+
+Este exemplo usa `<bind>` para associar componentes de mídia aos papéis `onBegin` e `start` de um conector causal.
 
 <div class="ginga-playground-container">
 
@@ -20,17 +33,6 @@ Explore o exemplo de `<bind>` abaixo:
 </iframe>
 
 </div>
-
-O elemento [&lt;bind&gt;](bind.md) permite associar uma interface de um objeto a um
-função de conector.
-
-Se a função do conector referida vier de um elemento [&lt;simpleAction&gt;](simpleaction.md)
-cujo *eventType* é igual a "atribuição" e cujo
-*actionType* é igual a "start" e se o valor especificado for
-`"$anyName"`, o valor atribuído é recuperado da propriedade associada
-com a função "anyName" e definido por um elemento filho [&lt;bind&gt;](bind.md) no
-mesmo elemento [&lt;link&gt;](link.md).  Se este valor não puder ser recuperado, nenhuma atribuição
-é feito.
 
 ### Sintaxe { data-search-exclude }
 

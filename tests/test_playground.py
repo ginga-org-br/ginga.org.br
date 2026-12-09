@@ -132,7 +132,17 @@ EXPECTED_HTML_PLAYGROUND_URLS = tuple(
 EXPECTED_HTML_OVERVIEW_PLAYGROUND_URLS = (EXPECTED_HTML_PLAYGROUND_URLS[0],)
 EXPECTED_CCWS_PLAYGROUND_URLS = (EXPECTED_HTML_PLAYGROUND_URLS[1],)
 NON_ELEMENT_HANDBOOK_PAGES = {"about", "footer"}
-ELEMENTS_WITHOUT_PLAYGROUND = {"ncl", "body"}
+ELEMENTS_WITHOUT_PLAYGROUND = {
+    "ncl",
+    "head",
+    "body",
+    "regionbase",
+    "descriptorbase",
+    "transitionbase",
+    "connectorbase",
+    "rulebase",
+    "importeddocumentbase",
+}
 
 
 class HeaderPlaygroundParser(HTMLParser):
@@ -437,9 +447,9 @@ def test_handbook_playgrounds_match_gingaf_catalog_tags():
     }
     expected_html_urls = expected_by_slug.pop("html", [])
     assert expected_html_urls == list(EXPECTED_HTML_PLAYGROUND_URLS)
-    assert "ncl" not in expected_by_slug
-    assert "body" not in expected_by_slug
-    assert len(expected_by_slug) == 43
+    for excluded in ELEMENTS_WITHOUT_PLAYGROUND:
+        expected_by_slug.pop(excluded, None)
+    assert len(expected_by_slug) == 36
     for slug, urls in expected_by_slug.items():
         first_app = assert_valid_playground_url(urls[0])
         assert "/examples/ginga.org.br/" in first_app, (
@@ -517,10 +527,13 @@ def test_build_playground_script_sync_and_idempotency(tmp_path):
     second_count = bp.sync_handbook_playgrounds(sample_catalog, docs_dir=tmp_path)
     assert second_count == 0
 
-    for lang in LOCALES:
+    for lang, expected_heading in (("pt", "### Exemplos"), ("en", "### Examples"), ("es", "### Ejemplos")):
         area_md = (tmp_path / lang / "gingancl" / "handbook" / "area.md").read_text(
             encoding="utf-8"
         )
+        assert expected_heading in area_md
+        assert area_md.index("Body text.") < area_md.index(expected_heading)
+        assert area_md.index(expected_heading) < area_md.index("ginga-playground-container")
         parser = PlaygroundHTMLParser()
         parser.feed(area_md)
         assert len(parser.playground_iframes) == 1

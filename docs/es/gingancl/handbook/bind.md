@@ -4,7 +4,20 @@ title: "Elemento &lt;bind&gt;"
 
 # &lt;bind&gt;
 
-Explore el ejemplo de `<bind>` a continuación:
+El elemento [&lt;bind&gt;](bind.md) permite asociar una interfaz de un objeto con un
+función de conector.
+
+Si el rol del conector referido proviene de un elemento [&lt;simpleAction&gt;](simpleaction.md)
+cuyo *eventType* es igual a "atribución", y cuyo
+*actionType* es igual a "inicio", y si el valor especificado es
+`"$anyName"`, el valor asignado se recupera de la propiedad asociada
+con el rol "anyName" y definido por un elemento secundario [&lt;bind&gt;](bind.md) en el
+mismo elemento [&lt;link&gt;](link.md).  Si este valor no se puede recuperar, no hay atribución
+está hecho.
+
+### Ejemplos { data-search-exclude }
+
+Este ejemplo usa `<bind>` para asociar componentes de medios a los roles `onBegin` y `start` de un conector causal.
 
 <div class="ginga-playground-container">
 
@@ -20,17 +33,6 @@ Explore el ejemplo de `<bind>` a continuación:
 </iframe>
 
 </div>
-
-El elemento [&lt;bind&gt;](bind.md) permite asociar una interfaz de un objeto con un
-función de conector.
-
-Si el rol del conector referido proviene de un elemento [&lt;simpleAction&gt;](simpleaction.md)
-cuyo *eventType* es igual a "atribución", y cuyo
-*actionType* es igual a "inicio", y si el valor especificado es
-`"$anyName"`, el valor asignado se recupera de la propiedad asociada
-con el rol "anyName" y definido por un elemento secundario [&lt;bind&gt;](bind.md) en el
-mismo elemento [&lt;link&gt;](link.md).  Si este valor no se puede recuperar, no hay atribución
-está hecho.
 
 ### Sintaxis { data-search-exclude }
 

@@ -4,7 +4,19 @@ title: "Element &lt;rule&gt;"
 
 # &lt;rule&gt;
 
-Explore the `<rule>` example below:
+The [&lt;rule&gt;](rule.md) element defines simple rules for defining either alternative
+components or alternative descriptors.
+
+The *id* attribute is the rule identifier.  A rule is established by
+comparing (*comparator* attribute) a variable (*var* attribute)
+value with an absolute value.  The variable shall be a property of the
+settings node ([&lt;media&gt;](media.md) element of application/x-ncl-settings type),
+that is, the *var* attribute must have as its valuea property name of
+the [&lt;media&gt;](media.md) element of "application/x-ncl-settings" type.
+
+### Examples { data-search-exclude }
+
+This example evaluates the receiver's `system.language` property with a `<rule>`.
 
 <div class="ginga-playground-container">
 
@@ -20,16 +32,6 @@ Explore the `<rule>` example below:
 </iframe>
 
 </div>
-
-The [&lt;rule&gt;](rule.md) element defines simple rules for defining either alternative
-components or alternative descriptors.
-
-The *id* attribute is the rule identifier.  A rule is established by
-comparing (*comparator* attribute) a variable (*var* attribute)
-value with an absolute value.  The variable shall be a property of the
-settings node ([&lt;media&gt;](media.md) element of application/x-ncl-settings type),
-that is, the *var* attribute must have as its valuea property name of
-the [&lt;media&gt;](media.md) element of "application/x-ncl-settings" type.
 
 ### Syntax { data-search-exclude }
 

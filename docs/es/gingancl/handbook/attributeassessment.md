@@ -4,23 +4,6 @@ title: "Elemento &lt;attributeAssessment&gt;"
 
 # &lt;attributeAssessment&gt;
 
-Explore el ejemplo de `<attributeAssessment>` a continuación:
-
-<div class="ginga-playground-container">
-
-<nav class="ginga-playground-tabs" role="tablist" aria-label="Ejemplos de Ginga Playground">
-  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/attributeAssessment.ncl'}">attributeAssessment.ncl</button>
-</nav>
-
-<iframe
-  class="ginga-playground"
-  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/attributeAssessment.ncl'}"
-  loading="lazy"
-  allow="autoplay; fullscreen">
-</iframe>
-
-</div>
-
 El elemento [&lt;attributeAssessment&gt;](attributeassessment.md) se utiliza para definir una variable que se
 evaluado, en [&lt;assessmentStatement&gt;](assessmentstatement.md) elementos, frente a otra variable
 valores o un valor absoluto.
@@ -57,6 +40,25 @@ Se puede agregar un valor de compensación a un [&lt;attributeAssessment&gt;](at
 comparación en un elemento [&lt;assessmentStatement&gt;](assessmentstatement.md).  Por ejemplo, una compensación
 se puede agregar a una *evaluación de atributos* para especificar: "la pantalla
 posición vertical más 50 píxeles".
+
+### Ejemplos { data-search-exclude }
+
+Este ejemplo usa `<attributeAssessment>` para leer un atributo de nodo como parte de una condición de conector.
+
+<div class="ginga-playground-container">
+
+<nav class="ginga-playground-tabs" role="tablist" aria-label="Ejemplos de Ginga Playground">
+  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/attributeAssessment.ncl'}">attributeAssessment.ncl</button>
+</nav>
+
+<iframe
+  class="ginga-playground"
+  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/attributeAssessment.ncl'}"
+  loading="lazy"
+  allow="autoplay; fullscreen">
+</iframe>
+
+</div>
 
 ### Sintaxis { data-search-exclude }
 

@@ -4,7 +4,14 @@ title: "Elemento &lt;defaultComponent&gt;"
 
 # &lt;defaultComponent&gt;
 
-Explore o exemplo de `<defaultComponent>` abaixo:
+O elemento [&lt;defaultComponent&gt;](defaultcomponent.md) identifica o componente filho padrão
+do elemento [&lt;switch&gt;](switch.md) que deve ser selecionado se todas as regras vinculadas a
+componentes mapeados do elemento [&lt;switchPort&gt;](switchport.md), por meio do qual o
+O elemento [&lt;switch&gt;](switch.md) foi ativado, são avaliados como falsos.
+
+### Exemplos { data-search-exclude }
+
+Este exemplo define um `<defaultComponent>` de fallback selecionado quando nenhuma `<bindRule>` é satisfeita.
 
 <div class="ginga-playground-container">
 
@@ -20,11 +27,6 @@ Explore o exemplo de `<defaultComponent>` abaixo:
 </iframe>
 
 </div>
-
-O elemento [&lt;defaultComponent&gt;](defaultcomponent.md) identifica o componente filho padrão
-do elemento [&lt;switch&gt;](switch.md) que deve ser selecionado se todas as regras vinculadas a
-componentes mapeados do elemento [&lt;switchPort&gt;](switchport.md), por meio do qual o
-O elemento [&lt;switch&gt;](switch.md) foi ativado, são avaliados como falsos.
 
 ### Sintaxe { data-search-exclude }
 

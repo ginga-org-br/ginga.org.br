@@ -4,7 +4,22 @@ title: "Element &lt;compoundAction&gt;"
 
 # &lt;compoundAction&gt;
 
-Explore the `<compoundAction>` example below:
+The [&lt;compoundAction&gt;](compoundaction.md) element defines a logical expression among its
+child elements ([&lt;simpleAction&gt;](simpleaction.md), [&lt;compoundAction&gt;](compoundaction.md)) by means of an
+operator attribute that can receive the "par" or "seq" value.
+
+Parallel ("par") and sequential ("seq") compound actions specify that the
+execution of actions shall be performed in any order or in a specific order,
+respectively.  When the sequential operator is used, actions shall be fired
+in the specified order.  However, an action does not need to wait the
+previous one to be finished.
+
+A *delay* attribute may also be defined specifying that the compound
+action must be applied after the specified delay.
+
+### Examples { data-search-exclude }
+
+This example runs multiple actions in parallel using `<compoundAction>` when a condition fires.
 
 <div class="ginga-playground-container">
 
@@ -20,19 +35,6 @@ Explore the `<compoundAction>` example below:
 </iframe>
 
 </div>
-
-The [&lt;compoundAction&gt;](compoundaction.md) element defines a logical expression among its
-child elements ([&lt;simpleAction&gt;](simpleaction.md), [&lt;compoundAction&gt;](compoundaction.md)) by means of an
-operator attribute that can receive the "par" or "seq" value.
-
-Parallel ("par") and sequential ("seq") compound actions specify that the
-execution of actions shall be performed in any order or in a specific order,
-respectively.  When the sequential operator is used, actions shall be fired
-in the specified order.  However, an action does not need to wait the
-previous one to be finished.
-
-A *delay* attribute may also be defined specifying that the compound
-action must be applied after the specified delay.
 
 ### Syntax { data-search-exclude }
 

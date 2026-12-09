@@ -4,7 +4,23 @@ title: "Elemento &lt;context&gt;"
 
 # &lt;context&gt;
 
-Explore o exemplo de `<context>` abaixo:
+O elemento [&lt;context&gt;](context.md) permite estruturar uma aplicação NCL. O
+elemento pode conter elementos com conteúdo de mídia (elementos [&lt;media&gt;](media.md)),
+chamados objetos de mídia, outros elementos [&lt;context&gt;](context.md) aninhados, elementos
+agrupamento de alternativas de conteúdo ([&lt;switch&gt;](switch.md) elementos) e relacionamentos
+([&lt;link&gt;](link.md) elementos) entre todos os objetos representados pelo
+elementos mencionados.
+
+Deve-se ressaltar que o elemento [&lt;body&gt;](body.md) é considerado um elemento especial
+tipo de contexto, aquele que representa toda a aplicação.
+
+O elemento [&lt;context&gt;](context.md) pode referir-se a outro [&lt;context&gt;](context.md) ou a um
+elemento [&lt;body&gt;](body.md) importado. Neste caso, ele herda a especificação de
+o referido elemento.
+
+### Exemplos { data-search-exclude }
+
+Este exemplo encapsula um nó de mídia e sua porta de entrada dentro de uma composição `<context>`.
 
 <div class="ginga-playground-container">
 
@@ -20,20 +36,6 @@ Explore o exemplo de `<context>` abaixo:
 </iframe>
 
 </div>
-
-O elemento [&lt;context&gt;](context.md) permite estruturar uma aplicação NCL. O
-elemento pode conter elementos com conteúdo de mídia (elementos [&lt;media&gt;](media.md)),
-chamados objetos de mídia, outros elementos [&lt;context&gt;](context.md) aninhados, elementos
-agrupamento de alternativas de conteúdo ([&lt;switch&gt;](switch.md) elementos) e relacionamentos
-([&lt;link&gt;](link.md) elementos) entre todos os objetos representados pelo
-elementos mencionados.
-
-Deve-se ressaltar que o elemento [&lt;body&gt;](body.md) é considerado um elemento especial
-tipo de contexto, aquele que representa toda a aplicação.
-
-O elemento [&lt;context&gt;](context.md) pode referir-se a outro [&lt;context&gt;](context.md) ou a um
-elemento [&lt;body&gt;](body.md) importado. Neste caso, ele herda a especificação de
-o referido elemento.
 
 ### Sintaxe { data-search-exclude }
 

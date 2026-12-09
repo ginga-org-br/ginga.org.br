@@ -4,23 +4,6 @@ title: "Elemento &lt;importBase&gt;"
 
 # &lt;importBase&gt;
 
-Explore o exemplo de `<importBase>` abaixo:
-
-<div class="ginga-playground-container">
-
-<nav class="ginga-playground-tabs" role="tablist" aria-label="Exemplos do Ginga Playground">
-  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/importBase.ncl'}">importBase.ncl</button>
-</nav>
-
-<iframe
-  class="ginga-playground"
-  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/importBase.ncl'}"
-  loading="lazy"
-  allow="autoplay; fullscreen">
-</iframe>
-
-</div>
-
 O elemento [&lt;importBase&gt;](importbase.md) permite incorporar uma base de entidade
 (representado por [&lt;connectorBase&gt;](connectorbase.md), [&lt;regionBase&gt;](regionbase.md),
 [&lt;descriptorBase&gt;](descriptorbase.md), [&lt;ruleBase&gt;](rulebase.md) ou [&lt;transitionBase&gt;](transitionbase.md)
@@ -68,6 +51,25 @@ As seguintes restrições devem ser satisfeitas:
     especificado, os elementos filhos [&lt;region&gt;](region.md) do importado
     [&lt;regionBase&gt;](regionbase.md) serão considerados filhos diretos do anfitrião
     elemento do documento [&lt;regionBase&gt;](regionbase.md).
+
+### Exemplos { data-search-exclude }
+
+Este exemplo importa uma base de conectores externa no documento atual usando `<importBase>`.
+
+<div class="ginga-playground-container">
+
+<nav class="ginga-playground-tabs" role="tablist" aria-label="Exemplos do Ginga Playground">
+  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/importBase.ncl'}">importBase.ncl</button>
+</nav>
+
+<iframe
+  class="ginga-playground"
+  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/importBase.ncl'}"
+  loading="lazy"
+  allow="autoplay; fullscreen">
+</iframe>
+
+</div>
 
 ### Sintaxe { data-search-exclude }
 

@@ -4,7 +4,13 @@ title: "Elemento &lt;descriptor&gt;"
 
 # &lt;descriptor&gt;
 
-Explore o exemplo de `<descriptor>` abaixo:
+O elemento [&lt;descriptor&gt;](descriptor.md) define os valores iniciais para propriedades de
+[&lt;media&gt;](media.md) elementos.  Esses valores iniciais são definidos em atributos de
+o elemento ou em elementos filhos [&lt;descriptorParam&gt;](descriptorparam.md).
+
+### Exemplos { data-search-exclude }
+
+Este exemplo associa um elemento `<media>` a uma `<region>` de tela por meio de um `<descriptor>`.
 
 <div class="ginga-playground-container">
 
@@ -20,10 +26,6 @@ Explore o exemplo de `<descriptor>` abaixo:
 </iframe>
 
 </div>
-
-O elemento [&lt;descriptor&gt;](descriptor.md) define os valores iniciais para propriedades de
-[&lt;media&gt;](media.md) elementos.  Esses valores iniciais são definidos em atributos de
-o elemento ou em elementos filhos [&lt;descriptorParam&gt;](descriptorparam.md).
 
 ### Sintaxe { data-search-exclude }
 

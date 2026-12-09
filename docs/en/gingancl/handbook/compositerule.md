@@ -4,7 +4,13 @@ title: "Element &lt;compositeRule&gt;"
 
 # &lt;compositeRule&gt;
 
-Explore the `<compositeRule>` example below:
+The [&lt;compositeRule&gt;](compositerule.md) element defines a logical expression among its
+child elements ([&lt;rule&gt;](rule.md) and [&lt;compositeRule&gt;](compositerule.md)) by means of a Boolean
+operator attribute.
+
+### Examples { data-search-exclude }
+
+This example combines two test rules with an `and` operator inside a `<compositeRule>`.
 
 <div class="ginga-playground-container">
 
@@ -20,10 +26,6 @@ Explore the `<compositeRule>` example below:
 </iframe>
 
 </div>
-
-The [&lt;compositeRule&gt;](compositerule.md) element defines a logical expression among its
-child elements ([&lt;rule&gt;](rule.md) and [&lt;compositeRule&gt;](compositerule.md)) by means of a Boolean
-operator attribute.
 
 ### Syntax { data-search-exclude }
 

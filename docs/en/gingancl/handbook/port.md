@@ -4,7 +4,21 @@ title: "Element &lt;port&gt;"
 
 # &lt;port&gt;
 
-Explore the `<port>` example below:
+Composite nodes of NCL, represented by [&lt;body&gt;](body.md), [&lt;context&gt;](context.md), and
+[&lt;switch&gt;](switch.md) elements, encapsulates their child components.  Interfaces of
+child components are not visible to relationships defined outside of the
+composite node, unless these interfaces are externalized, using the
+[&lt;port&gt;](port.md) or [&lt;switchPort&gt;](switchport.md) elements.
+
+The [&lt;port&gt;](port.md) element specifies a composite node port with its respective
+mapping to an interface (*interface* attribute) of one of its
+components (specified by the *component* attribute).  As usual, if the
+*interface* attribute is not specified, the //whole content
+anchor// is assumed.
+
+### Examples { data-search-exclude }
+
+This example exposes two entry points in the document body using `<port>` elements.
 
 <div class="ginga-playground-container">
 
@@ -20,18 +34,6 @@ Explore the `<port>` example below:
 </iframe>
 
 </div>
-
-Composite nodes of NCL, represented by [&lt;body&gt;](body.md), [&lt;context&gt;](context.md), and
-[&lt;switch&gt;](switch.md) elements, encapsulates their child components.  Interfaces of
-child components are not visible to relationships defined outside of the
-composite node, unless these interfaces are externalized, using the
-[&lt;port&gt;](port.md) or [&lt;switchPort&gt;](switchport.md) elements.
-
-The [&lt;port&gt;](port.md) element specifies a composite node port with its respective
-mapping to an interface (*interface* attribute) of one of its
-components (specified by the *component* attribute).  As usual, if the
-*interface* attribute is not specified, the //whole content
-anchor// is assumed.
 
 ### Syntax { data-search-exclude }
 

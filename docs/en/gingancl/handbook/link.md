@@ -4,7 +4,20 @@ title: "Element &lt;link&gt;"
 
 # &lt;link&gt;
 
-Explore the `<link>` example below:
+The [&lt;link&gt;](link.md) element defines a relationship among media and composite
+objects.
+
+A [&lt;link&gt;](link.md) element may have an *id* attribute, which uniquely
+identifies the element within a document, and must have an
+*xconnector* attribute, which refers to a connector URI.
+
+The referred [&lt;causalConnector&gt;](causalconnector.md) element defines the relation without
+specifying who plays the relation roles.  Who plays is defined using
+[&lt;bind&gt;](bind.md) elements, children of the [&lt;link&gt;](link.md) element.
+
+### Examples { data-search-exclude }
+
+This example connects two media objects through a `<link>` referencing a causal connector.
 
 <div class="ginga-playground-container">
 
@@ -20,17 +33,6 @@ Explore the `<link>` example below:
 </iframe>
 
 </div>
-
-The [&lt;link&gt;](link.md) element defines a relationship among media and composite
-objects.
-
-A [&lt;link&gt;](link.md) element may have an *id* attribute, which uniquely
-identifies the element within a document, and must have an
-*xconnector* attribute, which refers to a connector URI.
-
-The referred [&lt;causalConnector&gt;](causalconnector.md) element defines the relation without
-specifying who plays the relation roles.  Who plays is defined using
-[&lt;bind&gt;](bind.md) elements, children of the [&lt;link&gt;](link.md) element.
 
 ### Syntax { data-search-exclude }
 

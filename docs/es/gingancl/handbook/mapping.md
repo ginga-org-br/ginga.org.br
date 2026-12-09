@@ -4,7 +4,13 @@ title: "Elemento &lt;mapping&gt;"
 
 # &lt;mapping&gt;
 
-Explore el ejemplo de `<mapping>` a continuación:
+Un elemento de mapeo define una ruta desde [&lt;switchPort&gt;](switchport.md) a una interfaz
+(atributo de interfaz) de uno de los componentes del conmutador (especificado por su
+atributo del componente).
+
+### Ejemplos { data-search-exclude }
+
+Este ejemplo asigna la interfaz de un `<switchPort>` a un componente alternativo interno mediante `<mapping>`.
 
 <div class="ginga-playground-container">
 
@@ -20,10 +26,6 @@ Explore el ejemplo de `<mapping>` a continuación:
 </iframe>
 
 </div>
-
-Un elemento de mapeo define una ruta desde [&lt;switchPort&gt;](switchport.md) a una interfaz
-(atributo de interfaz) de uno de los componentes del conmutador (especificado por su
-atributo del componente).
 
 ### Sintaxis { data-search-exclude }
 

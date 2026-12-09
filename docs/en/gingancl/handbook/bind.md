@@ -4,7 +4,20 @@ title: "Element &lt;bind&gt;"
 
 # &lt;bind&gt;
 
-Explore the `<bind>` example below:
+The [&lt;bind&gt;](bind.md) element allows associating an interface of an object with a
+connector role.
+
+If the referred connector role comes from a [&lt;simpleAction&gt;](simpleaction.md) element
+whose *eventType* is equal to "attribution", and whose
+*actionType* is equal to "start", and if the specified value is
+`"$anyName"`, the assigned value is retrieved from the property associated
+with the role "anyName" and defined by a [&lt;bind&gt;](bind.md) child element in the
+same [&lt;link&gt;](link.md) element.  If this value cannot be retrieved, no attribution
+is made.
+
+### Examples { data-search-exclude }
+
+This example uses `<bind>` to associate media components with the `onBegin` and `start` roles of a causal connector.
 
 <div class="ginga-playground-container">
 
@@ -20,17 +33,6 @@ Explore the `<bind>` example below:
 </iframe>
 
 </div>
-
-The [&lt;bind&gt;](bind.md) element allows associating an interface of an object with a
-connector role.
-
-If the referred connector role comes from a [&lt;simpleAction&gt;](simpleaction.md) element
-whose *eventType* is equal to "attribution", and whose
-*actionType* is equal to "start", and if the specified value is
-`"$anyName"`, the assigned value is retrieved from the property associated
-with the role "anyName" and defined by a [&lt;bind&gt;](bind.md) child element in the
-same [&lt;link&gt;](link.md) element.  If this value cannot be retrieved, no attribution
-is made.
 
 ### Syntax { data-search-exclude }
 

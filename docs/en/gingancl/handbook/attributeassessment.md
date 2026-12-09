@@ -4,23 +4,6 @@ title: "Element &lt;attributeAssessment&gt;"
 
 # &lt;attributeAssessment&gt;
 
-Explore the `<attributeAssessment>` example below:
-
-<div class="ginga-playground-container">
-
-<nav class="ginga-playground-tabs" role="tablist" aria-label="Ginga Playground examples">
-  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/attributeAssessment.ncl'}">attributeAssessment.ncl</button>
-</nav>
-
-<iframe
-  class="ginga-playground"
-  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/attributeAssessment.ncl'}"
-  loading="lazy"
-  allow="autoplay; fullscreen">
-</iframe>
-
-</div>
-
 The [&lt;attributeAssessment&gt;](attributeassessment.md) element is used to define a variable to be
 evaluated, in [&lt;assessmentStatement&gt;](assessmentstatement.md) elements, against other variable
 values or an absolute value.
@@ -57,6 +40,25 @@ An offset value may be added to an [&lt;attributeAssessment&gt;](attributeassess
 comparison in an [&lt;assessmentStatement&gt;](assessmentstatement.md) element.  For example, an offset
 may be added to an *attributeassessment* to specify: "the screen
 vertical position plus 50 pixels".
+
+### Examples { data-search-exclude }
+
+This example uses `<attributeAssessment>` to read a node attribute as part of a connector condition.
+
+<div class="ginga-playground-container">
+
+<nav class="ginga-playground-tabs" role="tablist" aria-label="Ginga Playground examples">
+  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/attributeAssessment.ncl'}">attributeAssessment.ncl</button>
+</nav>
+
+<iframe
+  class="ginga-playground"
+  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/attributeAssessment.ncl'}"
+  loading="lazy"
+  allow="autoplay; fullscreen">
+</iframe>
+
+</div>
 
 ### Syntax { data-search-exclude }
 

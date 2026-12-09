@@ -4,23 +4,6 @@ title: "Elemento &lt;switch&gt;"
 
 # &lt;switch&gt;
 
-Explore el ejemplo de `<switch>` a continuación:
-
-<div class="ginga-playground-container">
-
-<nav class="ginga-playground-tabs" role="tablist" aria-label="Ejemplos de Ginga Playground">
-  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/switch.ncl'}">switch.ncl</button>
-</nav>
-
-<iframe
-  class="ginga-playground"
-  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/switch.ncl'}"
-  loading="lazy"
-  allow="autoplay; fullscreen">
-</iframe>
-
-</div>
-
 El elemento [&lt;switch&gt;](switch.md) permite definir objetos alternativos
 (representado por [&lt;media&gt;](media.md), [&lt;context&gt;](context.md) u otro [&lt;switch&gt;](switch.md)
 elementos) a presentar.  La elección se realiza durante el tiempo de presentación.
@@ -52,6 +35,25 @@ hasta el final de la presentación del interruptor actual.
 
 El elemento [&lt;switch&gt;](switch.md) puede hacer referencia a otro elemento [&lt;switch&gt;](switch.md).  en
 en este caso tiene la misma especificación del elemento referido.
+
+### Ejemplos { data-search-exclude }
+
+Este ejemplo elige entre nodos de medios alternativos en tiempo de ejecución mediante `<switch>` y una regla de idioma.
+
+<div class="ginga-playground-container">
+
+<nav class="ginga-playground-tabs" role="tablist" aria-label="Ejemplos de Ginga Playground">
+  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/switch.ncl'}">switch.ncl</button>
+</nav>
+
+<iframe
+  class="ginga-playground"
+  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/switch.ncl'}"
+  loading="lazy"
+  allow="autoplay; fullscreen">
+</iframe>
+
+</div>
 
 ### Sintaxis { data-search-exclude }
 

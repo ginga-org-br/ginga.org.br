@@ -4,23 +4,6 @@ title: "Elemento &lt;importNCL&gt;"
 
 # &lt;importNCL&gt;
 
-Explore o exemplo de `<importNCL>` abaixo:
-
-<div class="ginga-playground-container">
-
-<nav class="ginga-playground-tabs" role="tablist" aria-label="Exemplos do Ginga Playground">
-  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/importNCL.ncl'}">importNCL.ncl</button>
-</nav>
-
-<iframe
-  class="ginga-playground"
-  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/importNCL.ncl'}"
-  loading="lazy"
-  allow="autoplay; fullscreen">
-</iframe>
-
-</div>
-
 O elemento [&lt;importNCL&gt;](importncl.md) permite incorporar outro documento NCL
 especificação.  Como consequência, todas as bases definidas dentro do NCL importado
 documento, bem como o elemento [&lt;body&gt;](body.md) do documento, são importados, todos em
@@ -44,6 +27,25 @@ elementos definidos nas bases de documentos importados indiretamente ([&lt;regio
 A operação de importação é transitiva, ou seja, se a baseA importa a baseB que
 importa baseC, então baseA importa baseC.  No entanto, o alias definido para
 baseC dentro de baseBis não é considerada pela baseA.
+
+### Exemplos { data-search-exclude }
+
+Este exemplo importa outro documento NCL com um alias usando `<importNCL>`.
+
+<div class="ginga-playground-container">
+
+<nav class="ginga-playground-tabs" role="tablist" aria-label="Exemplos do Ginga Playground">
+  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/importNCL.ncl'}">importNCL.ncl</button>
+</nav>
+
+<iframe
+  class="ginga-playground"
+  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/importNCL.ncl'}"
+  loading="lazy"
+  allow="autoplay; fullscreen">
+</iframe>
+
+</div>
 
 ### Sintaxe { data-search-exclude }
 

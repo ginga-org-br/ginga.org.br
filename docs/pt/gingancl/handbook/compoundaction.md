@@ -4,7 +4,22 @@ title: "Elemento &lt;compoundAction&gt;"
 
 # &lt;compoundAction&gt;
 
-Explore o exemplo de `<compoundAction>` abaixo:
+O elemento [&lt;compoundAction&gt;](compoundaction.md) define uma expressão lógica entre seus
+elementos filhos ([&lt;simpleAction&gt;](simpleaction.md), [&lt;compoundAction&gt;](compoundaction.md)) por meio de um
+atributo do operador que pode receber o valor "par" ou "seq".
+
+Ações compostas paralelas ("par") e sequenciais ("seq") especificam que o
+a execução das ações será realizada em qualquer ordem ou em uma ordem específica,
+respectivamente.  Quando o operador sequencial é utilizado, as ações devem ser disparadas
+na ordem especificada.  Entretanto, uma ação não precisa esperar o
+anterior para ser concluído.
+
+Um atributo *delay* também pode ser definido especificando que o composto
+a ação deve ser aplicada após o atraso especificado.
+
+### Exemplos { data-search-exclude }
+
+Este exemplo executa múltiplas ações em paralelo usando `<compoundAction>` quando uma condição é satisfeita.
 
 <div class="ginga-playground-container">
 
@@ -20,19 +35,6 @@ Explore o exemplo de `<compoundAction>` abaixo:
 </iframe>
 
 </div>
-
-O elemento [&lt;compoundAction&gt;](compoundaction.md) define uma expressão lógica entre seus
-elementos filhos ([&lt;simpleAction&gt;](simpleaction.md), [&lt;compoundAction&gt;](compoundaction.md)) por meio de um
-atributo do operador que pode receber o valor "par" ou "seq".
-
-Ações compostas paralelas ("par") e sequenciais ("seq") especificam que o
-a execução das ações será realizada em qualquer ordem ou em uma ordem específica,
-respectivamente.  Quando o operador sequencial é utilizado, as ações devem ser disparadas
-na ordem especificada.  Entretanto, uma ação não precisa esperar o
-anterior para ser concluído.
-
-Um atributo *delay* também pode ser definido especificando que o composto
-a ação deve ser aplicada após o atraso especificado.
 
 ### Sintaxe { data-search-exclude }
 

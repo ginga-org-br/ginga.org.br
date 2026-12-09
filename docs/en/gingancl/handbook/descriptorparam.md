@@ -4,7 +4,14 @@ title: "Element &lt;descriptorParam&gt;"
 
 # &lt;descriptorParam&gt;
 
-Explore the `<descriptorParam>` example below:
+The [&lt;descriptorParam&gt;](descriptorparam.md) elements define initial values for properties of
+a [&lt;media&gt;](media.md) element.The property is identified in the *name*
+attribute of the [&lt;descriptorParam&gt;](descriptorparam.md) element and the value is defined in
+the *value* attribute.
+
+### Examples { data-search-exclude }
+
+This example sets presentation parameters on a descriptor using `<descriptorParam>`.
 
 <div class="ginga-playground-container">
 
@@ -20,11 +27,6 @@ Explore the `<descriptorParam>` example below:
 </iframe>
 
 </div>
-
-The [&lt;descriptorParam&gt;](descriptorparam.md) elements define initial values for properties of
-a [&lt;media&gt;](media.md) element.The property is identified in the *name*
-attribute of the [&lt;descriptorParam&gt;](descriptorparam.md) element and the value is defined in
-the *value* attribute.
 
 ### Syntax { data-search-exclude }
 

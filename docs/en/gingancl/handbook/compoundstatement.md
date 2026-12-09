@@ -4,7 +4,17 @@ title: "Element &lt;compoundStatement&gt;"
 
 # &lt;compoundStatement&gt;
 
-Explore the `<compoundStatement>` example below:
+The [&lt;compoundStatement&gt;](compoundstatement.md) element defines a logical expression among its
+child elements ([&lt;assessmentStatement&gt;](assessmentstatement.md) and [&lt;compoundStatement&gt;](compoundstatement.md)) by
+means of a Boolean *operator* attribute.
+
+The *isNegated* attribute may be defined to specify that a
+[&lt;compoundStatement&gt;](compoundstatement.md) child element must be negated before the Boolean
+operation is evaluated.
+
+### Examples { data-search-exclude }
+
+This example combines multiple assessment statements inside a `<compoundStatement>`.
 
 <div class="ginga-playground-container">
 
@@ -20,14 +30,6 @@ Explore the `<compoundStatement>` example below:
 </iframe>
 
 </div>
-
-The [&lt;compoundStatement&gt;](compoundstatement.md) element defines a logical expression among its
-child elements ([&lt;assessmentStatement&gt;](assessmentstatement.md) and [&lt;compoundStatement&gt;](compoundstatement.md)) by
-means of a Boolean *operator* attribute.
-
-The *isNegated* attribute may be defined to specify that a
-[&lt;compoundStatement&gt;](compoundstatement.md) child element must be negated before the Boolean
-operation is evaluated.
 
 ### Syntax { data-search-exclude }
 

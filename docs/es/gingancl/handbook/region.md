@@ -4,23 +4,6 @@ title: "Elemento &lt;region&gt;"
 
 # &lt;region&gt;
 
-Explore el ejemplo de `<region>` a continuación:
-
-<div class="ginga-playground-container">
-
-<nav class="ginga-playground-tabs" role="tablist" aria-label="Ejemplos de Ginga Playground">
-  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/region.ncl'}">region.ncl</button>
-</nav>
-
-<iframe
-  class="ginga-playground"
-  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/region.ncl'}"
-  loading="lazy"
-  allow="autoplay; fullscreen">
-</iframe>
-
-</div>
-
 El elemento [&lt;region&gt;](region.md) define los valores iniciales de las propiedades *left*, *right*, *top*, *bottom*, *height*, *width* y *zIndex* de un elemento [&lt;media&gt;](media.md) que hace referencia a él indirectamente mediante un elemento [&lt;descriptor&gt;](descriptor.md).
 
 La posición de una región, especificada por sus atributos *top*, *bottom*, *left* y *right*, es siempre relativa a la geometría padre, definida por el elemento [&lt;region&gt;](region.md) padre o por el área total del dispositivo en el caso de las regiones del primer nivel de anidamiento.
@@ -74,6 +57,25 @@ Los atributos *top* y *left* son los atributos principales de posicionamiento de
 Las regiones hijas no pueden ubicarse fuera del área establecida por sus regiones padre.
 
 El atributo *zIndex* especifica la precedencia de superposición de la región, donde las regiones con valores mayores de *zIndex* se apilan sobre las regiones con valores menores de *zIndex*.
+
+### Ejemplos { data-search-exclude }
+
+Este ejemplo anida una `<region>` hija dentro de una `<region>` padre usando coordenadas porcentuales relativas.
+
+<div class="ginga-playground-container">
+
+<nav class="ginga-playground-tabs" role="tablist" aria-label="Ejemplos de Ginga Playground">
+  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/region.ncl'}">region.ncl</button>
+</nav>
+
+<iframe
+  class="ginga-playground"
+  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/region.ncl'}"
+  loading="lazy"
+  allow="autoplay; fullscreen">
+</iframe>
+
+</div>
 
 ### Sintaxis { data-search-exclude }
 

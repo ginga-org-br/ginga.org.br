@@ -4,23 +4,6 @@ title: "Elemento &lt;area&gt;"
 
 # &lt;area&gt;
 
-Explore o exemplo de `<area>` abaixo:
-
-<div class="ginga-playground-container">
-
-<nav class="ginga-playground-tabs" role="tablist" aria-label="Exemplos do Ginga Playground">
-  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/area.ncl'}">area.ncl</button>
-</nav>
-
-<iframe
-  class="ginga-playground"
-  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/area.ncl'}"
-  loading="lazy"
-  allow="autoplay; fullscreen">
-</iframe>
-
-</div>
-
 O elemento [&lt;area&gt;](area.md) permite definir uma âncora de conteúdo (um subconjunto de
 unidades de informação do conteúdo de um elemento [&lt;media&gt;](media.md)) que podem ser usadas em
 relacionamentos com outros objetos em uma aplicação NCL.
@@ -55,6 +38,25 @@ Exceto para objetos de mídia com conteúdo de código imperativo (por exemplo, 
 cujo tipo MIME é "application/x-ncl-NCLua"), toda vez que um componente NCL
 é referido sem especificar uma de suas âncoras, toda a âncora de conteúdo
 é assumido.
+
+### Exemplos { data-search-exclude }
+
+Este exemplo define uma âncora temporal `<area>` dentro de um objeto `<media>` de vídeo.
+
+<div class="ginga-playground-container">
+
+<nav class="ginga-playground-tabs" role="tablist" aria-label="Exemplos do Ginga Playground">
+  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/area.ncl'}">area.ncl</button>
+</nav>
+
+<iframe
+  class="ginga-playground"
+  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/area.ncl'}"
+  loading="lazy"
+  allow="autoplay; fullscreen">
+</iframe>
+
+</div>
 
 ### Sintaxe { data-search-exclude }
 

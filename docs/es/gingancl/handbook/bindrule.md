@@ -4,7 +4,13 @@ title: "Elemento &lt;bindRule&gt;"
 
 # &lt;bindRule&gt;
 
-Explore el ejemplo de `<bindRule>` a continuación:
+El elemento [&lt;bindRule&gt;](bindrule.md) asocia una regla con un componente de un
+elemento [&lt;switch&gt;](switch.md) o [&lt;descriptorSwitch&gt;](descriptorswitch.md), a través de su regla y
+atributos constituyentes, respectivamente.
+
+### Ejemplos { data-search-exclude }
+
+Este ejemplo asocia una regla de prueba con una alternativa de `<switch>` mediante `<bindRule>`.
 
 <div class="ginga-playground-container">
 
@@ -20,10 +26,6 @@ Explore el ejemplo de `<bindRule>` a continuación:
 </iframe>
 
 </div>
-
-El elemento [&lt;bindRule&gt;](bindrule.md) asocia una regla con un componente de un
-elemento [&lt;switch&gt;](switch.md) o [&lt;descriptorSwitch&gt;](descriptorswitch.md), a través de su regla y
-atributos constituyentes, respectivamente.
 
 ### Sintaxis { data-search-exclude }
 

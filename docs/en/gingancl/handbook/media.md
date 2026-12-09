@@ -4,7 +4,15 @@ title: "Element &lt;media&gt;"
 
 # &lt;media&gt;
 
-Explore the `<media>` examples below:
+The [&lt;media&gt;](media.md) element defines a media object containing: perceptual media
+content; imperative code content; declarative code content; UTC content; or
+global variables for the application. The object type is defined by the
+*type* attribute or is inferred by the file extension used in the
+*src* attribute.
+
+### Examples { data-search-exclude }
+
+These examples demonstrate `<media>` with five content types: image (`media_image.ncl`), video (`media_video.ncl`), NCLua script (`media_nclua.ncl`), embedded NCL (`media_ncl.ncl`), and HTML (`media_html.ncl`).
 
 <div class="ginga-playground-container">
 
@@ -25,11 +33,7 @@ Explore the `<media>` examples below:
 
 </div>
 
-The [&lt;media&gt;](media.md) element defines a media object containing: perceptual media
-content; imperative code content; declarative code content; UTC content; or
-global variables for the application. The object type is defined by the
-*type* attribute or is inferred by the file extension used in the
-*src* attribute.
+### Special media types { data-search-exclude }
 
 Four special types are defined:
 
@@ -62,7 +66,7 @@ Four special types are defined:
     [&lt;media&gt;](media.md) element with no source specified can be used to define a
     clock relative to the [&lt;media&gt;](media.md) element start time.
 
-#### Reuse of media objects { data-search-exclude }
+### Reuse of media objects { data-search-exclude }
 
 Excepting [&lt;media&gt;](media.md) elements of "application/x-ncl-NCL" and
 "application/x-ncl-NCLua" types, a [&lt;media&gt;](media.md) element may refer to another

@@ -4,23 +4,6 @@ title: "Element &lt;simpleAction&gt;"
 
 # &lt;simpleAction&gt;
 
-Explore the `<simpleAction>` example below:
-
-<div class="ginga-playground-container">
-
-<nav class="ginga-playground-tabs" role="tablist" aria-label="Ginga Playground examples">
-  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/simpleAction.ncl'}">simpleAction.ncl</button>
-</nav>
-
-<iframe
-  class="ginga-playground"
-  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/simpleAction.ncl'}"
-  loading="lazy"
-  allow="autoplay; fullscreen">
-</iframe>
-
-</div>
-
 The [&lt;simpleAction&gt;](simpleaction.md) element defines a simple action triggered by the
 evaluation of a causal relationship condition.
 
@@ -86,6 +69,25 @@ duration, specified by the *duration* attribute. The change from the
 old value to the new one may be linear by default (*by* is
 "indefinite"), or carried out step by step, with the pace specified by the
 *by* attribute.
+
+### Examples { data-search-exclude }
+
+This example triggers a `start` `<simpleAction>` inside a causal connector.
+
+<div class="ginga-playground-container">
+
+<nav class="ginga-playground-tabs" role="tablist" aria-label="Ginga Playground examples">
+  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/simpleAction.ncl'}">simpleAction.ncl</button>
+</nav>
+
+<iframe
+  class="ginga-playground"
+  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/simpleAction.ncl'}"
+  loading="lazy"
+  allow="autoplay; fullscreen">
+</iframe>
+
+</div>
 
 ### Syntax { data-search-exclude }
 

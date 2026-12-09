@@ -4,7 +4,13 @@ title: "Element &lt;defaultDescriptor&gt;"
 
 # &lt;defaultDescriptor&gt;
 
-Explore the `<defaultDescriptor>` example below:
+The [&lt;defaultDescriptor&gt;](defaultdescriptor.md) element identifies the default child
+[&lt;descriptor&gt;](descriptor.md) element of the [&lt;descriptorSwitch&gt;](descriptorswitch.md) element that must
+be selected if all rules are evaluated as false.
+
+### Examples { data-search-exclude }
+
+This example defines a `<defaultDescriptor>` fallback inside a `<descriptorSwitch>`.
 
 <div class="ginga-playground-container">
 
@@ -20,10 +26,6 @@ Explore the `<defaultDescriptor>` example below:
 </iframe>
 
 </div>
-
-The [&lt;defaultDescriptor&gt;](defaultdescriptor.md) element identifies the default child
-[&lt;descriptor&gt;](descriptor.md) element of the [&lt;descriptorSwitch&gt;](descriptorswitch.md) element that must
-be selected if all rules are evaluated as false.
 
 ### Syntax { data-search-exclude }
 

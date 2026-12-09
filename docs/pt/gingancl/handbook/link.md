@@ -4,7 +4,20 @@ title: "Elemento &lt;link&gt;"
 
 # &lt;link&gt;
 
-Explore o exemplo de `<link>` abaixo:
+O elemento [&lt;link&gt;](link.md) define um relacionamento entre mídia e composição
+objetos.
+
+Um elemento [&lt;link&gt;](link.md) pode ter um atributo *id*, que exclusivamente
+identifica o elemento dentro de um documento e deve ter um
+Atributo *xconnector*, que se refere a um URI do conector.
+
+O referido elemento [&lt;causalConnector&gt;](causalconnector.md) define a relação sem
+especificando quem desempenha os papéis de relacionamento.  Quem joga é definido usando
+Elementos [&lt;bind&gt;](bind.md), filhos do elemento [&lt;link&gt;](link.md).
+
+### Exemplos { data-search-exclude }
+
+Este exemplo conecta dois objetos de mídia por meio de um `<link>` referenciando um conector causal.
 
 <div class="ginga-playground-container">
 
@@ -20,17 +33,6 @@ Explore o exemplo de `<link>` abaixo:
 </iframe>
 
 </div>
-
-O elemento [&lt;link&gt;](link.md) define um relacionamento entre mídia e composição
-objetos.
-
-Um elemento [&lt;link&gt;](link.md) pode ter um atributo *id*, que exclusivamente
-identifica o elemento dentro de um documento e deve ter um
-Atributo *xconnector*, que se refere a um URI do conector.
-
-O referido elemento [&lt;causalConnector&gt;](causalconnector.md) define a relação sem
-especificando quem desempenha os papéis de relacionamento.  Quem joga é definido usando
-Elementos [&lt;bind&gt;](bind.md), filhos do elemento [&lt;link&gt;](link.md).
 
 ### Sintaxe { data-search-exclude }
 

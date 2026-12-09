@@ -4,7 +4,11 @@ title: "Elemento &lt;transition&gt;"
 
 # &lt;transition&gt;
 
-Explore o exemplo de `<transition>` abaixo:
+O elemento [&lt;transition&gt;](transition.md) permite definir um modelo de transição.
+
+### Exemplos { data-search-exclude }
+
+Este exemplo aplica um efeito `<transition>` do tipo `barWipe` a uma apresentação de mídia.
 
 <div class="ginga-playground-container">
 
@@ -20,8 +24,6 @@ Explore o exemplo de `<transition>` abaixo:
 </iframe>
 
 </div>
-
-O elemento [&lt;transition&gt;](transition.md) permite definir um modelo de transição.
 
 ### Sintaxe { data-search-exclude }
 

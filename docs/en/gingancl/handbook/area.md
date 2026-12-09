@@ -4,23 +4,6 @@ title: "Element &lt;area&gt;"
 
 # &lt;area&gt;
 
-Explore the `<area>` example below:
-
-<div class="ginga-playground-container">
-
-<nav class="ginga-playground-tabs" role="tablist" aria-label="Ginga Playground examples">
-  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/area.ncl'}">area.ncl</button>
-</nav>
-
-<iframe
-  class="ginga-playground"
-  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/area.ncl'}"
-  loading="lazy"
-  allow="autoplay; fullscreen">
-</iframe>
-
-</div>
-
 The [&lt;area&gt;](area.md) element allows for defining a content anchor (a subset of
 information units of a [&lt;media&gt;](media.md) element's content) that may be used in
 relationships with other objects in an NCL application.
@@ -55,6 +38,25 @@ Except for media objects with imperative code content (for example, those
 whose MIME type is "application/x-ncl-NCLua"), every time an NCL component
 is referred without specifying one of its anchors, the whole content anchor
 is assumed.
+
+### Examples { data-search-exclude }
+
+This example defines a temporal `<area>` anchor inside a video `<media>` object.
+
+<div class="ginga-playground-container">
+
+<nav class="ginga-playground-tabs" role="tablist" aria-label="Ginga Playground examples">
+  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/area.ncl'}">area.ncl</button>
+</nav>
+
+<iframe
+  class="ginga-playground"
+  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/area.ncl'}"
+  loading="lazy"
+  allow="autoplay; fullscreen">
+</iframe>
+
+</div>
 
 ### Syntax { data-search-exclude }
 

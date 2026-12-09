@@ -4,7 +4,17 @@ title: "Elemento &lt;switchPort&gt;"
 
 # &lt;switchPort&gt;
 
-Explore el ejemplo de `<switchPort>` a continuación:
+El elemento [&lt;switchPort&gt;](switchport.md) define una asignación a un subconjunto del
+[&lt;switch&gt;](switch.md) componentes del elemento.  Todas las referencias a un interruptor interno.
+El componente debe realizarse a través de un elemento [&lt;switchPort&gt;](switchport.md) o, por defecto,
+al elemento [&lt;switch&gt;](switch.md) sin especificar ningún [&lt;switchPort&gt;](switchport.md). en
+En este último caso, se considera como si se hiciera referencia a un incumplimiento.
+[&lt;switchPort&gt;](switchport.md) que contiene elementos de mapeo para cada objeto secundario del
+cambiar y hacer referencia a todos sus anclajes de contenido.
+
+### Ejemplos { data-search-exclude }
+
+Este ejemplo expone una interfaz externa en un `<switch>` mediante `<switchPort>` y `<mapping>`.
 
 <div class="ginga-playground-container">
 
@@ -20,14 +30,6 @@ Explore el ejemplo de `<switchPort>` a continuación:
 </iframe>
 
 </div>
-
-El elemento [&lt;switchPort&gt;](switchport.md) define una asignación a un subconjunto del
-[&lt;switch&gt;](switch.md) componentes del elemento.  Todas las referencias a un interruptor interno.
-El componente debe realizarse a través de un elemento [&lt;switchPort&gt;](switchport.md) o, por defecto,
-al elemento [&lt;switch&gt;](switch.md) sin especificar ningún [&lt;switchPort&gt;](switchport.md). en
-En este último caso, se considera como si se hiciera referencia a un incumplimiento.
-[&lt;switchPort&gt;](switchport.md) que contiene elementos de mapeo para cada objeto secundario del
-cambiar y hacer referencia a todos sus anclajes de contenido.
 
 ### Sintaxis { data-search-exclude }
 

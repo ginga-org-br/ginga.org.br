@@ -4,23 +4,6 @@ title: "Elemento &lt;simpleCondition&gt;"
 
 # &lt;simpleCondition&gt;
 
-Explore el ejemplo de `<simpleCondition>` a continuación:
-
-<div class="ginga-playground-container">
-
-<nav class="ginga-playground-tabs" role="tablist" aria-label="Ejemplos de Ginga Playground">
-  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/simpleCondition.ncl'}">simpleCondition.ncl</button>
-</nav>
-
-<iframe
-  class="ginga-playground"
-  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/simpleCondition.ncl'}"
-  loading="lazy"
-  allow="autoplay; fullscreen">
-</iframe>
-
-</div>
-
 El elemento [&lt;simpleCondition&gt;](simplecondition.md) define una condición simple para activar
 acciones en una relación causal.
 
@@ -76,6 +59,25 @@ La acción se activará después de que ocurran todas las condiciones simples.
 También se puede definir un atributo de retraso para [&lt;simpleCondition&gt;](simplecondition.md),
 especificando que la condición es verdadera después de un retraso de tiempo desde el momento en que
 se produce la transición.
+
+### Ejemplos { data-search-exclude }
+
+Este ejemplo escucha un evento `onBegin` con `<simpleCondition>` para disparar una acción conectada.
+
+<div class="ginga-playground-container">
+
+<nav class="ginga-playground-tabs" role="tablist" aria-label="Ejemplos de Ginga Playground">
+  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/simpleCondition.ncl'}">simpleCondition.ncl</button>
+</nav>
+
+<iframe
+  class="ginga-playground"
+  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/simpleCondition.ncl'}"
+  loading="lazy"
+  allow="autoplay; fullscreen">
+</iframe>
+
+</div>
 
 ### Sintaxis { data-search-exclude }
 

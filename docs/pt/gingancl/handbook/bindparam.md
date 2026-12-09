@@ -4,7 +4,18 @@ title: "Elemento &lt;bindParam&gt;"
 
 # &lt;bindParam&gt;
 
-Explore o exemplo de `<bindParam>` abaixo:
+O elemento [&lt;bindParam&gt;](bindparam.md) é usado para atribuir um valor a um parâmetro
+definido pelo elemento [&lt;connectorParam&gt;](connectorparam.md) do [&lt;causalConnector&gt;](causalconnector.md)
+elemento referido pelo elemento pai [&lt;link&gt;](link.md).  O escopo do
+o valor atribuído é limitado ao elemento pai [&lt;bind&gt;](bind.md).
+
+Em um elemento [&lt;bindParam&gt;](bindparam.md) o atributo *name* refere-se ao nome
+de um parâmetro de conector, enquanto o atributo *value* define um valor
+a ser atribuído ao respectivo parâmetro.
+
+### Exemplos { data-search-exclude }
+
+Este exemplo passa um parâmetro de atraso para um `<bind>` específico usando `<bindParam>`.
 
 <div class="ginga-playground-container">
 
@@ -20,15 +31,6 @@ Explore o exemplo de `<bindParam>` abaixo:
 </iframe>
 
 </div>
-
-O elemento [&lt;bindParam&gt;](bindparam.md) é usado para atribuir um valor a um parâmetro
-definido pelo elemento [&lt;connectorParam&gt;](connectorparam.md) do [&lt;causalConnector&gt;](causalconnector.md)
-elemento referido pelo elemento pai [&lt;link&gt;](link.md).  O escopo do
-o valor atribuído é limitado ao elemento pai [&lt;bind&gt;](bind.md).
-
-Em um elemento [&lt;bindParam&gt;](bindparam.md) o atributo *name* refere-se ao nome
-de um parâmetro de conector, enquanto o atributo *value* define um valor
-a ser atribuído ao respectivo parâmetro.
 
 ### Sintaxe { data-search-exclude }
 

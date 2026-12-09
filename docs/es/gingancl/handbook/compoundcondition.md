@@ -4,7 +4,22 @@ title: "Elemento &lt;compoundCondition&gt;"
 
 # &lt;compoundCondition&gt;
 
-Explore el ejemplo de `<compoundCondition>` a continuación:
+El elemento [&lt;compoundCondition&gt;](compoundcondition.md) define una expresión lógica entre sus
+elementos secundarios mediante su atributo booleano *operador*.
+
+También se puede definir un atributo *delay* especificando que el compuesto
+la condición es verdadera después de un retraso de tiempo desde la expresión que relaciona a su hijo
+elementos es cierto.
+
+Cuando una condición compuesta "y" relaciona más de una condición desencadenante
+(es decir, una condición que se cumple en un tiempo infinitesimal
+instante –--como por ejemplo, el final de la presentación de un objeto), el compuesto
+condición se considerará verdadera en el instante inmediato posterior a todas las
+se cumplen las condiciones de activación.
+
+### Ejemplos { data-search-exclude }
+
+Este ejemplo combina condiciones con el operador `or` dentro de `<compoundCondition>`.
 
 <div class="ginga-playground-container">
 
@@ -20,19 +35,6 @@ Explore el ejemplo de `<compoundCondition>` a continuación:
 </iframe>
 
 </div>
-
-El elemento [&lt;compoundCondition&gt;](compoundcondition.md) define una expresión lógica entre sus
-elementos secundarios mediante su atributo booleano *operador*.
-
-También se puede definir un atributo *delay* especificando que el compuesto
-la condición es verdadera después de un retraso de tiempo desde la expresión que relaciona a su hijo
-elementos es cierto.
-
-Cuando una condición compuesta "y" relaciona más de una condición desencadenante
-(es decir, una condición que se cumple en un tiempo infinitesimal
-instante –--como por ejemplo, el final de la presentación de un objeto), el compuesto
-condición se considerará verdadera en el instante inmediato posterior a todas las
-se cumplen las condiciones de activación.
 
 ### Sintaxis { data-search-exclude }
 

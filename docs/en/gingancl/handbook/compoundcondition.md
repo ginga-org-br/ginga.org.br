@@ -4,7 +4,22 @@ title: "Element &lt;compoundCondition&gt;"
 
 # &lt;compoundCondition&gt;
 
-Explore the `<compoundCondition>` example below:
+The [&lt;compoundCondition&gt;](compoundcondition.md) element defines a logical expression among its
+child elements by means of its Boolean *operator* attribute.
+
+A *delay* attribute may also be defined specifying that the compound
+condition is true after a time delay from the expression relating its child
+elements is true.
+
+When an "and" compound condition relates more than one trigger condition
+(that is, a condition that is satisfied in an infinitesimal time
+instant–--as for example, the end of an object presentation), the compound
+condition shall be considered true in the instant immediately after all the
+trigger conditions are satisfied.
+
+### Examples { data-search-exclude }
+
+This example combines conditions with an `or` operator inside `<compoundCondition>`.
 
 <div class="ginga-playground-container">
 
@@ -20,19 +35,6 @@ Explore the `<compoundCondition>` example below:
 </iframe>
 
 </div>
-
-The [&lt;compoundCondition&gt;](compoundcondition.md) element defines a logical expression among its
-child elements by means of its Boolean *operator* attribute.
-
-A *delay* attribute may also be defined specifying that the compound
-condition is true after a time delay from the expression relating its child
-elements is true.
-
-When an "and" compound condition relates more than one trigger condition
-(that is, a condition that is satisfied in an infinitesimal time
-instant–--as for example, the end of an object presentation), the compound
-condition shall be considered true in the instant immediately after all the
-trigger conditions are satisfied.
 
 ### Syntax { data-search-exclude }
 

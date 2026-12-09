@@ -4,7 +4,15 @@ title: "Elemento &lt;meta&gt;"
 
 # &lt;meta&gt;
 
-Explore el ejemplo de `<meta>` a continuación:
+El elemento [&lt;meta&gt;](meta.md) contiene metainformación sobre un documento NCL. eso
+El reproductor NCL no lo utiliza para la presentación de la aplicación, pero puede
+utilizado para otros agentes de usuario de NCL.
+
+El elemento [&lt;meta&gt;](meta.md) especifica un único par propiedad-valor.
+
+### Ejemplos { data-search-exclude }
+
+Este ejemplo adjunta pares clave-valor de metadatos al documento mediante `<meta>`.
 
 <div class="ginga-playground-container">
 
@@ -20,12 +28,6 @@ Explore el ejemplo de `<meta>` a continuación:
 </iframe>
 
 </div>
-
-El elemento [&lt;meta&gt;](meta.md) contiene metainformación sobre un documento NCL. eso
-El reproductor NCL no lo utiliza para la presentación de la aplicación, pero puede
-utilizado para otros agentes de usuario de NCL.
-
-El elemento [&lt;meta&gt;](meta.md) especifica un único par propiedad-valor.
 
 ### Sintaxis { data-search-exclude }
 

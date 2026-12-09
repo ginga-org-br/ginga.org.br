@@ -4,7 +4,15 @@ title: "Elemento &lt;media&gt;"
 
 # &lt;media&gt;
 
-Explore os exemplos de `<media>` abaixo:
+O elemento [&lt;media&gt;](media.md) define um objeto de mídia contendo: mídia perceptual
+conteúdo; conteúdo de código imperativo; conteúdo de código declarativo; Conteúdo UTC; ou
+variáveis globais para o aplicativo. O tipo de objeto é definido pelo
+*type* ou é inferido pela extensão de arquivo usada no
+*src* atributo.
+
+### Exemplos { data-search-exclude }
+
+Estes exemplos demonstram `<media>` com cinco tipos de conteúdo: imagem (`media_image.ncl`), vídeo (`media_video.ncl`), script NCLua (`media_nclua.ncl`), NCL embutido (`media_ncl.ncl`) e HTML (`media_html.ncl`).
 
 <div class="ginga-playground-container">
 
@@ -25,11 +33,7 @@ Explore os exemplos de `<media>` abaixo:
 
 </div>
 
-O elemento [&lt;media&gt;](media.md) define um objeto de mídia contendo: mídia perceptual
-conteúdo; conteúdo de código imperativo; conteúdo de código declarativo; Conteúdo UTC; ou
-variáveis globais para o aplicativo. O tipo de objeto é definido pelo
-*type* ou é inferido pela extensão de arquivo usada no
-*src* atributo.
+### Tipos especiais de mídia { data-search-exclude }
 
 Quatro tipos especiais são definidos:
 
@@ -62,7 +66,7 @@ Quatro tipos especiais são definidos:
     O elemento [&lt;media&gt;](media.md) sem fonte especificada pode ser usado para definir um
     relógio relativo à hora de início do elemento [&lt;media&gt;](media.md).
 
-#### Reutilização de objetos de mídia { data-search-exclude }
+### Reutilização de objetos de mídia { data-search-exclude }
 
 Exceto os elementos [&lt;media&gt;](media.md) de "application/x-ncl-NCL" e
 tipos "application/x-ncl-NCLua", um elemento [&lt;media&gt;](media.md) pode se referir a outro

@@ -4,7 +4,21 @@ title: "Elemento &lt;port&gt;"
 
 # &lt;port&gt;
 
-Explore el ejemplo de `<port>` a continuación:
+Nodos compuestos de NCL, representados por [&lt;body&gt;](body.md), [&lt;context&gt;](context.md) y
+[&lt;switch&gt;](switch.md) elementos, encapsula sus componentes secundarios.  Interfaces de
+Los componentes secundarios no son visibles para las relaciones definidas fuera del
+nodo compuesto, a menos que estas interfaces estén externalizadas, utilizando el
+[&lt;port&gt;](port.md) o [&lt;switchPort&gt;](switchport.md) elementos.
+
+El elemento [&lt;port&gt;](port.md) especifica un puerto de nodo compuesto con su respectivo
+mapeo a una interfaz (*atributo de interfaz*) de uno de sus
+componentes (especificados por el atributo *componente*).  Como de costumbre, si el
+El atributo *interfaz* no está especificado, //todo el contenido
+anclaje// se supone.
+
+### Ejemplos { data-search-exclude }
+
+Este ejemplo expone dos puntos de entrada en el cuerpo del documento mediante elementos `<port>`.
 
 <div class="ginga-playground-container">
 
@@ -20,18 +34,6 @@ Explore el ejemplo de `<port>` a continuación:
 </iframe>
 
 </div>
-
-Nodos compuestos de NCL, representados por [&lt;body&gt;](body.md), [&lt;context&gt;](context.md) y
-[&lt;switch&gt;](switch.md) elementos, encapsula sus componentes secundarios.  Interfaces de
-Los componentes secundarios no son visibles para las relaciones definidas fuera del
-nodo compuesto, a menos que estas interfaces estén externalizadas, utilizando el
-[&lt;port&gt;](port.md) o [&lt;switchPort&gt;](switchport.md) elementos.
-
-El elemento [&lt;port&gt;](port.md) especifica un puerto de nodo compuesto con su respectivo
-mapeo a una interfaz (*atributo de interfaz*) de uno de sus
-componentes (especificados por el atributo *componente*).  Como de costumbre, si el
-El atributo *interfaz* no está especificado, //todo el contenido
-anclaje// se supone.
 
 ### Sintaxis { data-search-exclude }
 

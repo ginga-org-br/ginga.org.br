@@ -4,23 +4,6 @@ title: "Element &lt;simpleCondition&gt;"
 
 # &lt;simpleCondition&gt;
 
-Explore the `<simpleCondition>` example below:
-
-<div class="ginga-playground-container">
-
-<nav class="ginga-playground-tabs" role="tablist" aria-label="Ginga Playground examples">
-  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/simpleCondition.ncl'}">simpleCondition.ncl</button>
-</nav>
-
-<iframe
-  class="ginga-playground"
-  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/simpleCondition.ncl'}"
-  loading="lazy"
-  allow="autoplay; fullscreen">
-</iframe>
-
-</div>
-
 The [&lt;simpleCondition&gt;](simplecondition.md) element defines a simple condition to trigger
 actions in a causal relationship.
 
@@ -76,6 +59,25 @@ action will be fired after all the simple conditions occurrences.
 A delay attribute may also be defined for a [&lt;simpleCondition&gt;](simplecondition.md),
 specifying that the condition is true after a time delay from the time the
 transition occurs.
+
+### Examples { data-search-exclude }
+
+This example listens for an `onBegin` event with `<simpleCondition>` to trigger a connected action.
+
+<div class="ginga-playground-container">
+
+<nav class="ginga-playground-tabs" role="tablist" aria-label="Ginga Playground examples">
+  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/simpleCondition.ncl'}">simpleCondition.ncl</button>
+</nav>
+
+<iframe
+  class="ginga-playground"
+  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/simpleCondition.ncl'}"
+  loading="lazy"
+  allow="autoplay; fullscreen">
+</iframe>
+
+</div>
 
 ### Syntax { data-search-exclude }
 

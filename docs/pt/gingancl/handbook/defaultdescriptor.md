@@ -4,7 +4,13 @@ title: "Elemento &lt;defaultDescriptor&gt;"
 
 # &lt;defaultDescriptor&gt;
 
-Explore o exemplo de `<defaultDescriptor>` abaixo:
+O elemento [&lt;defaultDescriptor&gt;](defaultdescriptor.md) identifica o filho padrão
+Elemento [&lt;descriptor&gt;](descriptor.md) do elemento [&lt;descriptorSwitch&gt;](descriptorswitch.md) que deve
+ser selecionado se todas as regras forem avaliadas como falsas.
+
+### Exemplos { data-search-exclude }
+
+Este exemplo define um `<defaultDescriptor>` padrão dentro de um `<descriptorSwitch>`.
 
 <div class="ginga-playground-container">
 
@@ -20,10 +26,6 @@ Explore o exemplo de `<defaultDescriptor>` abaixo:
 </iframe>
 
 </div>
-
-O elemento [&lt;defaultDescriptor&gt;](defaultdescriptor.md) identifica o filho padrão
-Elemento [&lt;descriptor&gt;](descriptor.md) do elemento [&lt;descriptorSwitch&gt;](descriptorswitch.md) que deve
-ser selecionado se todas as regras forem avaliadas como falsas.
 
 ### Sintaxe { data-search-exclude }
 

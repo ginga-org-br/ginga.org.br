@@ -4,23 +4,6 @@ title: "Elemento &lt;property&gt;"
 
 # &lt;property&gt;
 
-Explore el ejemplo de `<property>` a continuación:
-
-<div class="ginga-playground-container">
-
-<nav class="ginga-playground-tabs" role="tablist" aria-label="Ejemplos de Ginga Playground">
-  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/property.ncl'}">property.ncl</button>
-</nav>
-
-<iframe
-  class="ginga-playground"
-  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/property.ncl'}"
-  loading="lazy"
-  allow="autoplay; fullscreen">
-</iframe>
-
-</div>
-
 El elemento [&lt;property&gt;](property.md) define una propiedad o un grupo de propiedades para
 su padre [&lt;media&gt;](media.md), [&lt;context&gt;](context.md), [&lt;body&gt;](body.md) o [&lt;switch&gt;](switch.md)
 elementos. Estas propiedades se pueden utilizar en relaciones con otros objetos.
@@ -42,6 +25,25 @@ El valor se especifica en el elemento [&lt;property&gt;](property.md), tiene pri
 el valor definido en los atributos homónimos de [&lt;descriptor&gt;](descriptor.md) o
 [&lt;region&gt;](region.md) elementos asociados con el elemento principal que define el
 [&lt;property&gt;](property.md).
+
+### Ejemplos { data-search-exclude }
+
+Este ejemplo define propiedades visuales (`background` y `bounds`) en un nodo `<media>` mediante `<property>`.
+
+<div class="ginga-playground-container">
+
+<nav class="ginga-playground-tabs" role="tablist" aria-label="Ejemplos de Ginga Playground">
+  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/property.ncl'}">property.ncl</button>
+</nav>
+
+<iframe
+  class="ginga-playground"
+  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/property.ncl'}"
+  loading="lazy"
+  allow="autoplay; fullscreen">
+</iframe>
+
+</div>
 
 ### Sintaxis { data-search-exclude }
 

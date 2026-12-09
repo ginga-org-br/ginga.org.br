@@ -4,7 +4,15 @@ title: "Elemento &lt;metadata&gt;"
 
 # &lt;metadata&gt;
 
-Explore o exemplo de `<metadata>` abaixo:
+O elemento [&lt;metadata&gt;](metadata.md) contém meta informações sobre um NCL
+documento. Não é utilizado pelo reprodutor NCL para apresentação da aplicação,
+mas pode ser usado para outros agentes de usuário NCL.
+
+O elemento [&lt;metadata&gt;](metadata.md) atua como o elemento raiz de uma árvore RDF.
+
+### Exemplos { data-search-exclude }
+
+Este exemplo embute metadados estruturados em RDF/Dublin Core dentro de `<metadata>`.
 
 <div class="ginga-playground-container">
 
@@ -20,12 +28,6 @@ Explore o exemplo de `<metadata>` abaixo:
 </iframe>
 
 </div>
-
-O elemento [&lt;metadata&gt;](metadata.md) contém meta informações sobre um NCL
-documento. Não é utilizado pelo reprodutor NCL para apresentação da aplicação,
-mas pode ser usado para outros agentes de usuário NCL.
-
-O elemento [&lt;metadata&gt;](metadata.md) atua como o elemento raiz de uma árvore RDF.
 
 ### Sintaxe { data-search-exclude }
 

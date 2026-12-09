@@ -4,23 +4,6 @@ title: "Elemento &lt;causalConnector&gt;"
 
 # &lt;causalConnector&gt;
 
-Explore el ejemplo de `<causalConnector>` a continuación:
-
-<div class="ginga-playground-container">
-
-<nav class="ginga-playground-tabs" role="tablist" aria-label="Ejemplos de Ginga Playground">
-  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/causalConnector.ncl'}">causalConnector.ncl</button>
-</nav>
-
-<iframe
-  class="ginga-playground"
-  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/causalConnector.ncl'}"
-  loading="lazy"
-  allow="autoplay; fullscreen">
-</iframe>
-
-</div>
-
 El elemento [&lt;causalConnector&gt;](causalconnector.md) representa una relación causal que puede utilizarse para crear relaciones (elementos [&lt;link&gt;](link.md)) en documentos NCL. En una relación causal, una condición debe cumplirse para desencadenar una acción.
 
 Un [&lt;causalConnector&gt;](causalconnector.md) especifica una relación de forma independiente de relaciones concretas, es decir, no indica qué nodos (representados por elementos [&lt;media&gt;](media.md), [&lt;context&gt;](context.md), [&lt;body&gt;](body.md) y [&lt;switch&gt;](switch.md)) interactuarán mediante la relación. Un elemento [&lt;link&gt;](link.md), a su vez, representa una relación del tipo definido por su conector referenciado, interconectando diferentes nodos. Los enlaces que representan el mismo tipo de relación entre nodos distintos pueden reutilizar el mismo conector y toda su especificación.
@@ -67,6 +50,25 @@ El perfil NCL 3.0 EDTV define los siguientes tipos de eventos:
 - **evento de atribución**: definido por la asignación de un valor a una propiedad de un nodo (representado por un elemento [&lt;media&gt;](media.md), [&lt;body&gt;](body.md) o [&lt;context&gt;](context.md)), que debe declararse en un elemento hijo [&lt;property&gt;](property.md) del nodo; y
 
 - **evento de composición**: definido por la presentación de la estructura de un nodo compuesto (representado por un elemento [&lt;body&gt;](body.md), [&lt;context&gt;](context.md) o [&lt;switch&gt;](switch.md)). Los eventos de composición se utilizan para presentar el mapa compuesto (organización del nodo compuesto). Esta funcionalidad es opcional en los perfiles EDTV/BDTV.
+
+### Ejemplos { data-search-exclude }
+
+Este ejemplo declara un `<causalConnector>` `onBeginStart` que inicia un medio cuando comienza otro.
+
+<div class="ginga-playground-container">
+
+<nav class="ginga-playground-tabs" role="tablist" aria-label="Ejemplos de Ginga Playground">
+  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/causalConnector.ncl'}">causalConnector.ncl</button>
+</nav>
+
+<iframe
+  class="ginga-playground"
+  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/causalConnector.ncl'}"
+  loading="lazy"
+  allow="autoplay; fullscreen">
+</iframe>
+
+</div>
 
 ### Sintaxis { data-search-exclude }
 

@@ -4,7 +4,19 @@ title: "Elemento &lt;rule&gt;"
 
 # &lt;rule&gt;
 
-Explore o exemplo de `<rule>` abaixo:
+O elemento [&lt;rule&gt;](rule.md) define regras simples para definir qualquer alternativa
+componentes ou descritores alternativos.
+
+O atributo *id* é o identificador da regra.  Uma regra é estabelecida por
+comparando (atributo *comparator*) uma variável (atributo *var*)
+valor com um valor absoluto.  A variável deve ser uma propriedade do
+nó de configurações (elemento [&lt;media&gt;](media.md) do tipo application/x-ncl-settings),
+isto é, o atributo *var* deve ter como valor um nome de propriedade de
+o elemento [&lt;media&gt;](media.md) do tipo "application/x-ncl-settings".
+
+### Exemplos { data-search-exclude }
+
+Este exemplo avalia a propriedade `system.language` do receptor usando uma `<rule>`.
 
 <div class="ginga-playground-container">
 
@@ -20,16 +32,6 @@ Explore o exemplo de `<rule>` abaixo:
 </iframe>
 
 </div>
-
-O elemento [&lt;rule&gt;](rule.md) define regras simples para definir qualquer alternativa
-componentes ou descritores alternativos.
-
-O atributo *id* é o identificador da regra.  Uma regra é estabelecida por
-comparando (atributo *comparator*) uma variável (atributo *var*)
-valor com um valor absoluto.  A variável deve ser uma propriedade do
-nó de configurações (elemento [&lt;media&gt;](media.md) do tipo application/x-ncl-settings),
-isto é, o atributo *var* deve ter como valor um nome de propriedade de
-o elemento [&lt;media&gt;](media.md) do tipo "application/x-ncl-settings".
 
 ### Sintaxe { data-search-exclude }
 

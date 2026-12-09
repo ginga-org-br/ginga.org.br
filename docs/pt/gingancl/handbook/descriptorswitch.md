@@ -4,23 +4,6 @@ title: "Elemento &lt;descriptorSwitch&gt;"
 
 # &lt;descriptorSwitch&gt;
 
-Explore o exemplo de `<descriptorSwitch>` abaixo:
-
-<div class="ginga-playground-container">
-
-<nav class="ginga-playground-tabs" role="tablist" aria-label="Exemplos do Ginga Playground">
-  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/descriptorSwitch.ncl'}">descriptorSwitch.ncl</button>
-</nav>
-
-<iframe
-  class="ginga-playground"
-  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/descriptorSwitch.ncl'}"
-  loading="lazy"
-  allow="autoplay; fullscreen">
-</iframe>
-
-</div>
-
 O elemento [&lt;descriptorSwitch&gt;](descriptorswitch.md) contém um conjunto de alternativas
 descritores a serem associados a um objeto.  A escolha é feita durante
 horário de apresentação.
@@ -36,6 +19,25 @@ regras são avaliadas como falsas, um elemento [&lt;descriptor&gt;](descriptor.m
 pelo elemento [&lt;defaultDescriptor&gt;](defaultdescriptor.md), é escolhido; se o
 O elemento [&lt;defaultDescriptor&gt;](defaultdescriptor.md) não está definido, nenhum descritor está selecionado
 e o player NCL se comporta como se o elemento não existisse.
+
+### Exemplos { data-search-exclude }
+
+Este exemplo seleciona entre descritores de apresentação conforme regras do receptor usando `<descriptorSwitch>`.
+
+<div class="ginga-playground-container">
+
+<nav class="ginga-playground-tabs" role="tablist" aria-label="Exemplos do Ginga Playground">
+  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/descriptorSwitch.ncl'}">descriptorSwitch.ncl</button>
+</nav>
+
+<iframe
+  class="ginga-playground"
+  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/descriptorSwitch.ncl'}"
+  loading="lazy"
+  allow="autoplay; fullscreen">
+</iframe>
+
+</div>
 
 ### Sintaxe { data-search-exclude }
 

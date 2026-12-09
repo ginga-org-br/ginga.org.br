@@ -4,23 +4,6 @@ title: "Elemento &lt;importedDocumentBase&gt;"
 
 # &lt;importedDocumentBase&gt;
 
-Explore o exemplo de `<importedDocumentBase>` abaixo:
-
-<div class="ginga-playground-container">
-
-<nav class="ginga-playground-tabs" role="tablist" aria-label="Exemplos do Ginga Playground">
-  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/importedDocumentBase.ncl'}">importedDocumentBase.ncl</button>
-</nav>
-
-<iframe
-  class="ginga-playground"
-  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/importedDocumentBase.ncl'}"
-  loading="lazy"
-  allow="autoplay; fullscreen">
-</iframe>
-
-</div>
-
 O elemento [&lt;importedDocumentBase&gt;](importeddocumentbase.md) especifica um conjunto de NCL importados
 documentos.
 

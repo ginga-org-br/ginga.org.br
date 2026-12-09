@@ -4,7 +4,23 @@ title: "Element &lt;context&gt;"
 
 # &lt;context&gt;
 
-Explore the `<context>` example below:
+The [&lt;context&gt;](context.md) element allows for structuring an NCL application. The
+element may contain elements with media content ([&lt;media&gt;](media.md) elements),
+called media objects, other nested [&lt;context&gt;](context.md) elements, elements
+grouping content alternatives ([&lt;switch&gt;](switch.md) elements), and relationships
+([&lt;link&gt;](link.md) elements) among all the objects represented by the
+aforementioned elements.
+
+It should be stressed that the [&lt;body&gt;](body.md) element is considered a special
+kind of context, the one representing the whole application.
+
+The [&lt;context&gt;](context.md) element may refer to another [&lt;context&gt;](context.md) or an
+imported [&lt;body&gt;](body.md) element. In this case, it inherits the specification of
+the referred element.
+
+### Examples { data-search-exclude }
+
+This example encapsulates a media node and its entry port inside a `<context>` composition.
 
 <div class="ginga-playground-container">
 
@@ -20,20 +36,6 @@ Explore the `<context>` example below:
 </iframe>
 
 </div>
-
-The [&lt;context&gt;](context.md) element allows for structuring an NCL application. The
-element may contain elements with media content ([&lt;media&gt;](media.md) elements),
-called media objects, other nested [&lt;context&gt;](context.md) elements, elements
-grouping content alternatives ([&lt;switch&gt;](switch.md) elements), and relationships
-([&lt;link&gt;](link.md) elements) among all the objects represented by the
-aforementioned elements.
-
-It should be stressed that the [&lt;body&gt;](body.md) element is considered a special
-kind of context, the one representing the whole application.
-
-The [&lt;context&gt;](context.md) element may refer to another [&lt;context&gt;](context.md) or an
-imported [&lt;body&gt;](body.md) element. In this case, it inherits the specification of
-the referred element.
 
 ### Syntax { data-search-exclude }
 

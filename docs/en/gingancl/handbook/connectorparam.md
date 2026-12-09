@@ -4,23 +4,6 @@ title: "Element &lt;connectorParam&gt;"
 
 # &lt;connectorParam&gt;
 
-Explore the `<connectorParam>` example below:
-
-<div class="ginga-playground-container">
-
-<nav class="ginga-playground-tabs" role="tablist" aria-label="Ginga Playground examples">
-  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/connectorParam.ncl'}">connectorParam.ncl</button>
-</nav>
-
-<iframe
-  class="ginga-playground"
-  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/connectorParam.ncl'}"
-  loading="lazy"
-  allow="autoplay; fullscreen">
-</iframe>
-
-</div>
-
 The [&lt;connectorParam&gt;](connectorparam.md) element is used to parameterize connector
 attribute values.  Any attribute defined by a [&lt;causalConnector&gt;](causalconnector.md) element
 or by its descendent elements can have its value specified as a parameter
@@ -37,6 +20,25 @@ the `"$"` symbol.  For instance, in order to parameterize the delay attribute
 of a [&lt;simpleAction&gt;](simpleaction.md) element, a parameter called *actionDelay* is
 defined and the value `"$actionDelay"` is used in the attribute
 (*delay*=`"$actionDelay"`).
+
+### Examples { data-search-exclude }
+
+This example declares a reusable `delay` parameter on a connector using `<connectorParam>`.
+
+<div class="ginga-playground-container">
+
+<nav class="ginga-playground-tabs" role="tablist" aria-label="Ginga Playground examples">
+  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/connectorParam.ncl'}">connectorParam.ncl</button>
+</nav>
+
+<iframe
+  class="ginga-playground"
+  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/connectorParam.ncl'}"
+  loading="lazy"
+  allow="autoplay; fullscreen">
+</iframe>
+
+</div>
 
 ### Syntax { data-search-exclude }
 

@@ -4,7 +4,22 @@ title: "Elemento &lt;compoundCondition&gt;"
 
 # &lt;compoundCondition&gt;
 
-Explore o exemplo de `<compoundCondition>` abaixo:
+O elemento [&lt;compoundCondition&gt;](compoundcondition.md) define uma expressão lógica entre seus
+elementos filhos por meio de seu atributo booleano *operador*.
+
+Um atributo *delay* também pode ser definido especificando que o composto
+condição é verdadeira após um atraso de tempo a partir da expressão relativa ao seu filho
+elementos é verdade.
+
+Quando uma condição composta "e" relaciona mais de uma condição de gatilho
+(isto é, uma condição que é satisfeita em um tempo infinitesimal
+instantâneo – como por exemplo, o final da apresentação de um objeto), o composto
+condição será considerada verdadeira no instante imediatamente após todas as
+as condições de disparo são satisfeitas.
+
+### Exemplos { data-search-exclude }
+
+Este exemplo combina condições com o operador `or` dentro de `<compoundCondition>`.
 
 <div class="ginga-playground-container">
 
@@ -20,19 +35,6 @@ Explore o exemplo de `<compoundCondition>` abaixo:
 </iframe>
 
 </div>
-
-O elemento [&lt;compoundCondition&gt;](compoundcondition.md) define uma expressão lógica entre seus
-elementos filhos por meio de seu atributo booleano *operador*.
-
-Um atributo *delay* também pode ser definido especificando que o composto
-condição é verdadeira após um atraso de tempo a partir da expressão relativa ao seu filho
-elementos é verdade.
-
-Quando uma condição composta "e" relaciona mais de uma condição de gatilho
-(isto é, uma condição que é satisfeita em um tempo infinitesimal
-instantâneo – como por exemplo, o final da apresentação de um objeto), o composto
-condição será considerada verdadeira no instante imediatamente após todas as
-as condições de disparo são satisfeitas.
 
 ### Sintaxe { data-search-exclude }
 

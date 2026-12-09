@@ -4,7 +4,17 @@ title: "Element &lt;switchPort&gt;"
 
 # &lt;switchPort&gt;
 
-Explore the `<switchPort>` example below:
+The [&lt;switchPort&gt;](switchport.md) element defines a mapping to a subset of the
+[&lt;switch&gt;](switch.md) element's components.  All references to an internal switch
+component must be made through a [&lt;switchPort&gt;](switchport.md) element or, by default,
+to the [&lt;switch&gt;](switch.md) element without specifying any [&lt;switchPort&gt;](switchport.md). In
+this last case, it is considered as if the reference is made to a default
+[&lt;switchPort&gt;](switchport.md) that contains mapping elements to each child object of the
+switch and referring to their whole content anchors.
+
+### Examples { data-search-exclude }
+
+This example exposes an external interface on a `<switch>` using `<switchPort>` and `<mapping>`.
 
 <div class="ginga-playground-container">
 
@@ -20,14 +30,6 @@ Explore the `<switchPort>` example below:
 </iframe>
 
 </div>
-
-The [&lt;switchPort&gt;](switchport.md) element defines a mapping to a subset of the
-[&lt;switch&gt;](switch.md) element's components.  All references to an internal switch
-component must be made through a [&lt;switchPort&gt;](switchport.md) element or, by default,
-to the [&lt;switch&gt;](switch.md) element without specifying any [&lt;switchPort&gt;](switchport.md). In
-this last case, it is considered as if the reference is made to a default
-[&lt;switchPort&gt;](switchport.md) that contains mapping elements to each child object of the
-switch and referring to their whole content anchors.
 
 ### Syntax { data-search-exclude }
 

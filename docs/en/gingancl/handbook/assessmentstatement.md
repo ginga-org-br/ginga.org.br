@@ -4,7 +4,18 @@ title: "Element &lt;assessmentStatement&gt;"
 
 # &lt;assessmentStatement&gt;
 
-Explore the `<assessmentStatement>` example below:
+The [&lt;assessmentStatement&gt;](assessmentstatement.md) element is used to compare variable values
+specified in [&lt;attributeAssessment&gt;](attributeassessment.md) elements, or to compare the values
+of these variables with absolute values specified in [&lt;valueAssessment&gt;](valueassessment.md)
+elements.
+
+The [&lt;assessmentStatement&gt;](assessmentstatement.md) element has a *comparator* attribute
+that compares the values inferred from its child elements
+([&lt;attributeAssessment&gt;](attributeassessment.md) elements and [&lt;valueAssessment&gt;](valueassessment.md) elements).
+
+### Examples { data-search-exclude }
+
+This example uses `<assessmentStatement>` inside a connector to check a property before triggering an action.
 
 <div class="ginga-playground-container">
 
@@ -20,15 +31,6 @@ Explore the `<assessmentStatement>` example below:
 </iframe>
 
 </div>
-
-The [&lt;assessmentStatement&gt;](assessmentstatement.md) element is used to compare variable values
-specified in [&lt;attributeAssessment&gt;](attributeassessment.md) elements, or to compare the values
-of these variables with absolute values specified in [&lt;valueAssessment&gt;](valueassessment.md)
-elements.
-
-The [&lt;assessmentStatement&gt;](assessmentstatement.md) element has a *comparator* attribute
-that compares the values inferred from its child elements
-([&lt;attributeAssessment&gt;](attributeassessment.md) elements and [&lt;valueAssessment&gt;](valueassessment.md) elements).
 
 ### Syntax { data-search-exclude }
 

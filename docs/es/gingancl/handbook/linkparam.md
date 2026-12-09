@@ -4,7 +4,18 @@ title: "Elemento &lt;linkParam&gt;"
 
 # &lt;linkParam&gt;
 
-Explore el ejemplo de `<linkParam>` a continuación:
+El elemento [&lt;linkParam&gt;](linkparam.md) se utiliza para atribuir un valor a un parámetro
+definido por el elemento [&lt;connectorParam&gt;](connectorparam.md) de [&lt;causalConnector&gt;](causalconnector.md)
+elemento referido por el elemento padre [&lt;link&gt;](link.md).  El alcance de la
+El valor atribuido es todo el elemento principal [&lt;link&gt;](link.md).
+
+En un elemento [&lt;linkParam&gt;](linkparam.md), el atributo *name* hace referencia al nombre
+de un parámetro de conector mientras que el atributo *valor* define un valor
+asignado a este parámetro.
+
+### Ejemplos { data-search-exclude }
+
+Este ejemplo proporciona el valor de un parámetro de conector a nivel de `<link>` mediante `<linkParam>`.
 
 <div class="ginga-playground-container">
 
@@ -20,15 +31,6 @@ Explore el ejemplo de `<linkParam>` a continuación:
 </iframe>
 
 </div>
-
-El elemento [&lt;linkParam&gt;](linkparam.md) se utiliza para atribuir un valor a un parámetro
-definido por el elemento [&lt;connectorParam&gt;](connectorparam.md) de [&lt;causalConnector&gt;](causalconnector.md)
-elemento referido por el elemento padre [&lt;link&gt;](link.md).  El alcance de la
-El valor atribuido es todo el elemento principal [&lt;link&gt;](link.md).
-
-En un elemento [&lt;linkParam&gt;](linkparam.md), el atributo *name* hace referencia al nombre
-de un parámetro de conector mientras que el atributo *valor* define un valor
-asignado a este parámetro.
 
 ### Sintaxis { data-search-exclude }
 

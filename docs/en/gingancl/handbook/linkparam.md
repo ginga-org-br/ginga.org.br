@@ -4,7 +4,18 @@ title: "Element &lt;linkParam&gt;"
 
 # &lt;linkParam&gt;
 
-Explore the `<linkParam>` example below:
+The [&lt;linkParam&gt;](linkparam.md) element is used to attribute a value to a parameter
+defined by the [&lt;connectorParam&gt;](connectorparam.md) element of the [&lt;causalConnector&gt;](causalconnector.md)
+element referred by the parent [&lt;link&gt;](link.md) element.  The scope of the
+attributed value is the whole parent [&lt;link&gt;](link.md) element.
+
+In a [&lt;linkParam&gt;](linkparam.md) element, the *name* attribute refers to the name
+of a connector parameter while the *value* attribute defines a value
+to assigned to this parameter.
+
+### Examples { data-search-exclude }
+
+This example supplies a connector parameter value at the `<link>` level using `<linkParam>`.
 
 <div class="ginga-playground-container">
 
@@ -20,15 +31,6 @@ Explore the `<linkParam>` example below:
 </iframe>
 
 </div>
-
-The [&lt;linkParam&gt;](linkparam.md) element is used to attribute a value to a parameter
-defined by the [&lt;connectorParam&gt;](connectorparam.md) element of the [&lt;causalConnector&gt;](causalconnector.md)
-element referred by the parent [&lt;link&gt;](link.md) element.  The scope of the
-attributed value is the whole parent [&lt;link&gt;](link.md) element.
-
-In a [&lt;linkParam&gt;](linkparam.md) element, the *name* attribute refers to the name
-of a connector parameter while the *value* attribute defines a value
-to assigned to this parameter.
 
 ### Syntax { data-search-exclude }
 

@@ -4,7 +4,13 @@ title: "Element &lt;mapping&gt;"
 
 # &lt;mapping&gt;
 
-Explore the `<mapping>` example below:
+A mapping element defines a path from the [&lt;switchPort&gt;](switchport.md) to an interface
+(interface attribute) of one of the switch components (specified by its
+component attribute).
+
+### Examples { data-search-exclude }
+
+This example maps a `<switchPort>` interface to an internal alternative component using `<mapping>`.
 
 <div class="ginga-playground-container">
 
@@ -20,10 +26,6 @@ Explore the `<mapping>` example below:
 </iframe>
 
 </div>
-
-A mapping element defines a path from the [&lt;switchPort&gt;](switchport.md) to an interface
-(interface attribute) of one of the switch components (specified by its
-component attribute).
 
 ### Syntax { data-search-exclude }
 

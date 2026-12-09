@@ -4,23 +4,6 @@ title: "Elemento &lt;simpleAction&gt;"
 
 # &lt;simpleAction&gt;
 
-Explore el ejemplo de `<simpleAction>` a continuación:
-
-<div class="ginga-playground-container">
-
-<nav class="ginga-playground-tabs" role="tablist" aria-label="Ejemplos de Ginga Playground">
-  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/simpleAction.ncl'}">simpleAction.ncl</button>
-</nav>
-
-<iframe
-  class="ginga-playground"
-  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/simpleAction.ncl'}"
-  loading="lazy"
-  allow="autoplay; fullscreen">
-</iframe>
-
-</div>
-
 El elemento [&lt;simpleAction&gt;](simpleaction.md) define una acción simple desencadenada por el
 Evaluación de una condición de relación causal.
 
@@ -86,6 +69,25 @@ duración, especificada por el atributo *duración*. El cambio de la
 El valor antiguo al nuevo puede ser lineal por defecto (*por* es
 "indefinido"), o se realiza paso a paso, con el ritmo especificado por el
 *por* atributo.
+
+### Ejemplos { data-search-exclude }
+
+Este ejemplo activa una `<simpleAction>` `start` dentro de un conector causal.
+
+<div class="ginga-playground-container">
+
+<nav class="ginga-playground-tabs" role="tablist" aria-label="Ejemplos de Ginga Playground">
+  <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/simpleAction.ncl'}">simpleAction.ncl</button>
+</nav>
+
+<iframe
+  class="ginga-playground"
+  src="/gingaf/playground/?config={controls:'playOnly',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/ginga.org.br/simpleAction.ncl'}"
+  loading="lazy"
+  allow="autoplay; fullscreen">
+</iframe>
+
+</div>
 
 ### Sintaxis { data-search-exclude }
 

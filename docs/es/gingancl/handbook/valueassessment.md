@@ -4,7 +4,18 @@ title: "Elemento &lt;valueAssessment&gt;"
 
 # &lt;valueAssessment&gt;
 
-Explore el ejemplo de `<valueAssessment>` a continuación:
+El elemento [&lt;valueAssessment&gt;](valueassessment.md) se utiliza para definir un valor a comparar
+contra otros valores de variables especificados por [&lt;attributeAssessment&gt;](attributeassessment.md)
+elementos.
+
+El elemento [&lt;valueAssessment&gt;](valueassessment.md) tiene un atributo de valor que puede asumir un
+valor del estado del evento ("ocurriendo", "pausado" o "inactivo"), o cualquier valor que se deba
+comparado con una propiedad de nodo o atributo de evento ("ocurrencias" o
+"repetición").
+
+### Ejemplos { data-search-exclude }
+
+Este ejemplo compara una propiedad con un valor literal mediante `<valueAssessment>`.
 
 <div class="ginga-playground-container">
 
@@ -20,15 +31,6 @@ Explore el ejemplo de `<valueAssessment>` a continuación:
 </iframe>
 
 </div>
-
-El elemento [&lt;valueAssessment&gt;](valueassessment.md) se utiliza para definir un valor a comparar
-contra otros valores de variables especificados por [&lt;attributeAssessment&gt;](attributeassessment.md)
-elementos.
-
-El elemento [&lt;valueAssessment&gt;](valueassessment.md) tiene un atributo de valor que puede asumir un
-valor del estado del evento ("ocurriendo", "pausado" o "inactivo"), o cualquier valor que se deba
-comparado con una propiedad de nodo o atributo de evento ("ocurrencias" o
-"repetición").
 
 ### Sintaxis { data-search-exclude }
 

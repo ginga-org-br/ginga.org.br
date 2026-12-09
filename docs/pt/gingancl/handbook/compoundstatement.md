@@ -4,7 +4,17 @@ title: "Elemento &lt;compoundStatement&gt;"
 
 # &lt;compoundStatement&gt;
 
-Explore o exemplo de `<compoundStatement>` abaixo:
+O elemento [&lt;compoundStatement&gt;](compoundstatement.md) define uma expressão lógica entre seus
+elementos filhos ([&lt;assessmentStatement&gt;](assessmentstatement.md) e [&lt;compoundStatement&gt;](compoundstatement.md)) por
+por meio de um atributo booleano *operador*.
+
+O atributo *isNegated* pode ser definido para especificar que um
+O elemento filho [&lt;compoundStatement&gt;](compoundstatement.md) deve ser negado antes do booleano
+operação é avaliada.
+
+### Exemplos { data-search-exclude }
+
+Este exemplo combina múltiplas sentenças de avaliação dentro de um `<compoundStatement>`.
 
 <div class="ginga-playground-container">
 
@@ -20,14 +30,6 @@ Explore o exemplo de `<compoundStatement>` abaixo:
 </iframe>
 
 </div>
-
-O elemento [&lt;compoundStatement&gt;](compoundstatement.md) define uma expressão lógica entre seus
-elementos filhos ([&lt;assessmentStatement&gt;](assessmentstatement.md) e [&lt;compoundStatement&gt;](compoundstatement.md)) por
-por meio de um atributo booleano *operador*.
-
-O atributo *isNegated* pode ser definido para especificar que um
-O elemento filho [&lt;compoundStatement&gt;](compoundstatement.md) deve ser negado antes do booleano
-operação é avaliada.
 
 ### Sintaxe { data-search-exclude }
 

@@ -4,7 +4,23 @@ title: "Elemento &lt;context&gt;"
 
 # &lt;context&gt;
 
-Explore el ejemplo de `<context>` a continuación:
+El elemento [&lt;context&gt;](context.md) permite estructurar una aplicación NCL. el
+El elemento puede contener elementos con contenido multimedia ([&lt;media&gt;](media.md) elementos),
+llamados objetos multimedia, otros elementos [&lt;context&gt;](context.md) anidados, elementos
+agrupación de alternativas de contenido (elementos [&lt;switch&gt;](switch.md)) y relaciones
+([&lt;link&gt;](link.md) elementos) entre todos los objetos representados por el
+elementos antes mencionados.
+
+Cabe destacar que el elemento [&lt;body&gt;](body.md) se considera un elemento especial
+tipo de contexto, el que representa toda la aplicación.
+
+El elemento [&lt;context&gt;](context.md) puede hacer referencia a otro [&lt;context&gt;](context.md) o un
+elemento [&lt;body&gt;](body.md) importado. En este caso, hereda la especificación de
+el elemento referido.
+
+### Ejemplos { data-search-exclude }
+
+Este ejemplo encapsula un nodo de medios y su puerto de entrada dentro de una composición `<context>`.
 
 <div class="ginga-playground-container">
 
@@ -20,20 +36,6 @@ Explore el ejemplo de `<context>` a continuación:
 </iframe>
 
 </div>
-
-El elemento [&lt;context&gt;](context.md) permite estructurar una aplicación NCL. el
-El elemento puede contener elementos con contenido multimedia ([&lt;media&gt;](media.md) elementos),
-llamados objetos multimedia, otros elementos [&lt;context&gt;](context.md) anidados, elementos
-agrupación de alternativas de contenido (elementos [&lt;switch&gt;](switch.md)) y relaciones
-([&lt;link&gt;](link.md) elementos) entre todos los objetos representados por el
-elementos antes mencionados.
-
-Cabe destacar que el elemento [&lt;body&gt;](body.md) se considera un elemento especial
-tipo de contexto, el que representa toda la aplicación.
-
-El elemento [&lt;context&gt;](context.md) puede hacer referencia a otro [&lt;context&gt;](context.md) o un
-elemento [&lt;body&gt;](body.md) importado. En este caso, hereda la especificación de
-el elemento referido.
 
 ### Sintaxis { data-search-exclude }
 
