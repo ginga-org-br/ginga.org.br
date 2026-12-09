@@ -202,20 +202,24 @@ def test_no_broken_internal_links_or_images(built_site):
 
 @pytest.mark.parametrize("lang", LOCALES)
 def test_handbook_xml_tag_titles_are_escaped_in_navigation(built_site, lang):
-    critical_tags = ("area", "body", "head", "link", "media", "meta")
-    html = (built_site / lang / "index.html").read_text(encoding="utf-8")
-    match = re.search(
-        r'<nav class="md-nav md-nav--primary[^"]*".*?</nav>\s*</div>',
-        html,
-        re.S,
+    group_samples = (
+        ("gingancl/handbook/media/index.html", ("area", "body", "head", "media", "meta")),
+        ("gingancl/handbook/link/index.html", ("link",)),
     )
-    assert match is not None
-    nav_html = match.group(0)
-    for tag_name in critical_tags:
-        assert f"&lt;{tag_name}&gt;" in nav_html
-        assert not re.search(
-            rf'<span class="md-ellipsis">\s*<{tag_name}>\s*</span>', nav_html
+    for rel_path, critical_tags in group_samples:
+        html = (built_site / lang / rel_path).read_text(encoding="utf-8")
+        match = re.search(
+            r'<nav class="md-nav md-nav--primary[^"]*".*?</nav>\s*</div>',
+            html,
+            re.S,
         )
+        assert match is not None
+        nav_html = match.group(0)
+        for tag_name in critical_tags:
+            assert f"&lt;{tag_name}&gt;" in nav_html
+            assert not re.search(
+                rf'<span class="md-ellipsis">\s*<{tag_name}>\s*</span>', nav_html
+            )
 
 
 def test_handbook_element_pages_render_tables_and_frontmatter(built_site):
@@ -349,7 +353,7 @@ def test_sidebar_sections_and_pinned_media_link_visible(browser, site_server):
         )
         positions = [sidebar_text.index(label) for label in expected_intro_order]
         assert positions == sorted(positions)
-        assert "Structure & Context" not in sidebar_text
+        assert "Structure Elements" not in sidebar_text
         assert "TV 3.0 Architecture" not in sidebar_text
 
         tabs.nth(1).click()
@@ -361,19 +365,27 @@ def test_sidebar_sections_and_pinned_media_link_visible(browser, site_server):
         assert "NCLua" in ncl_sidebar_text
         assert "Standards" not in ncl_sidebar_text
 
-        structure_item = sidebar.locator(
-            "li.md-nav__item--nested:not(.md-nav__item--section)",
-            has_text="Structure & Context",
+        structure_link = sidebar.locator(
+            "a.md-nav__link", has_text="Structure Elements"
         ).first
-        structure_item.locator(
-            "label.md-nav__link", has_text="Structure & Context"
-        ).first.click()
-        first_structure_link = structure_item.locator("nav.md-nav a.md-nav__link").first
-        assert first_structure_link.inner_text().strip() == "<media>"
-        assert first_structure_link.is_visible()
-        first_structure_link.click()
+        assert structure_link.is_visible()
+        structure_link.click()
         page.wait_for_url("**/en/gingancl/handbook/media/", timeout=10000)
         assert page.url.endswith("/en/gingancl/handbook/media/")
+        first_structure_link = sidebar.locator(
+            "li.md-nav__item--active:not(.md-nav__item--section) nav.md-nav a.md-nav__link"
+        ).first
+        assert first_structure_link.inner_text().strip() == "<media>"
+        assert first_structure_link.is_visible()
+
+        layout_link = sidebar.locator(
+            "a.md-nav__link", has_text="Layout Elements"
+        ).first
+        layout_link.click()
+        page.wait_for_url("**/en/gingancl/handbook/region/", timeout=10000)
+        assert page.url.endswith("/en/gingancl/handbook/region/")
+        assert sidebar.locator("a.md-nav__link", has_text="<region>").first.is_visible()
+        assert sidebar.locator("a.md-nav__link", has_text="<media>").count() == 0
 
         tabs.nth(2).click()
         page.wait_for_url("**/en/gingahtml5/", timeout=10000)

@@ -188,28 +188,32 @@ def test_header_language_switcher_links_and_navigation(built_site, browser, site
 
 @pytest.mark.parametrize("lang", LOCALES)
 def test_primary_sidebar_is_scoped_to_active_language(built_site, lang):
-    html = (built_site / lang / "index.html").read_text(encoding="utf-8")
-    parser = PrimaryNavParser()
-    parser.feed(html)
-
     other_langs = tuple(l for l in LOCALES if l != lang)
-    assert len(parser.nav_links) > 20
+    for rel_path, base_dir, min_links in (
+        ("index.html", lang, 5),
+        ("gingancl/handbook/media/index.html", f"{lang}/gingancl/handbook/media", 15),
+    ):
+        html = (built_site / lang / rel_path).read_text(encoding="utf-8")
+        parser = PrimaryNavParser()
+        parser.feed(html)
 
-    for href in parser.nav_links:
-        if href.startswith(("#", "http://", "https://")):
-            continue
-        path = urlsplit(href).path
-        if not path:
-            continue
-        resolved = (
-            posixpath.normpath(path.lstrip("/"))
-            if path.startswith("/")
-            else posixpath.normpath(posixpath.join(lang, path))
-        )
-        for other in other_langs:
-            assert not (resolved == other or resolved.startswith(f"{other}/")), (
-                f"Sidebar on /{lang}/ leaked link '{href}' resolving to '{resolved}'"
+        assert len(parser.nav_links) >= min_links
+
+        for href in parser.nav_links:
+            if href.startswith(("#", "http://", "https://")):
+                continue
+            path = urlsplit(href).path
+            if not path:
+                continue
+            resolved = (
+                posixpath.normpath(path.lstrip("/"))
+                if path.startswith("/")
+                else posixpath.normpath(posixpath.join(base_dir, path))
             )
+            for other in other_langs:
+                assert not (resolved == other or resolved.startswith(f"{other}/")), (
+                    f"Sidebar on /{base_dir}/ leaked link '{href}' resolving to '{resolved}'"
+                )
 
 
 def test_search_index_covers_all_locales(built_site):
