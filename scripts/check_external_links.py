@@ -39,6 +39,12 @@ TLS_FALLBACK_HOSTS = {
     "www.ncl.org.br",
 }
 
+BOT_PROTECTED_HOSTS = {
+    "dl.acm.org",
+    "set.org.br",
+    "www.set.org.br",
+}
+
 HEAD_FALLBACK_STATUSES = (400, 403, 404, 405, 500, 501)
 
 USER_AGENT = "Mozilla/5.0 (compatible; ginga-org-br-link-checker/1.0; +https://ginga.org.br)"
@@ -233,6 +239,16 @@ def check_url(url, timeout=15.0, retries=2, host_semaphores=None, lock=None):
                             "error": None,
                         }
                     except urllib.error.HTTPError as get_exc:
+                        if get_exc.code == 403 and host in BOT_PROTECTED_HOSTS:
+                            return {
+                                "url": url,
+                                "ok": True,
+                                "status": 403,
+                                "final_url": final_url,
+                                "http_upgrade": False,
+                                "warning": "HTTP 403 bot-protected publisher",
+                                "error": None,
+                            }
                         last_status = get_exc.code
                         last_error = f"HTTP {get_exc.code}"
                     except Exception as get_err:

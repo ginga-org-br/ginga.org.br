@@ -84,6 +84,7 @@ nav = [
             ] },
             { "NCLua" = "pt/gingancl/nclua.md" },
             { "Jogos em NCLua" = "pt/gingancl/nclua-games.md" },
+            { "Multidispositivos" = "pt/gingancl/multidevice.md" },
         ] },
         { "Ginga-HTML5" = [
             { "Visão Geral" = "pt/gingahtml5/index.md" },
@@ -156,6 +157,7 @@ nav = [
             ] },
             { "NCLua" = "en/gingancl/nclua.md" },
             { "NCLua Games" = "en/gingancl/nclua-games.md" },
+            { "Multidevice" = "en/gingancl/multidevice.md" },
         ] },
         { "Ginga-HTML5" = [
             { "Overview" = "en/gingahtml5/index.md" },
@@ -228,6 +230,7 @@ nav = [
             ] },
             { "NCLua" = "es/gingancl/nclua.md" },
             { "Juegos en NCLua" = "es/gingancl/nclua-games.md" },
+            { "Multidispositivo" = "es/gingancl/multidevice.md" },
         ] },
         { "Ginga-HTML5" = [
             { "Descripción General" = "es/gingahtml5/index.md" },
