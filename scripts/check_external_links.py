@@ -41,6 +41,9 @@ TLS_FALLBACK_HOSTS = {
 
 BOT_PROTECTED_HOSTS = {
     "dl.acm.org",
+    "ieeexplore.ieee.org",
+    "oracle.com",
+    "www.oracle.com",
     "set.org.br",
     "www.set.org.br",
 }
@@ -211,6 +214,17 @@ def check_url(url, timeout=15.0, retries=2, host_semaphores=None, lock=None):
             except urllib.error.HTTPError as exc:
                 last_status = exc.code
                 final_url = exc.geturl() or url
+                final_host = (urllib.parse.urlsplit(final_url).hostname or "").lower()
+                if exc.code in (403, 418) and (host in BOT_PROTECTED_HOSTS or final_host in BOT_PROTECTED_HOSTS):
+                    return {
+                        "url": url,
+                        "ok": True,
+                        "status": exc.code,
+                        "final_url": final_url,
+                        "http_upgrade": False,
+                        "warning": f"HTTP {exc.code} bot-protected host",
+                        "error": None,
+                    }
                 if exc.code == 429:
                     retry_after = exc.headers.get("Retry-After") if exc.headers else None
                     if attempt < retries:
@@ -239,14 +253,15 @@ def check_url(url, timeout=15.0, retries=2, host_semaphores=None, lock=None):
                             "error": None,
                         }
                     except urllib.error.HTTPError as get_exc:
-                        if get_exc.code == 403 and host in BOT_PROTECTED_HOSTS:
+                        get_final_host = (urllib.parse.urlsplit(get_exc.geturl() or final_url).hostname or "").lower()
+                        if get_exc.code in (403, 418) and (host in BOT_PROTECTED_HOSTS or get_final_host in BOT_PROTECTED_HOSTS):
                             return {
                                 "url": url,
                                 "ok": True,
-                                "status": 403,
-                                "final_url": final_url,
+                                "status": get_exc.code,
+                                "final_url": get_exc.geturl() or final_url,
                                 "http_upgrade": False,
-                                "warning": "HTTP 403 bot-protected publisher",
+                                "warning": f"HTTP {get_exc.code} bot-protected host",
                                 "error": None,
                             }
                         last_status = get_exc.code
