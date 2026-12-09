@@ -1,11 +1,15 @@
 ---
-title: Ginga Documentation Portal
-description: Welcome to the documentation of Ginga middleware maintained by the TeleMidia lab.
+title: Ginga
+description: Ginga is the open-source middleware specification for the Brazilian Digital TV System (SBTVD) and TV 3.0, standardized by ABNT and recommended by ITU-T.
 ---
 
-# Ginga Documentation Portal
+# Ginga
 
-Welcome to the documentation of Ginga middleware maintained by the TeleMidia lab. Ginga is the open-source middleware specification for the Brazilian Digital TV System (SBTVD), standardized by ABNT and recommended by ITU-T.
+Ginga® is the open-source middleware specification for the Japanese-Brazilian Digital TV System (ISDB-TB / SBTVD), TV 3.0, and the ITU-T Recommendation for IPTV services, standardized by ABNT and developed by academia. As illustrated in the diagram below, the TV 3.0 Ginga application coding layer combines the Ginga Common Core, Ginga-specific services ([Ginga-NCL](gingancl/index.md) and [Ginga-HTML5](gingahtml5/index.md)), and Ginga CC WebServices to deliver interactive applications across associated local clients, stand-alone Smart TV apps, and external smart devices.
+
+![](/assets/tv30-ginga-architecture.svg){ style="display: block; margin: 0 auto; max-width: 760px; width: 100%; background-color: #ffffff; padding: 0.5rem; border-radius: 10px;" }
+
+*TV 3.0 Ginga application coding layer architecture, adapted from Marcelo F. Moreno et al., "[R&D Progress on TV 3.0 Application Coding Layer](https://www.set.org.br/ijbe/ed9/artigo1.pdf)", SET International Journal of Broadcast Engineering, Vol. 9, 2023 ([Excalidraw source](https://github.com/ginga-org-br/ginga.org.br/blob/main/docs/assets/tv30-ginga-architecture.excalidraw)).*
 
 ## Subsystems
 
@@ -34,16 +38,6 @@ Welcome to the documentation of Ginga middleware maintained by the TeleMidia lab
     [:octicons-arrow-right-24: Learn more](https://www.oracle.com/java/technologies/javatv.html)
 
 </div>
-
-Ginga® is the middleware of the Japanese-Brazilian Digital TV System (ISDB-TB) and ITU-T Recommendation for IPTV services. Ginga is made up by a set of standardized technologies and Brazilian innovations that make it the most advanced middleware specification.
-
-[Ginga-NCL](gingancl/index.md) Presentation Environment is the required logical subsystem of Ginga, responsible for running [NCL](gingancl/index.md) applications. Applications are delivered to Ginga-NCL by the "Ginga Common Core" (Ginga-CC) subsystem.
-
-The Ginga architecture allows for optional extensions. For example, the Ginga-J execution engine, responsible for running Java applications. Connected or Broadband TV may also define extensions to implement its services. IPTV specific services, such as VoD, datacasting, etc. are examples of other possible extensions. Ginga offers NCL services to all extensions by a well-defined API.
-
-Ginga allows for extensions targeting the DTV domain, among them: extensions for IPTV services, for Broadband TV, and the Ginga-J environment.
-
-Ginga was developed by [Telemídia Lab](https://telemidia.puc-rio.br/) from [PUC-Rio](https://www.puc-rio.br/) and [LAViD](https://www.ci.ufpb.br/lavid/) from [UFPB](https://www.ufpb.br/). Use this site to obtain all official information related to Ginga.
 
 ## Why the name Ginga?
 

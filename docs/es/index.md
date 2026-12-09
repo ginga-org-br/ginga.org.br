@@ -1,11 +1,15 @@
 ---
-title: Portal de Documentación de Ginga
-description: Bienvenido a la documentación del middleware Ginga mantenida por el laboratorio TeleMídia.
+title: Ginga
+description: Ginga es la especificación abierta de middleware del Sistema Brasileño de TV Digital (SBTVD) y de la TV 3.0, estandarizada por ABNT y recomendada por la ITU-T.
 ---
 
-# Portal de Documentación de Ginga
+# Ginga
 
-Bienvenido a la documentación del middleware Ginga mantenida por el laboratorio TeleMídia. Ginga es la especificación de middleware para el Sistema Brasileiro de TV Digital (SBTVD), estandarizada por ABNT y recomendada por la ITU-T.
+Ginga® es la especificación abierta de middleware del Sistema Nipo-Brasileño de TV Digital (ISDB-TB / SBTVD), de la TV 3.0 y de la Recomendación ITU-T para servicios de IPTV, estandarizada por ABNT y desarrollada por la academia. Como se ilustra en el diagrama siguiente, la capa de codificación de aplicaciones Ginga en TV 3.0 combina el Núcleo Común Ginga (Ginga Common Core), servicios específicos de Ginga ([Ginga-NCL](gingancl/index.md) y [Ginga-HTML5](gingahtml5/index.md)) y Ginga CC WebServices para ejecutar aplicaciones interactivas en clientes locales asociados, aplicaciones independientes de Smart TV y dispositivos inteligentes externos.
+
+![](/assets/tv30-ginga-architecture.svg){ style="display: block; margin: 0 auto; max-width: 760px; width: 100%; background-color: #ffffff; padding: 0.5rem; border-radius: 10px;" }
+
+*Arquitectura de la capa de codificación de aplicaciones Ginga para TV 3.0, adaptada de Marcelo F. Moreno et al., "[R&D Progress on TV 3.0 Application Coding Layer](https://www.set.org.br/ijbe/ed9/artigo1.pdf)", SET International Journal of Broadcast Engineering, Vol. 9, 2023 ([fuente Excalidraw](https://github.com/ginga-org-br/ginga.org.br/blob/main/docs/assets/tv30-ginga-architecture.excalidraw)).*
 
 ## Subsistemas
 
@@ -34,16 +38,6 @@ Bienvenido a la documentación del middleware Ginga mantenida por el laboratorio
     [:octicons-arrow-right-24: Más información](https://www.oracle.com/java/technologies/javatv.html)
 
 </div>
-
-Ginga® es el nombre del Middleware Abierto del Sistema Nipo-Brasileño de TV Digital (ISDB-TB). Ginga está formado por un conjunto de tecnologías estandarizadas e innovaciones brasileñas que lo convierten en la especificación de middleware más avanzada.
-
-El ambiente de presentación [Ginga-NCL](gingancl/index.md) es el subsistema lógico necesario de Ginga, responsable de la ejecución de aplicaciones [NCL](gingancl/index.md). Las aplicaciones se entregan en el Ginga-NCL por el subsistema "Núcleo Común Ginga" (Ginga-CC).
-
-La arquitectura Ginga permite extensiones opcionales. Por ejemplo, el ambiente de ejecución Ginga-J, el responsable de la ejecución de aplicaciones Java. Televisiones Conectadas también pueden definir extensiones para implementar sus servicios. Los servicios de IPTV específicos, tales como video bajo demanda, difusión de datos, etc., son ejemplos de otras posibles extensiones. Ginga ofrece servicios NCL a todas las extensiones a través de una API bien definida.
-
-Ginga permite extensiones dirigidas a la TV digital, entre ellas: las extensiones para los servicios de IPTV, para la TV conectada, y el ambiente Ginga-J.
-
-Ginga es el resultado del desarrollo de proyectos de investigación coordinados por los laboratorios [Telemídia](https://telemidia.puc-rio.br/) en la [PUC-Rio](https://www.puc-rio.br/) y [LAViD](https://www.ci.ufpb.br/lavid/) en la [UFPB](https://www.ufpb.br/). Toda la información oficial sobre el Ginga tener referencias en este sitio.
 
 ## ¿Por qué el nombre Ginga?
 
