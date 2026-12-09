@@ -1,4 +1,5 @@
 *[NCL]: Nested Context Language
+*[NCL360]: Linguagem declarativa para cenas imersivas em 360 graus em aplicações Ginga-NCL de TV 3.0
 *[IPTV]: Internet Protocol Television
 *[ISDB-TB]: Integrated Services Digital Broadcasting - Terrestrial Broadband
 *[VoD]: Video on Demand
