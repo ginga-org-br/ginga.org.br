@@ -5,7 +5,11 @@ description: How Ginga-HTML5 applications integrate with Ginga-CC-WebServices (A
 
 # Ginga-CC WebServices Integration
 
-Explore the Ginga-CC WebServices example below:
+HTML5 applications running on Ginga interact with broadcast resources, receiver settings, media players, and companion devices through **Ginga-CC-WebServices** (ABNT NBR 15606-11), which standardizes the Common Core REST and WebSocket APIs exposed to interactive TV applications.
+
+## Examples
+
+The interactive `current_service.html` example below demonstrates how an HTML5 application queries the Ginga Common Core WebServices endpoint to inspect metadata about the currently tuned broadcast service:
 
 <div class="ginga-playground-container">
 
@@ -21,9 +25,3 @@ Explore the Ginga-CC WebServices example below:
 </iframe>
 
 </div>
-
-HTML5 applications running on Ginga interact with broadcast resources, receiver settings, media players, and companion devices through **Ginga-CC-WebServices** (ABNT NBR 15606-11), which standardizes the Common Core REST and WebSocket APIs exposed to interactive TV applications.
-
-## Example: Querying the Current Service
-
-The interactive `current_service.html` example above demonstrates how an HTML5 application queries the Ginga Common Core WebServices endpoint to inspect metadata about the currently tuned broadcast service.

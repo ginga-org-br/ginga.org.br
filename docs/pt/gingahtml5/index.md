@@ -5,7 +5,11 @@ description: Visão geral do Ginga-HTML5 (ABNT NBR 15606-10), o perfil padroniza
 
 # Ginga-HTML5
 
-Explore o exemplo de Ginga-HTML5 abaixo:
+O **Ginga-HTML5** é o ambiente de apresentação baseado em tecnologias web do middleware Ginga, especificado pela **ABNT NBR 15606-10** ([Normas](../standards.md)). Em vez de definir extensões proprietárias, a norma estabelece um subconjunto padronizado de HTML5, CSS e APIs JavaScript voltado à interoperabilidade de aplicações interativas em receptores de TV 2.5 e TV 3.0.
+
+## Exemplos
+
+Explore o exemplo de Ginga-HTML5 abaixo no Ginga Playground:
 
 <div class="ginga-playground-container">
 
@@ -21,8 +25,6 @@ Explore o exemplo de Ginga-HTML5 abaixo:
 </iframe>
 
 </div>
-
-O **Ginga-HTML5** é o ambiente de apresentação baseado em tecnologias web do middleware Ginga, especificado pela **ABNT NBR 15606-10** ([Normas](../standards.md)). Em vez de definir extensões proprietárias, a norma estabelece um subconjunto padronizado de HTML5, CSS e APIs JavaScript voltado à interoperabilidade de aplicações interativas em receptores de TV 2.5 e TV 3.0.
 
 ## Perfil Técnico Suportado
 

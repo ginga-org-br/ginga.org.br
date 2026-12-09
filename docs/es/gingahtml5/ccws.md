@@ -5,7 +5,11 @@ description: Cómo las aplicaciones Ginga-HTML5 se integran con las APIs REST y 
 
 # Integración con Ginga-CC WebServices
 
-Explore el ejemplo de Ginga-CC WebServices a continuación:
+Las aplicaciones HTML5 ejecutadas en Ginga interactúan con los recursos de radiodifusión, ajustes del receptor, reproductores multimedia y dispositivos secundarios mediante **Ginga-CC-WebServices** (ABNT NBR 15606-11), que estandariza las APIs REST y WebSocket expuestas por el núcleo común de Ginga.
+
+## Ejemplos
+
+El ejemplo interactivo `current_service.html` a continuación demuestra cómo una aplicación HTML5 consulta el endpoint de Ginga Common Core WebServices para inspeccionar los metadatos del servicio de radiodifusión sintonizado actualmente:
 
 <div class="ginga-playground-container">
 
@@ -21,9 +25,3 @@ Explore el ejemplo de Ginga-CC WebServices a continuación:
 </iframe>
 
 </div>
-
-Las aplicaciones HTML5 ejecutadas en Ginga interactúan con los recursos de radiodifusión, ajustes del receptor, reproductores multimedia y dispositivos secundarios mediante **Ginga-CC-WebServices** (ABNT NBR 15606-11), que estandariza las APIs REST y WebSocket expuestas por el núcleo común de Ginga.
-
-## Ejemplo: Consultando el Servicio Actual
-
-El ejemplo interactivo `current_service.html` anterior demuestra cómo una aplicación HTML5 consulta el endpoint de Ginga Common Core WebServices para inspeccionar los metadatos del servicio de radiodifusión sintonizado actualmente.
