@@ -1,4 +1,4 @@
-.PHONY: help deps test build build-playground check-links serve serve-local-gingaf zip deploy analytics clean
+.PHONY: help deps test build build-playground update-gingaf check-links serve serve-local-gingaf zip deploy analytics clean
 
 CATALOG_URL ?= https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/catalog.json
 LOCAL_CATALOG ?= ../gingaf/examples/catalog.json
@@ -12,6 +12,7 @@ help:
 	@echo "  deps             - Setup project and install dependencies"
 	@echo "  test             - Run unit tests"
 	@echo "  build-playground - Generate NCL handbook playground embeds from catalog.json"
+	@echo "  update-gingaf    - Update pinned @ginga-org-br/gingaf CDN version to latest npm release"
 	@echo "  build            - Build the site"
 	@echo "  check-links      - Verify external links and playground app URLs in built site"
 	@echo "  serve              - Serve the site locally with a development server"
@@ -30,6 +31,9 @@ test:
 
 build-playground:
 	python scripts/build_playground.py --catalog-url "$(CATALOG_URL)" --local-catalog "$(LOCAL_CATALOG)"
+
+update-gingaf:
+	python scripts/update_gingaf.py $(if $(GINGAF_VERSION),--version "$(GINGAF_VERSION)")
 
 build:
 	python -m zensical build
