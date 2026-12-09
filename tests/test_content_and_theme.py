@@ -422,7 +422,7 @@ def test_sidebar_sections_and_pinned_media_link_visible(browser, site_server):
         context.close()
 
 
-def test_deploy_folder_script_validates_mount_and_invokes_rsync(monkeypatch, tmp_path):
+def test_deploy_folder_script_validates_mount_and_invokes_rclone(monkeypatch, tmp_path):
     df = load_deploy_folder_module()
     assert df.deploy_folder("") == 1
 
@@ -441,10 +441,19 @@ def test_deploy_folder_script_validates_mount_and_invokes_rsync(monkeypatch, tmp
     rc = df.deploy_folder("/mnt/ftpes/public_html", site_dir=tmp_path / "site")
     assert rc == 0
     assert len(recorded_cmds) == 1
-    assert recorded_cmds[0][:3] == ["rsync", "-rlptcO", "--delete-after"]
+    assert recorded_cmds[0][:2] == ["rclone", "sync"]
+    assert "--size-only" in recorded_cmds[0]
+    assert "--delete-after" in recorded_cmds[0]
     assert "--exclude" not in recorded_cmds[0]
     assert "/gingaf" not in recorded_cmds[0]
-    assert recorded_cmds[0][-1] == "/mnt/ftpes/public_html"
+    assert recorded_cmds[0][3] == "/mnt/ftpes/public_html"
+
+    monkeypatch.setattr(df, "find_mount_dir", lambda p: None)
+    rc_remote = df.deploy_folder("telemidia:public_html_ginga", site_dir=tmp_path / "site")
+    assert rc_remote == 0
+    assert len(recorded_cmds) == 2
+    assert recorded_cmds[1][:2] == ["rclone", "sync"]
+    assert recorded_cmds[1][3] == "telemidia:public_html_ginga"
 
 
 def test_no_legacy_dokuwiki_markup_or_broken_syntax_tables():

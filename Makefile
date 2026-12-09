@@ -26,7 +26,7 @@ help:
 	@echo "  serve              - Serve the site locally with a development server"
 	@echo "  serve-local-gingaf - Build and serve site locally using local gingaf.min.js CDN"
 	@echo "  zip              - Build and package site directory into site.zip"
-	@echo "  deploy           - Build, test, check links, and deploy site via rsync"
+	@echo "  deploy           - Build, test, check links, and deploy site via rclone"
 	@echo "  analytics        - Open Google Analytics statistics in browser"
 	@echo "  clean            - Cleanup built site and cache files"
 
