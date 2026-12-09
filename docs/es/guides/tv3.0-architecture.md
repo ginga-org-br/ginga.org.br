@@ -237,7 +237,7 @@ var TV3 = (function(){
 # Arquitectura de la TV 3.0
 
 <section class="tv3-hero">
-<p class="tv3-byline"><span>Por <b>Carlos Eduardo Coelho Batista</b> (LAViD / UFPB)</span><span class="sep">·</span><span>Basado en las ABNT NBR 25601–25609:2025 (DTV+)</span></p>
+<p class="tv3-byline"><span>Por <b>Carlos Eduardo Coelho Batista</b> (UFPB)</span><span class="sep">·</span><span>Basado en las ABNT NBR 25601–25609:2025 (DTV+)</span></p>
 <p class="tv3-hero-sub">La TV brasileña se convirtió en una pila de red.</p>
 <p class="tv3-lead">Cheat sheet de la TV 3.0 para quienes desarrollan aplicaciones y operan la cabecera de transmisión. Los conceptos en orden de lectura, con ocho infografías animadas donde la secuencia importa y la referencia normativa que sustenta cada afirmación.</p>
 <p class="tv3-layers" aria-label="Leyenda de capas"><span><i style="background:var(--phy)"></i>Física</span><span><i style="background:var(--tr)"></i>Transporte</span><span><i style="background:var(--sig)"></i>Señalización</span><span><i style="background:var(--app)"></i>Aplicación</span><span><i style="background:var(--alr)"></i>Alerta</span></p>

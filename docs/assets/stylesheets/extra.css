@@ -376,3 +376,26 @@ table td, table th {
         display: none;
     }
 }
+
+.ginga-timeline-img {
+    display: block;
+    width: auto;
+    height: 155px;
+    max-width: 280px;
+    object-fit: contain;
+    background: #ffffff;
+    padding: 0.3rem;
+    border-radius: 6px;
+}
+
+.ginga-timeline-img-pair {
+    display: inline-block;
+    vertical-align: middle;
+    width: auto;
+    height: 135px;
+    max-width: 135px;
+    object-fit: contain;
+    background: #ffffff;
+    padding: 0.25rem;
+    border-radius: 6px;
+}

@@ -1,6 +1,6 @@
 ---
 title: "Guias"
-description: Guias técnicos, arquitetura da TV 3.0 e glossário pesquisável do ecossistema Ginga e TV 3.0.
+description: Guias técnicos, arquitetura da TV 3.0, tutorial de NCLua e retrospectiva acadêmica do Ginga.
 ---
 
 # Guias
@@ -11,16 +11,20 @@ Guias técnicos e referências arquiteturais sobre o ecossistema Ginga e a TV Di
 
 - __Arquitetura da TV 3.0__
 
-    Por **Carlos Eduardo Coelho Batista** (LAViD / UFPB) · Baseado nas ABNT NBR 25601–25609:2025 (DTV+).
-
-    Cheat sheet da TV 3.0 para quem constrói aplicações e opera a retaguarda de transmissão, com infográficos animados e referências normativas cobrindo camada física, transporte IP, sinalização, aplicações e serviços transversais.
+    Guia rápido da arquitetura da TV 3.0 (ABNT NBR 25601–25609) com infográficos interativos.<br>*Por Carlos Eduardo Coelho Batista (UFPB)*
 
     [:octicons-arrow-right-24: Ler guia](tv3.0-architecture.md)
 
-- __Glossário Ginga & TV 3.0__
+- __Tutorial de NCLua__
 
-    Referência pesquisável de siglas e termos do middleware Ginga (ISDB-Tb / TV 2.5) e da TV 3.0 (DTV+), cobrindo camada física RF, transporte IP ROUTE/DASH, sinalização LLS/SLS, codecs, alertas e privacidade.
+    Guia passo a passo de NCLua com seis exemplos práticos sobre eventos, `canvas` e TCP.<br>*Por Francisco Sant'Anna (UERJ)*
 
-    [:octicons-arrow-right-24: Consultar glossário](glossary.md)
+    [:octicons-arrow-right-24: Acessar tutorial](../gingancl/nclua/tutorial.md)
+
+- __Retrospectiva das Implementações Acadêmicas do Ginga__
+
+    Linha do tempo das implementações acadêmicas do Ginga de 1998 até hoje.<br>*Por Alan Guedes (University of Reading)*
+
+    [:octicons-arrow-right-24: Ler guia](history-academic-ginga.md)
 
 </div>

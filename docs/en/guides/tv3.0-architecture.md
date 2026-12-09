@@ -237,7 +237,7 @@ var TV3 = (function(){
 # TV 3.0 Architecture
 
 <section class="tv3-hero">
-<p class="tv3-byline"><span>By <b>Carlos Eduardo Coelho Batista</b> (LAViD / UFPB)</span><span class="sep">·</span><span>Based on ABNT NBR 25601–25609:2025 (DTV+)</span></p>
+<p class="tv3-byline"><span>By <b>Carlos Eduardo Coelho Batista</b> (UFPB)</span><span class="sep">·</span><span>Based on ABNT NBR 25601–25609:2025 (DTV+)</span></p>
 <p class="tv3-hero-sub">Brazilian TV has become a network stack.</p>
 <p class="tv3-lead">TV 3.0 cheat sheet for application developers and broadcast headend operators. Concepts in reading order, with eight animated infographics where sequence matters, and the normative reference backing every claim.</p>
 <p class="tv3-layers" aria-label="Layer legend"><span><i style="background:var(--phy)"></i>Physical</span><span><i style="background:var(--tr)"></i>Transport</span><span><i style="background:var(--sig)"></i>Signaling</span><span><i style="background:var(--app)"></i>Application</span><span><i style="background:var(--alr)"></i>Alert</span></p>
