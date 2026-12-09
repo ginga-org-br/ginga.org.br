@@ -1,0 +1,25 @@
+<!--
+XML Schema for the NCL modules
+
+This is NCL
+Copyright: 2005 PUC-RIO/LABORATORIO TELEMIDIA, All Rights Reserved.
+See http://www.telemidia.puc-rio.br
+
+Public URI: http://www.ncl.org.br/NCL3.1/modules/NCL31CausalConnector.xsd
+Author: TeleMidia Laboratory
+Revision: 30/06/2013
+
+Schema for the NCL Causal Connector module namespace.
+-->
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+  xmlns:causalConnector="http://www.ncl.org.br/NCL3.1/CausalConnector"
+  targetNamespace="http://www.ncl.org.br/NCL3.1/CausalConnector"
+  elementFormDefault="qualified" attributeFormDefault="unqualified" >
+
+<complexType name="causalConnectorPrototype">
+  <attribute name="id" type="ID" use="required"/>
+</complexType>
+
+  <!-- declare global elements in this module -->
+<element name="causalConnector" type="causalConnector:causalConnectorPrototype"/>
+</schema>

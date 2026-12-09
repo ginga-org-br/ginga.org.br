@@ -1,0 +1,41 @@
+<!--
+XML Schema for the NCL modules
+
+This is NCL
+
+Public URI: http://www.ncl.org.br/NCL4.0/modules/NCL40Effect.xsd
+Author: MidiaCom Laboratory
+Revision: 20/11/2023
+
+Schema for the NCL User module namespace.
+-->
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+  xmlns:user="http://www.ncl.org.br/NCL4.0/User"
+  targetNamespace="http://www.ncl.org.br/NCL4.0/User"
+  elementFormDefault="qualified" attributeFormDefault="unqualified" >
+
+  <complexType name="userBasePrototype">
+     <attribute name="id" type="ID" use="optional"/>                      
+  </complexType>
+
+  <complexType name="userParamPrototype">
+    <attribute name="name" type="string" use="required" />
+    <attribute name="value" type="string" use="required"/>
+  </complexType>
+ 
+  <complexType name="userProfilePrototype">
+    <sequence minOccurs="0" maxOccurs="unbounded">
+      <element ref="user:userParam"/>
+    </sequence>
+    <attribute name="id" type="ID" use="required"/>
+    <attribute name="min" type="int" use="optional"/>
+    <attribute name="max" type="int" use="optional"/>
+    <attribute name="src" type="string" use="required"/>   
+  </complexType>
+  
+ <!-- declare global elements in this module -->
+  <element name="userBase" type="user:userBasePrototype"/>
+  <element name="userParam" type="user:userParamPrototype"/>
+  <element name="userProfile" type="user:userProfilePrototype"/>
+  
+</schema>

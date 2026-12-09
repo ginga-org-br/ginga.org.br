@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ncl.org.br/NCL4.0/user.schema.json",
+  "description": "Language to select User Profiles in a TV receiver",
+
+  "oneOf": [
+    { "$ref": "#/$defs/expression" },
+	
+    {
+      "type": "object",
+      "properties": {
+        "and": {
+          "type": "array",
+          "items": { "$ref": "#" },
+          "minItems": 2,
+          "uniqueItems": true
+        }
+      },
+      "required": ["and"],
+      "additionalProperties": false
+    },
+	
+    {
+      "type": "object",
+      "properties": {
+        "or": {
+          "type": "array",
+          "items": { "$ref": "#" },
+          "minItems": 2,
+          "uniqueItems": true
+        }
+      },
+      "required": ["or"],
+      "additionalProperties": false
+    }
+  ],
+  
+  "$defs": {
+    "expression": {
+      "type": "object",
+      "properties": {
+        "attribute": { "type": "string" },
+        "comparator": {
+          "type": "string",
+          "enum": ["eq", "neq", "lt", "lte", "gt", "gte"]
+        },
+        "value": { "type": "string" }
+      },
+      "required": ["attribute", "comparator", "value"],
+      "additionalProperties": false
+    }
+  }
+}

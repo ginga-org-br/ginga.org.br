@@ -1,0 +1,27 @@
+<!--
+XML Schema for the NCL modules
+
+This is NCL
+
+Public URI: http://www.ncl.org.br/NCL4.0/modules/NCL40Effect.xsd
+Author: MidiaCom Laboratory
+Revision: 20/11/2023
+
+Schema for the NCL Effect module namespace.
+-->
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+  xmlns:effect="http://www.ncl.org.br/NCL4.0/Effect"
+  targetNamespace="http://www.ncl.org.br/NCL4.0/Effect"
+  elementFormDefault="qualified" attributeFormDefault="unqualified" >
+
+
+ <complexType name="effectPrototype">
+    <attribute name="id" type="ID" use="required"/>
+    <attribute name="type" type="string" use="required"/>            
+ </complexType>
+
+
+  <!-- declare global elements in this module -->
+  <element name="effect" type="effect:effectPrototype"/>
+
+</schema>

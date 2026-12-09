@@ -1,0 +1,307 @@
+<!--
+XML Schema for the NCL Language
+
+This is NCL
+Copyright: 2005 PUC-RIO/LABORATORIO TELEMIDIA, All Rights Reserved.
+See http://www.telemidia.puc-rio.br
+
+Public URI: http://www.ncl.org.br/NCL3.1/profiles/NCL31RawDTV.xsd
+Author: TeleMidia Laboratory
+Revision: 30/06/2013
+-->
+
+<schema xmlns="http://www.w3.org/2001/XMLSchema" 
+  xmlns:compositeInterface="http://www.ncl.org.br/NCL3.1/CompositeNodeInterface"
+  xmlns:causalConnectorFunctionality="http://www.ncl.org.br/NCL3.1/CausalConnectorFunctionality"
+  xmlns:connectorBase="http://www.ncl.org.br/NCL3.1/ConnectorBase"
+  xmlns:connectorCausalExpression="http://www.ncl.org.br/NCL3.1/ConnectorCausalExpression"
+  xmlns:context="http://www.ncl.org.br/NCL3.1/Context"
+  xmlns:entityReuse="http://www.ncl.org.br/NCL3.1/EntityReuse"
+  xmlns:extendedEntityReuse="http://www.ncl.org.br/NCL3.1/ExtendedEntityReuse"
+  xmlns:layout="http://www.ncl.org.br/NCL3.1/Layout"
+  xmlns:linking="http://www.ncl.org.br/NCL3.1/Linking"
+  xmlns:media="http://www.ncl.org.br/NCL3.1/Media"
+  xmlns:mediaAnchor="http://www.ncl.org.br/NCL3.1/MediaContentAnchor"
+  xmlns:propertyAnchor="http://www.ncl.org.br/NCL3.1/PropertyAnchor"
+  xmlns:structure="http://www.ncl.org.br/NCL3.1/Structure"
+  xmlns:metainformation="http://www.ncl.org.br/NCL3.1/Metainformation"
+  xmlns:profile="http://www.ncl.org.br/NCL3.1/RawDTVProfile"
+  targetNamespace="http://www.ncl.org.br/NCL3.1/RawDTVProfile"
+  elementFormDefault="qualified" attributeFormDefault="unqualified" >
+  
+  <!-- import the definitions in the modules namespaces -->   
+  <import namespace="http://www.ncl.org.br/NCL3.1/CompositeNodeInterface"
+    schemaLocation="http://www.ncl.org.br/NCL3.1/modules/NCL31CompositeNodeInterface.xsd"/>
+  <import namespace="http://www.ncl.org.br/NCL3.1/CausalConnectorFunctionality" 
+    schemaLocation="http://www.ncl.org.br/NCL3.1/modules/NCL31CausalConnectorFunctionality.xsd"/>
+  <import namespace="http://www.ncl.org.br/NCL3.1/ConnectorBase" 
+    schemaLocation="http://www.ncl.org.br/NCL3.1/modules/NCL31ConnectorBase.xsd"/>
+  <import namespace="http://www.ncl.org.br/NCL3.1/ConnectorCausalExpression" 
+    schemaLocation="http://www.ncl.org.br/NCL3.1/modules/NCL31ConnectorCausalExpression.xsd"/>
+  <import namespace="http://www.ncl.org.br/NCL3.1/Context" 
+    schemaLocation="http://www.ncl.org.br/NCL3.1/modules/NCL31Context.xsd"/>
+  <import namespace="http://www.ncl.org.br/NCL3.1/EntityReuse" 
+    schemaLocation="http://www.ncl.org.br/NCL3.1/modules/NCL31EntityReuse.xsd"/>
+  <import namespace="http://www.ncl.org.br/NCL3.1/ExtendedEntityReuse" 
+    schemaLocation="http://www.ncl.org.br/NCL3.1/modules/NCL31ExtendedEntityReuse.xsd"/>
+  <import namespace="http://www.ncl.org.br/NCL3.1/Layout"
+    schemaLocation="http://www.ncl.org.br/NCL3.1/modules/NCL31Layout.xsd"/>
+  <import namespace="http://www.ncl.org.br/NCL3.1/Linking" 
+    schemaLocation="http://www.ncl.org.br/NCL3.1/modules/NCL31Linking.xsd"/>
+  <import namespace="http://www.ncl.org.br/NCL3.1/Media" 
+    schemaLocation="http://www.ncl.org.br/NCL3.1/modules/NCL31Media.xsd"/>
+  <import namespace="http://www.ncl.org.br/NCL3.1/MediaContentAnchor" 
+    schemaLocation="http://www.ncl.org.br/NCL3.1/modules/NCL31MediaContentAnchor.xsd"/>   
+  <import namespace="http://www.ncl.org.br/NCL3.1/PropertyAnchor" 
+    schemaLocation="http://www.ncl.org.br/NCL3.1/modules/NCL31PropertyAnchor.xsd"/>
+  <import namespace="http://www.ncl.org.br/NCL3.1/Structure" 
+    schemaLocation="http://www.ncl.org.br/NCL3.1/modules/NCL31Structure.xsd"/>
+  <import namespace="http://www.ncl.org.br/NCL3.1/Metainformation"
+   schemaLocation="http://www.ncl.org.br/NCL3.1/modules/NCL31Metainformation.xsd"/>
+
+
+  <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
+  <!-- Structure                                                   -->
+  <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
+  <!-- extends ncl element -->
+
+  <element name="ncl" substitutionGroup="structure:ncl"/>
+
+  <!-- extends head element -->
+
+  <complexType name="headType">
+    <complexContent>
+      <extension base="structure:headPrototype">
+        <all>
+          <element ref="profile:regionBase" minOccurs="0" maxOccurs="unbounded"/>
+          <element ref="profile:connectorBase" minOccurs="0" maxOccurs="1"/>
+        </all>
+      </extension>
+    </complexContent>
+  </complexType> 
+
+  <element name="head" type="profile:headType" substitutionGroup="structure:head"/>
+
+  <!-- extends body element -->
+
+  <complexType name="bodyType">
+    <complexContent>
+      <extension base="structure:bodyPrototype">
+        <choice minOccurs="0" maxOccurs="unbounded">
+          <group ref="profile:contextInterfaceElementGroup"/>
+          <element ref="profile:media"/>
+          <element ref="profile:context"/>
+          <element ref="profile:link"/>
+        </choice>
+      </extension>
+    </complexContent>
+  </complexType>
+
+  <element name="body" type="profile:bodyType" substitutionGroup="structure:body"/>
+
+  <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
+  <!-- Layout                                                      -->
+  <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
+  <!-- extends regionBase element -->
+
+  <complexType name="regionBaseType">
+    <complexContent>
+      <extension base="layout:regionBasePrototype">
+        <choice minOccurs="0" maxOccurs="1">
+          <element ref="profile:metadata"/>
+        </choice>  
+      </extension>
+    </complexContent>
+  </complexType>
+
+  <element name="regionBase" type="profile:regionBaseType" substitutionGroup="layout:regionBase"/>
+  <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
+  <!-- Media                                                       -->
+  <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
+  <!-- extends Media elements -->
+
+  <!-- media interface element groups -->
+  <group name="mediaInterfaceElementGroup">
+    <choice>
+      <element ref="profile:area"/>
+      <element ref="profile:property"/>
+    </choice>
+  </group>
+
+  <complexType name="mediaType">
+    <complexContent>
+      <extension base="media:mediaPrototype">
+        <choice minOccurs="0" maxOccurs="unbounded">
+          <group ref="profile:mediaInterfaceElementGroup"/>
+        </choice>            
+        <attributeGroup ref="entityReuse:entityReuseAttrs"/>       
+        <attributeGroup ref="extendedEntityReuse:extendedEntityReuseAttrs"/>  
+      </extension>
+    </complexContent>
+  </complexType>
+
+  <element name="media" type="profile:mediaType" substitutionGroup="media:media"/>
+  
+  <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
+  <!-- Context                                                     -->
+  <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
+  <!-- extends context element -->
+
+  <!-- composite node interface element groups -->
+  <group name="contextInterfaceElementGroup">
+    <choice>
+      <element ref="profile:port"/>
+      <element ref="profile:property"/>
+    </choice>
+  </group>
+
+  <complexType name="contextType">
+    <complexContent>
+      <extension base="context:contextPrototype">
+        <choice minOccurs="0" maxOccurs="unbounded">
+          <group ref="profile:contextInterfaceElementGroup"/>
+          <element ref="profile:media"/>
+          <element ref="profile:context"/>
+          <element ref="profile:link"/>
+          <element ref="profile:meta"/>
+          <element ref="profile:metadata"/>
+        </choice>
+        <attributeGroup ref="entityReuse:entityReuseAttrs"/>
+      </extension>
+    </complexContent>
+  </complexType>
+
+  <element name="context" type="profile:contextType" substitutionGroup="context:context"/>
+
+  <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
+  <!-- MediaContentAnchor                                          -->
+  <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
+  <!-- extends area element -->
+
+  <complexType name="componentAnchorType">
+    <complexContent>
+      <extension base="mediaAnchor:componentAnchorPrototype">
+      </extension>
+    </complexContent>
+  </complexType>
+
+  <element name="area" type="profile:componentAnchorType" substitutionGroup="mediaAnchor:area"/>
+
+  <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
+  <!-- CompositeNodeInterface                                      -->
+  <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
+  <!-- extends port element -->
+
+  <complexType name="compositeNodePortType">
+    <complexContent>
+      <extension base="compositeInterface:compositeNodePortPrototype">
+      </extension>
+    </complexContent>
+  </complexType>
+
+  <element name="port" type="profile:compositeNodePortType" substitutionGroup="compositeInterface:port"/>
+
+  <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
+  <!-- PropertyAnchor                                              -->
+  <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
+  <!-- extends property element -->
+
+  <complexType name="propertyAnchorType">
+    <complexContent>
+      <extension base="propertyAnchor:propertyAnchorPrototype">
+      </extension>
+    </complexContent>
+  </complexType>
+
+  <element name="property" type="profile:propertyAnchorType" substitutionGroup="propertyAnchor:property"/>
+
+  <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
+  <!-- Linking                                                     -->
+  <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
+  
+  <!-- substitutes linkParam and bindParam elements -->
+  <element name="linkParam" substitutionGroup="linking:linkParam"/>
+  <element name="bindParam" substitutionGroup="linking:bindParam"/>
+  
+  <!-- extends bind element and link element, as a consequence-->
+
+  <complexType name="bindType">
+    <complexContent>
+      <extension base="linking:bindPrototype">
+      </extension>
+    </complexContent>
+  </complexType>
+
+  <element name="bind" type="profile:bindType" substitutionGroup="linking:bind"/>
+  
+  <!-- extends link element -->
+  <complexType name="linkType">
+    <complexContent>
+      <extension base="linking:linkPrototype">
+      </extension>
+    </complexContent>
+  </complexType>
+  
+  <element name="link" type="profile:linkType" substitutionGroup="linking:link"/>
+
+  <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
+  <!-- Connector                                                   -->
+  <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
+  <!-- extends connectorBase element -->
+
+    <complexType name="connectorBaseType">
+        <complexContent>
+            <extension base="connectorBase:connectorBasePrototype">
+              <choice minOccurs="0" maxOccurs="unbounded">
+                 <element ref="profile:causalConnector" />
+              </choice>
+            </extension>
+        </complexContent>
+    </complexType>
+
+    <complexType name="simpleActionType">
+      <complexContent>
+        <extension base="connectorCausalExpression:simpleActionPrototype">
+           <attributeGroup ref="animation:animationAttrs"/>           
+        </extension>
+      </complexContent>
+    </complexType>
+
+  <element name="connectorBase" type="profile:connectorBaseType" substitutionGroup="connectorBase:connectorBase"/>
+
+  <element name="causalConnector" substitutionGroup="causalConnectorFunctionality:causalConnector"/>
+
+  <element name="connectorParam" substitutionGroup="causalConnectorFunctionality:connectorParam"/>
+
+  <element name="simpleCondition" substitutionGroup="causalConnectorFunctionality:simpleCondition"/>
+
+  <element name="compoundCondition" substitutionGroup="causalConnectorFunctionality:compoundCondition"/>
+
+  <element name="simpleAction" type="profile:simpleActionType" substitutionGroup="causalConnectorFunctionality:simpleAction"/>
+
+  <element name="compoundAction" substitutionGroup="causalConnectorFunctionality:compoundAction"/>
+
+  <element name="assessmentStatement" substitutionGroup="causalConnectorFunctionality:assessmentStatement"/>
+
+  <element name="attributeAssessment" substitutionGroup="causalConnectorFunctionality:attributeAssessment"/>
+
+  <element name="valueAssessment" substitutionGroup="causalConnectorFunctionality:valueAssessment"/>
+
+  <element name="compoundStatement" substitutionGroup="causalConnectorFunctionality:compoundStatement"/>
+
+
+  <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
+  <!-- EntityReuse                                                 -->
+  <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
+
+  <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
+  <!-- ExtendedEntityReuse                                         -->
+  <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
+
+  <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
+  <!-- Metainformation                                             -->
+  <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
+ 
+  <element name="metadata" substitutionGroup="metainformation:metadata"/>
+  
+</schema>
