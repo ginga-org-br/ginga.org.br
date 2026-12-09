@@ -29,7 +29,9 @@ Welcome to the documentation of Ginga middleware maintained by the TeleMidia lab
 
 - __Ginga-J__
 
-    The historical procedural execution environment of Ginga for the Brazilian Digital Terrestrial Television System (SBTVD), based on Java technologies.
+    The deprecated procedural subsystem of Ginga based on Java.
+
+    [:octicons-arrow-right-24: Learn more](https://www.oracle.com/java/technologies/javatv.html)
 
 </div>
 

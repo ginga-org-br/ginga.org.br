@@ -29,7 +29,9 @@ Bienvenido a la documentación del middleware Ginga mantenida por el laboratorio
 
 - __Ginga-J__
 
-    El entorno de ejecución procedimental histórico del middleware Ginga para el Sistema Brasileño de Televisión Digital Terrestre (SBTVD), basado en la plataforma Java.
+    El subsistema procedimental obsoleto de Ginga basado en Java.
+
+    [:octicons-arrow-right-24: Más información](https://www.oracle.com/java/technologies/javatv.html)
 
 </div>
 
