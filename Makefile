@@ -1,4 +1,11 @@
-.PHONY: help deps test build build-playground update-gingaf check-links serve serve-local-gingaf zip deploy analytics clean
+.PHONY: help deps test build build-diagrams build-playground update-gingaf check-links serve serve-local-gingaf zip deploy analytics clean
+
+EXCALIDRAW_FILES := $(wildcard docs/assets/*.excalidraw)
+define render-excalidraw
+npx -y @excalidraw/cli render $(1) --out $(1:.excalidraw=.svg)
+python scripts/apply_excalidraw_styles.py $(1) $(1:.excalidraw=.svg)
+
+endef
 
 CATALOG_URL ?= https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/catalog.json
 LOCAL_CATALOG ?= ../gingaf/examples/catalog.json
@@ -11,6 +18,7 @@ help:
 	@echo "  help             - Show this help message"
 	@echo "  deps             - Setup project and install dependencies"
 	@echo "  test             - Run unit tests"
+	@echo "  build-diagrams   - Render Excalidraw diagrams in docs/assets to SVG"
 	@echo "  build-playground - Generate NCL handbook playground embeds from catalog.json"
 	@echo "  update-gingaf    - Update pinned @ginga-org-br/gingaf CDN version to latest npm release"
 	@echo "  build            - Build the site"
@@ -28,6 +36,9 @@ deps:
 
 test:
 	python -m pytest
+
+build-diagrams:
+	$(foreach f,$(EXCALIDRAW_FILES),$(call render-excalidraw,$(f)))
 
 build-playground:
 	python scripts/build_playground.py --catalog-url "$(CATALOG_URL)" --local-catalog "$(LOCAL_CATALOG)"
