@@ -9,17 +9,11 @@ Herramientas y reproductores para desarrollar y ejecutar aplicaciones Ginga en N
 
 <div class="grid cards" markdown>
 
-- :material-television-play: **gingaf**
+- :material-play-circle: **ginga-playground**
 
-    Reproductor Ginga multiplataforma compatible con **NCL, HTML5, CCWS y NCL360**.
+    Entorno de ejecución en línea para experimentar con aplicaciones Ginga, basado en [gingaf](https://github.com/ginga-org-br/gingaf) (reproductor NCL, HTML5, CCWS y NCL360).
 
-    [:octicons-arrow-right-24: GitHub](https://github.com/ginga-org-br/gingaf)
-
-- :material-virtual-reality: **Guaraná**
-
-    Reproductor NCL360 para escenas inmersivas interactivas en 360 grados para TV digital.
-
-    [:octicons-arrow-right-24: Página del proyecto](https://multisens.com.br/projetos/guarana)
+    [:octicons-arrow-right-24: Probar](/gingaf/playground/)
 
 - :material-microsoft-visual-studio-code: **ginga-code**
 
@@ -27,10 +21,16 @@ Herramientas y reproductores para desarrollar y ejecutar aplicaciones Ginga en N
 
     [:octicons-arrow-right-24: Marketplace](https://marketplace.visualstudio.com/items?itemName=ginga-org-br.ginga-code)
 
-- :material-play-circle: **ginga-playground**
+- :material-virtual-reality: **MultiSenS Guaraná**
 
-    Entorno de ejecución en línea para experimentar con aplicaciones Ginga (NCL, HTML5, CCWS y NCL360), basado en [gingaf](https://github.com/ginga-org-br/gingaf).
+    Reproductor de NCL360 basado en Unity para escenarios inmersivos.
 
-    [:octicons-arrow-right-24: Probar](/gingaf/playground/)
+    [:octicons-arrow-right-24: Página del proyecto](https://multisens.com.br/projetos/guarana)
+
+- :material-television-play: **MultiSenS Testbed**
+
+    Receptor de TV 3.0 para computadora orientado al estudio y experimentación con la capa de codificación de aplicaciones de la TV digital brasileña.
+
+    [:octicons-arrow-right-24: Página del testbed](https://multisens.com.br/TV30/)
 
 </div>
