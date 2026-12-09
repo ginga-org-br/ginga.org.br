@@ -7,7 +7,7 @@ description: O Ginga é a especificação aberta de middleware do Sistema Brasil
 
 Este portal é conduzido e mantido por [pesquisadores da academia](community.md) que trabalham com Ginga. As normas e documentos normativos oficiais são publicados pelo SBTVD e pela ITU-T (veja [Normas](standards.md)).
 
-Ginga® é a especificação aberta de middleware do Sistema Nipo-Brasileiro de TV Digital (ISDB-TB / SBTVD), da TV 3.0 e da Recomendação ITU-T para serviços IPTV, padronizada pela ABNT e desenvolvida pela academia. Como ilustrado no diagrama abaixo, a camada de codificação de aplicações Ginga na TV 3.0 integra o Núcleo Comum Ginga (Ginga Common Core), serviços específicos do Ginga ([Ginga-NCL](gingancl/index.md) e [Ginga-HTML5](gingahtml5/index.md)) e o Ginga CC WebServices para oferecer aplicações interativas em clientes locais associados, aplicações independentes de Smart TV e dispositivos externos.
+Ginga® é a especificação aberta de middleware do SBTVD 2.0, 2.5 e 3.0 e da Recomendação ITU-T para serviços IPTV, padronizada pela ABNT e desenvolvida pela academia. Como ilustrado no diagrama abaixo, a camada de codificação de aplicações Ginga na TV 3.0 integra o Núcleo Comum Ginga (Ginga Common Core), serviços específicos do Ginga ([Ginga-NCL](gingancl/index.md) e [Ginga-HTML5](gingahtml5/index.md)) e o Ginga CC WebServices para oferecer aplicações interativas em clientes locais associados, aplicações independentes de Smart TV e dispositivos externos.
 
 ![](/assets/tv30-ginga-architecture.svg){ style="display: block; margin: 0 auto; max-width: 760px; width: 100%; background-color: #ffffff; padding: 0.5rem; border-radius: 10px;" }
 
@@ -32,12 +32,6 @@ Ginga® é a especificação aberta de middleware do Sistema Nipo-Brasileiro de 
 - __Ginga-CC-WebServices__
 
     O subsistema de integração de Web Services do Ginga Common Core, definindo um conjunto comum de serviços REST e WebSocket para aplicações de TV digital interativa em diferentes plataformas receptoras.
-
-- __Ginga-J__
-
-    O subsistema procedimental descontinuado do Ginga baseado em Java.
-
-    [:octicons-arrow-right-24: Saiba mais](https://www.oracle.com/java/technologies/javatv.html)
 
 </div>
 

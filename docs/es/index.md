@@ -7,7 +7,7 @@ description: Ginga es la especificación abierta de middleware del Sistema Brasi
 
 Este portal es liderado y mantenido por [investigadores académicos](community.md) que trabajan con Ginga. Las normas y documentos normativos oficiales son publicados por SBTVD y la ITU-T (véase [Normas](standards.md)).
 
-Ginga® es la especificación abierta de middleware del Sistema Nipo-Brasileño de TV Digital (ISDB-TB / SBTVD), de la TV 3.0 y de la Recomendación ITU-T para servicios de IPTV, estandarizada por ABNT y desarrollada por la academia. Como se ilustra en el diagrama siguiente, la capa de codificación de aplicaciones Ginga en TV 3.0 combina el Núcleo Común Ginga (Ginga Common Core), servicios específicos de Ginga ([Ginga-NCL](gingancl/index.md) y [Ginga-HTML5](gingahtml5/index.md)) y Ginga CC WebServices para ejecutar aplicaciones interactivas en clientes locales asociados, aplicaciones independientes de Smart TV y dispositivos inteligentes externos.
+Ginga® es la especificación abierta de middleware de SBTVD 2.0, 2.5 y 3.0 y de la Recomendación ITU-T para servicios de IPTV, estandarizada por ABNT y desarrollada por la academia. Como se ilustra en el diagrama siguiente, la capa de codificación de aplicaciones Ginga en TV 3.0 combina el Núcleo Común Ginga (Ginga Common Core), servicios específicos de Ginga ([Ginga-NCL](gingancl/index.md) y [Ginga-HTML5](gingahtml5/index.md)) y Ginga CC WebServices para ejecutar aplicaciones interactivas en clientes locales asociados, aplicaciones independientes de Smart TV y dispositivos inteligentes externos.
 
 ![](/assets/tv30-ginga-architecture.svg){ style="display: block; margin: 0 auto; max-width: 760px; width: 100%; background-color: #ffffff; padding: 0.5rem; border-radius: 10px;" }
 
@@ -32,12 +32,6 @@ Ginga® es la especificación abierta de middleware del Sistema Nipo-Brasileño 
 - __Ginga-CC-WebServices__
 
     El subsistema de integración de servicios web de Ginga Common Core, que define servicios REST y WebSocket comunes para aplicaciones de televisión digital interactiva en distintas plataformas receptoras.
-
-- __Ginga-J__
-
-    El subsistema procedimental obsoleto de Ginga basado en Java.
-
-    [:octicons-arrow-right-24: Más información](https://www.oracle.com/java/technologies/javatv.html)
 
 </div>
 
