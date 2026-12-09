@@ -1,11 +1,15 @@
 ---
-title: Universities
-description: Universities contributing to the Ginga middleware and TV 3.0 ecosystem.
+title: Community
+description: Universities, SBTVD academic representation, normative forums, events, and developer discussion channels for Ginga and TV 3.0.
 ---
 
-# Universities
+# Community
 
-Ginga was created and continues to evolve through academic research and collaboration across the universities below.
+Ginga was created and continues to evolve through academic research, normative forums, industry and academic events, and open developer collaboration.
+
+## Universities
+
+Academic research and collaboration across the universities below drive the evolution of the Ginga middleware and TV 3.0 ecosystem.
 
 <div class="grid cards" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));" markdown>
 
@@ -85,3 +89,35 @@ The Brazilian Digital TV System Forum (Fórum SBTVD) coordinates the technical e
 | Alternate (Suplente) | Débora Christina Saade | UFF |
 | Primary (Titular) | Cristiano Akamine | Mackenzie |
 | Alternate (Suplente) | Luis Meloni | UNICAMP |
+
+## Forums & Events
+
+Connect with the Ginga ecosystem through the normative forums, industry and academic events, and developer discussion channels below.
+
+<div class="grid cards" markdown>
+
+- __Fórum SBTVD__
+
+    The normative forum responsible for the standardization and technical evolution of Ginga and TV 3.0 in Brazil. Organizations and institutions can join through the Fórum SBTVD membership process.
+
+    [:octicons-arrow-right-24: Join Fórum SBTVD](https://forumsbtvd.org.br/associe-se/)
+
+- __SET & SET EXPO__
+
+    The Brazilian Society of Television Engineering ([SET](https://set.org.br/)) promotes broadcast and media engineering in Brazil and organizes **SET EXPO**, the main broadcast, media, and TV 3.0 congress and exhibition in Latin America.
+
+    [:octicons-arrow-right-24: SET EXPO](https://set.org.br/events/setexpo?lang=en) · [SET](https://set.org.br/)
+
+- __WebMedia Community (WTVDI)__
+
+    The Brazilian multimedia and web research community that organizes the **WTVDI** (Workshop of Digital Interactive TV) events, bringing together researchers, students, and practitioners working on Ginga and interactive television.
+
+    [:octicons-arrow-right-24: WebMedia](https://www.webmedia.org.br/)
+
+- __GingaPlayground & GingaCode Users__
+
+    Open space for GingaPlayground, `gingaf`, and `ginga-code` users and developers to ask questions, share NCL and HTML5 examples, and discuss tooling improvements.
+
+    [:octicons-arrow-right-24: GitHub Discussions for gingaf](https://github.com/ginga-org-br/gingaf/discussions) · [GitHub Discussions for GingaCode](https://github.com/ginga-org-br/ginga-code)
+
+</div>

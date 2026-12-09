@@ -5,7 +5,7 @@ description: O Ginga é a especificação aberta de middleware do Sistema Brasil
 
 # Ginga
 
-Este portal é conduzido e mantido por [pesquisadores da academia](community/universities.md) que trabalham com Ginga. As normas e documentos normativos oficiais são publicados pelo SBTVD e pela ITU-T (veja [Normas](standards.md)).
+Este portal é conduzido e mantido por [pesquisadores da academia](community.md) que trabalham com Ginga. As normas e documentos normativos oficiais são publicados pelo SBTVD e pela ITU-T (veja [Normas](standards.md)).
 
 Ginga® é a especificação aberta de middleware do Sistema Nipo-Brasileiro de TV Digital (ISDB-TB / SBTVD), da TV 3.0 e da Recomendação ITU-T para serviços IPTV, padronizada pela ABNT e desenvolvida pela academia. Como ilustrado no diagrama abaixo, a camada de codificação de aplicações Ginga na TV 3.0 integra o Núcleo Comum Ginga (Ginga Common Core), serviços específicos do Ginga ([Ginga-NCL](gingancl/index.md) e [Ginga-HTML5](gingahtml5/index.md)) e o Ginga CC WebServices para oferecer aplicações interativas em clientes locais associados, aplicações independentes de Smart TV e dispositivos externos.
 

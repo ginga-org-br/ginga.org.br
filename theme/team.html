@@ -1,0 +1,25 @@
+{% extends "main.html" %}
+
+{% from "partials/render_team.html" import render_team %}
+
+{% block extrahead %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ 'css/academic.css' | url }}">
+{% endblock %}
+
+{% block content %}
+<div class="team-container">
+  {% set _rendered_content %}{% include "partials/content.html" %}{% endset %}
+  {% set _members = page.meta.members if (page and page.meta and page.meta.members) else [] %}
+  {% set _slot = "<!-- team-members -->" %}
+  {% if _members and _slot in _rendered_content %}
+    {% set _team_html %}{{ render_team(_members) }}{% endset %}
+    {{ _rendered_content | replace(_slot, _team_html) }}
+  {% else %}
+    {{ _rendered_content }}
+    {% if _members %}
+      {{ render_team(_members) }}
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

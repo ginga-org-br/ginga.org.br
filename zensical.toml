@@ -25,12 +25,8 @@ nav = [
             { "Ferramentas de Desenvolvimento" = "pt/development-tools.md" },
             { "Guias" = "pt/guides/index.md" },
             { "Livros" = "pt/books.md" },
-            { "Comunidade" = [
-                { "Universidades" = "pt/community/universities.md" },
-                { "Fóruns e Eventos" = "pt/community/forums-and-events.md" },
-                { "Mantenedores do Site" = "pt/community/maintainers.md" },
-                { "Estatísticas do Site" = "pt/community/statistics.md" },
-            ] },
+            { "Comunidade" = "pt/community.md" },
+            { "Mantenedores do Site" = "pt/maintainers.md" },
         ] },
         { "Ginga-NCL" = [
             { "Visão Geral" = "pt/gingancl/index.md" },
@@ -106,12 +102,8 @@ nav = [
             { "Development Tools" = "en/development-tools.md" },
             { "Guides" = "en/guides/index.md" },
             { "Books" = "en/books.md" },
-            { "Community" = [
-                { "Universities" = "en/community/universities.md" },
-                { "Forums & Events" = "en/community/forums-and-events.md" },
-                { "Site Maintainers" = "en/community/maintainers.md" },
-                { "Site Statistics" = "en/community/statistics.md" },
-            ] },
+            { "Community" = "en/community.md" },
+            { "Site Maintainers" = "en/maintainers.md" },
         ] },
         { "Ginga-NCL" = [
             { "Overview" = "en/gingancl/index.md" },
@@ -187,12 +179,8 @@ nav = [
             { "Herramientas de Desarrollo" = "es/development-tools.md" },
             { "Guías" = "es/guides/index.md" },
             { "Libros" = "es/books.md" },
-            { "Comunidad" = [
-                { "Universidades" = "es/community/universities.md" },
-                { "Foros y Eventos" = "es/community/forums-and-events.md" },
-                { "Mantenedores del Sitio" = "es/community/maintainers.md" },
-                { "Estadísticas del Sitio" = "es/community/statistics.md" },
-            ] },
+            { "Comunidad" = "es/community.md" },
+            { "Mantenedores del Sitio" = "es/maintainers.md" },
         ] },
         { "Ginga-NCL" = [
             { "Descripción General" = "es/gingancl/index.md" },
