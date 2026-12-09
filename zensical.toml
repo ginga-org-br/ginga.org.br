@@ -318,7 +318,7 @@ checked = true
 separator = '[\s\-_,:!=\[\]()\\"`/<>&;]+|\.(?!\d)'
 
 [project.plugins.redirects]
-redirect_maps = { "NCL360/index.md" = "https://multisens.com.br/ncl360/" }
+redirect_maps = { "NCL360/index.md" = "https://multisens.com.br/ncl360/", "ncl360/index.md" = "https://multisens.com.br/ncl360/" }
 
 [project.markdown_extensions.abbr]
 [project.markdown_extensions.admonition]
