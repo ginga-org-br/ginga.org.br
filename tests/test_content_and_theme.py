@@ -478,11 +478,16 @@ def test_no_legacy_dokuwiki_markup_or_broken_syntax_tables():
     assert "Validating Hypermedia Documents: a Timed Automata Approach" in en_ncl
 
     for lang in LOCALES:
-        nclua_md = DOCS_DIR / lang / "gingancl" / "nclua.md"
-        assert nclua_md.is_file()
-        nclua_text = nclua_md.read_text(encoding="utf-8")
-        for token in ("event.register", "canvas:drawRect", "settings"):
-            assert token in nclua_text
+        nclua_dir = DOCS_DIR / lang / "gingancl" / "nclua"
+        nclua_index = nclua_dir / "index.md"
+        nclua_event = nclua_dir / "event.md"
+        nclua_canvas = nclua_dir / "canvas.md"
+        nclua_tutorial = nclua_dir / "tutorial.md"
+        for path in (nclua_index, nclua_event, nclua_canvas, nclua_tutorial):
+            assert path.is_file()
+        assert "settings" in nclua_index.read_text(encoding="utf-8")
+        assert "event.register" in nclua_event.read_text(encoding="utf-8")
+        assert "canvas:drawRect" in nclua_canvas.read_text(encoding="utf-8")
 
 
 def test_makefile_deploy_and_analytics_targets():
@@ -587,16 +592,14 @@ def test_glossary_covers_all_abbreviations_and_is_searchable(built_site, browser
     assert len(acronyms) >= 90
 
     for lang in LOCALES:
-        glossary_md = DOCS_DIR / lang / "guides" / "glossary.md"
+        glossary_md = DOCS_DIR / lang / "glossary.md"
         assert glossary_md.is_file()
         glossary_text = glossary_md.read_text(encoding="utf-8")
         for acronym in acronyms:
             assert f"**{acronym}**" in glossary_text, (
                 f"Missing acronym {acronym} in {glossary_md}"
             )
-        guides_idx = (DOCS_DIR / lang / "guides" / "index.md").read_text(encoding="utf-8")
-        assert "glossary.md" in guides_idx
-        assert (built_site / lang / "guides" / "glossary" / "index.html").is_file()
+        assert (built_site / lang / "glossary" / "index.html").is_file()
 
     search_data = json.loads((built_site / "search.json").read_text(encoding="utf-8"))
     items = search_data.get("items", [])
@@ -604,7 +607,7 @@ def test_glossary_covers_all_abbreviations_and_is_searchable(built_site, browser
         glossary_text_combined = " ".join(
             (item.get("text") or "")
             for item in items
-            if (item.get("location") or "").startswith(f"{lang}/guides/glossary/")
+            if (item.get("location") or "").startswith(f"{lang}/glossary/")
         )
         for term in (
             "Physical Layer Pipe",
@@ -621,7 +624,7 @@ def test_glossary_covers_all_abbreviations_and_is_searchable(built_site, browser
             on_err = lambda err: page_errors.append(str(err))
             page.on("pageerror", on_err)
             resp = page.goto(
-                site_server.url(f"/{lang}/guides/glossary/"),
+                site_server.url(f"/{lang}/glossary/"),
                 wait_until="load",
                 timeout=15000,
             )

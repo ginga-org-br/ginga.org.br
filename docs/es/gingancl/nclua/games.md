@@ -24,8 +24,20 @@ Explore **GingaHero** (un juego rítmico de guitarra desarrollado con NCL y Lua)
 
 Los juegos interactivos de televisión en Ginga-NCL combinan la orquestación declarativa de medios en NCL (pantallas de introducción, pistas de audio y regiones) con lógica procedimental en tiempo real en **NCLua** mediante los módulos `canvas` y `event`.
 
-## Lecturas Complementarias
+## Recursos
 
-- **[Código fuente de GingaHero](https://github.com/ginga-org-br/ginga-ncl-apps-community/tree/main/ginga-hero)** (`main.ncl`, `frame/hero.lua`, `frame/menu.lua`, `frame/engine.lua`, `frame/musica.lua`).
-- [Referencia de Scripting y APIs NCLua](nclua.md) (`event`, `canvas` y `settings`).
-- Referencias del Manual NCL: [&lt;media&gt;](handbook/media.md) y [&lt;causalConnector&gt;](handbook/causalconnector.md).
+<div class="grid cards" markdown>
+
+- :material-gamepad-variant: **Gly Engine**
+
+    Ecosistema abierto de motor de juegos en Lua con soporte para Ginga/NCLua y desarrollo portátil de juegos.
+
+    [:octicons-arrow-right-24: GitHub](https://github.com/gly-engine)
+
+- :material-controller-classic: **ATHUS**
+
+    Framework abierto de desarrollo de juegos en Lua y NCL para el middleware Ginga (SBTVD).
+
+    [:octicons-arrow-right-24: GitHub](https://github.com/rmcs87/ATHUS)
+
+</div>

@@ -774,7 +774,7 @@ def test_nclua_guide_embeds_gingahero_playground(built_site, lang):
     expected_hero_url = make_embed_playground_url(
         "https://raw.githubusercontent.com/ginga-org-br/ginga-ncl-apps-community/main/ginga-hero/main.ncl"
     )
-    games_html_path = built_site / lang / "gingancl" / "nclua-games" / "index.html"
+    games_html_path = built_site / lang / "gingancl" / "nclua" / "games" / "index.html"
     assert games_html_path.is_file(), f"Missing {games_html_path}"
     games_parser = PlaygroundHTMLParser()
     games_parser.feed(games_html_path.read_text(encoding="utf-8"))
