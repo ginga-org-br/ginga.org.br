@@ -24,6 +24,7 @@ nav = [
             { "Normas" = "pt/standards.md" },
             { "Ferramentas de Desenvolvimento" = "pt/development-tools.md" },
             { "Guias" = "pt/guides/index.md" },
+            { "Livros" = "pt/books.md" },
         ] },
         { "Ginga-NCL" = [
             { "Visão Geral" = "pt/gingancl/index.md" },
@@ -98,6 +99,7 @@ nav = [
             { "Standards" = "en/standards.md" },
             { "Development Tools" = "en/development-tools.md" },
             { "Guides" = "en/guides/index.md" },
+            { "Books" = "en/books.md" },
         ] },
         { "Ginga-NCL" = [
             { "Overview" = "en/gingancl/index.md" },
@@ -172,6 +174,7 @@ nav = [
             { "Normas" = "es/standards.md" },
             { "Herramientas de Desarrollo" = "es/development-tools.md" },
             { "Guías" = "es/guides/index.md" },
+            { "Libros" = "es/books.md" },
         ] },
         { "Ginga-NCL" = [
             { "Descripción General" = "es/gingancl/index.md" },
