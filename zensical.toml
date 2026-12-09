@@ -91,7 +91,7 @@ nav = [
             ] },
             { "NCLua" = "pt/gingancl/nclua.md" },
             { "Jogos em NCLua" = "pt/gingancl/nclua-games.md" },
-            { "Multidispositivos" = "pt/gingancl/multidevice.md" },
+            { "Dispositivos Remotos" = "pt/gingancl/remote-devices.md" },
             { "Schemas" = "pt/gingancl/schemas.md" },
         ] },
         { "Ginga-HTML5" = [
@@ -172,7 +172,7 @@ nav = [
             ] },
             { "NCLua" = "en/gingancl/nclua.md" },
             { "NCLua Games" = "en/gingancl/nclua-games.md" },
-            { "Multidevice" = "en/gingancl/multidevice.md" },
+            { "Remote Devices" = "en/gingancl/remote-devices.md" },
             { "Schemas" = "en/gingancl/schemas.md" },
         ] },
         { "Ginga-HTML5" = [
@@ -253,7 +253,7 @@ nav = [
             ] },
             { "NCLua" = "es/gingancl/nclua.md" },
             { "Juegos en NCLua" = "es/gingancl/nclua-games.md" },
-            { "Multidispositivo" = "es/gingancl/multidevice.md" },
+            { "Dispositivos Remotos" = "es/gingancl/remote-devices.md" },
             { "Schemas" = "es/gingancl/schemas.md" },
         ] },
         { "Ginga-HTML5" = [

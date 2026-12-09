@@ -1,9 +1,9 @@
 ---
-title: Multidevice
+title: Remote Devices
 description: Synchronized multidevice presentations in Ginga-NCL combining a main TV screen with companion 360 VR and HTML accessibility devices.
 ---
 
-# Multidevice
+# Remote Devices
 
 Ginga-NCL extends interactive TV applications beyond the primary screen, allowing a single declarative NCL document to discover and synchronize companion devices such as smartphones, accessibility viewers, and 360-degree headsets. In the evolution of the Brazilian TV 3.0 application coding layer, multidevice support integrates device classes, cross-device events, and companion presentations into a unified declarative model (Moreno et al., 2023; Santos et al., 2024).
 
@@ -13,7 +13,7 @@ In the example below (`multidevice_vlibras_vr360.ncl`), a single declarative NCL
 
 <div class="ginga-playground-container">
 
-<nav class="ginga-playground-tabs" role="tablist" aria-label="Multidevice Ginga Playground examples">
+<nav class="ginga-playground-tabs" role="tablist" aria-label="Remote Devices Ginga Playground examples">
   <button type="button" class="ginga-playground-tab" role="tab" aria-selected="true" data-playground-src="/gingaf/playground/?config={controls:'playOnly',remoteDevicesEmbedded:'ncl-360-vr,html-accessibility',app:'https://raw.githubusercontent.com/ginga-org-br/gingaf/refs/heads/main/examples/multidevice/multidevice_vlibras_vr360.ncl'}">multidevice_vlibras_vr360.ncl</button>
 </nav>
 
