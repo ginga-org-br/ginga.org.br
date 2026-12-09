@@ -88,6 +88,7 @@ nav = [
             { "NCLua" = "pt/gingancl/nclua.md" },
             { "Jogos em NCLua" = "pt/gingancl/nclua-games.md" },
             { "Dispositivos Remotos" = "pt/gingancl/remote-devices.md" },
+            { "NCL360" = "pt/gingancl/ncl360.md" },
             { "Schemas" = "pt/gingancl/schemas.md" },
         ] },
         { "Ginga-HTML5" = [
@@ -165,6 +166,7 @@ nav = [
             { "NCLua" = "en/gingancl/nclua.md" },
             { "NCLua Games" = "en/gingancl/nclua-games.md" },
             { "Remote Devices" = "en/gingancl/remote-devices.md" },
+            { "NCL360" = "en/gingancl/ncl360.md" },
             { "Schemas" = "en/gingancl/schemas.md" },
         ] },
         { "Ginga-HTML5" = [
@@ -242,6 +244,7 @@ nav = [
             { "NCLua" = "es/gingancl/nclua.md" },
             { "Juegos en NCLua" = "es/gingancl/nclua-games.md" },
             { "Dispositivos Remotos" = "es/gingancl/remote-devices.md" },
+            { "NCL360" = "es/gingancl/ncl360.md" },
             { "Schemas" = "es/gingancl/schemas.md" },
         ] },
         { "Ginga-HTML5" = [
@@ -313,6 +316,9 @@ checked = true
 
 [project.plugins.search]
 separator = '[\s\-_,:!=\[\]()\\"`/<>&;]+|\.(?!\d)'
+
+[project.plugins.redirects]
+redirect_maps = { "NCL360/index.md" = "https://multisens.com.br/ncl360/" }
 
 [project.markdown_extensions.abbr]
 [project.markdown_extensions.admonition]
