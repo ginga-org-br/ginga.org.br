@@ -350,6 +350,24 @@ table td, table th {
     opacity: 0.78;
 }
 
+.md-tabs__link--external,
+.md-nav__link--external {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.md-tabs__link svg.md-external-icon,
+.md-nav__link svg.md-external-icon {
+    flex-shrink: 0;
+    width: 0.9em;
+    height: 0.9em;
+    margin: 0;
+    fill: none;
+    stroke: currentColor;
+    opacity: 0.75;
+}
+
 .md-header__inner .md-tabs__item--active {
     border-bottom: 2px solid var(--md-default-fg-color);
 }
