@@ -37,6 +37,11 @@
             {% set force_act = (not any_child_active.value and loop.first) %}
             {{ item.render(child, path, 1, none, force_act) }}
           {% endfor %}
+          <li class="md-nav__item">
+            <a href="https://multisens.com.br/ncl360/" target="_blank" rel="noopener noreferrer" class="md-nav__link">
+              <span class="md-ellipsis">NCL360</span>
+            </a>
+          </li>
         {% else %}
           {% set path = "__nav_" ~ loop.index %}
           {{ item.render(nav_item, path, 1) }}

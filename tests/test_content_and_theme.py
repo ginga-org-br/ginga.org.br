@@ -331,7 +331,9 @@ def test_sidebar_sections_and_pinned_media_link_visible(browser, site_server):
             "Intro",
             "Ginga-NCL",
             "Ginga-HTML5",
+            "NCL360",
         ]
+        assert tabs.nth(3).get_attribute("href") == "https://multisens.com.br/ncl360/"
         assert page.locator('[data-md-component="header-topic"]').count() == 0
         title_box = page.locator(".md-header__title").bounding_box()
         tabs_box = page.locator(".md-header__inner .md-tabs__list").bounding_box()
