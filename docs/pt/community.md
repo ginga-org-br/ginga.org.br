@@ -118,6 +118,6 @@ Conecte-se ao ecossistema Ginga por meio dos fóruns normativos, eventos da ind�
 
     Espaço aberto para usuários e desenvolvedores do GingaPlayground, `gingaf` e `ginga-code` tirarem dúvidas, compartilharem exemplos em NCL e HTML5 e discutirem melhorias nas ferramentas.
 
-    [:octicons-arrow-right-24: GitHub Discussions para gingaf](https://github.com/ginga-org-br/gingaf/discussions) · [GitHub Discussions para GingaCode](https://github.com/ginga-org-br/ginga-code)
+    [:octicons-arrow-right-24: GitHub Discussions para gingaf](https://github.com/ginga-org-br/gingaf/discussions) · [GitHub Discussions para GingaCode](https://github.com/ginga-org-br/ginga-code/discussions)
 
 </div>

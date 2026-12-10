@@ -118,6 +118,6 @@ Connect with the Ginga ecosystem through the normative forums, industry and acad
 
     Open space for GingaPlayground, `gingaf`, and `ginga-code` users and developers to ask questions, share NCL and HTML5 examples, and discuss tooling improvements.
 
-    [:octicons-arrow-right-24: GitHub Discussions for gingaf](https://github.com/ginga-org-br/gingaf/discussions) · [GitHub Discussions for GingaCode](https://github.com/ginga-org-br/ginga-code)
+    [:octicons-arrow-right-24: GitHub Discussions for gingaf](https://github.com/ginga-org-br/gingaf/discussions) · [GitHub Discussions for GingaCode](https://github.com/ginga-org-br/ginga-code/discussions)
 
 </div>
